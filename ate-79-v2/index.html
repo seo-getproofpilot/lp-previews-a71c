@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,400..800&display=swap">
 <link rel="preload" as="image" href="assets/crew-rewire.webp">
+<!-- Marks the page as JS-capable so scroll reveals only hide content when the script can show it again -->
+<script>document.documentElement.classList.add('js')</script>
 <!-- TODO go-live: paste the CallRail swap.js here (dedicated number for this page). -->
 <style>
 /* ============ Tokens (ATE brand: black, yellow, cyan, paper; Archivo) ============ */
@@ -18,21 +20,20 @@
   --ink:#070707; --ink2:#141414; --yellow:#FDCD44; --cyan:#07DCFC;
   --paper:#F7F6F1; --paper2:#ECEAE2; --muted:#5d5d58; --line:rgba(7,7,7,.14); --line-d:rgba(247,246,241,.16);
   --head:"Archivo",system-ui,sans-serif;
-  --wrap:1200px; --gut:20px;
-  --sec:64px; /* section padding, mobile */
+  --wrap:1200px; --gut:20px; --sec:64px; --seam:32px;
+  /* Motion: slow-out for reveals, snappy for presses, small overshoot only for "stamps" */
+  --out:cubic-bezier(.2,.8,.2,1); --snap:cubic-bezier(.3,.7,.2,1); --stamp:cubic-bezier(.2,1.3,.4,1);
 }
-@media (min-width:900px){ :root{ --gut:40px; --sec:104px; } }
+@media (min-width:900px){ :root{ --gut:40px; --sec:104px; --seam:64px; } }
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--head);font-stretch:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--head)}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Type scale: H1 > H2 > H3 > body. Sentence case, upright, tight tracking. Caps only on tiny labels. */
 h1,h2,h3{font-family:var(--head);font-weight:800;font-stretch:108%;letter-spacing:-.025em;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.1rem,4.1vw,3.6rem);line-height:1.02}
 h2{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.06}
@@ -40,15 +41,19 @@ h3{font-size:1.2rem;line-height:1.2;letter-spacing:-.01em}
 p{margin:0}
 .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-style:italic;color:var(--muted);margin-bottom:14px}
 .lead{font-size:1.125rem;line-height:1.6;max-width:56ch}
+.g{background:#fff;border-radius:50%;flex:none}
 
-/* Buttons: one shape system. Sharp corners, slanted edge echoes the ATE logo. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;font:800 1rem/1 var(--head);font-stretch:108%;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background-color .15s ease-out,transform .12s ease-out}
-.btn:active{transform:translateY(1px)}
+/* ============ Buttons: sharp, slanted edge from the logo. Hover lifts, phone icon rings. ============ */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;font:800 1rem/1 var(--head);font-stretch:108%;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .18s var(--snap),background-color .18s var(--snap),filter .18s var(--snap)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.985)}
 .btn-y{background:var(--yellow);color:var(--ink)}
-.btn-y:hover{background:#ffd966}
+.btn-y:hover{background:#ffd966;filter:drop-shadow(0 8px 14px rgba(253,205,68,.35))}
 .btn-k{background:var(--ink);color:var(--paper)}
-.btn-k:hover{background:#222}
+.btn-k:hover{background:#1d1d1d}
 .btn svg{width:18px;height:18px;flex:none}
+.btn:hover svg.ic{animation:ring .5s var(--snap)}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}}
 
 /* ============ Header ============ */
 .top{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:3px solid var(--yellow)}
@@ -62,24 +67,46 @@ p{margin:0}
 .top .btn{min-height:44px;padding:0 18px;font-size:.95rem}
 @media (min-width:900px){ .top .wrap{height:76px} .logo img{height:44px} .top-call .num{display:block} }
 
-/* ============ Hero (real crew photo, copy left, form right) ============ */
+/* ============ Hero ============
+   Three photo layers: .hero-bg (scroll parallax, desktop), .zoom (one-time settle-in), img (slow Ken Burns drift). */
 .hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
-.hero-bg{position:absolute;left:0;right:0;top:0;height:430px}
-@media (min-width:900px){ .hero-bg{height:auto;bottom:0} }
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:58% 40%}
+.hero-bg{position:absolute;left:0;right:0;top:0;height:430px;will-change:transform}
+.hero-bg .zoom{position:absolute;inset:0;animation:settle 1.6s var(--out) both}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:58% 40%;animation:drift 26s ease-in-out 1.6s infinite alternate}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.45) 0%,rgba(7,7,7,.70) 45%,rgba(7,7,7,.92) 78%,#070707 100%)}
-.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px;padding-bottom:40px}
+@keyframes settle{from{transform:scale(1.14);filter:brightness(.4)}to{transform:scale(1);filter:brightness(1)}}
+@keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.5%,-1%,0)}}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px;padding-bottom:44px}
 .hero-in>*{min-width:0}
-.rating{display:flex;align-items:center;gap:10px;font-size:.95rem;font-weight:600;margin-bottom:16px;white-space:nowrap}
-.rating .g{width:22px;height:22px;background:#fff;border-radius:50%;padding:3px;flex:none}
-.rating .stars{color:var(--yellow);letter-spacing:1px;font-size:1rem}
+.rating{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;margin-bottom:16px;white-space:nowrap}
+.rating .g{width:22px;height:22px;padding:3px}
+.rating b{font-weight:800}
+.stars{display:inline-flex;gap:1px;color:var(--yellow)}
+.stars i{font-style:normal;display:inline-block}
 .hero h1 .hl{color:var(--yellow)}
 .hero .sub{font-size:1.1rem;line-height:1.55;color:#e4e2da;margin-top:16px;max-width:34ch}
 .hero-cta{margin-top:24px}
 .hero-cta .btn{width:100%}
 .terms{margin-top:14px;font-size:.95rem;line-height:1.5;color:#cfccc2;max-width:44ch}
 .terms b{color:var(--paper)}
+
+/* Hero entrance: one staged sequence, under 1.2s, then still. */
+.hero .rating{animation:rise .6s var(--out) .05s both}
+.hero .stars i{animation:stamp .4s var(--stamp) calc(.25s + var(--i) * .06s) both}
+.hero h1{animation:rise .7s var(--out) .12s both}
+.hero h1 .hl{animation:lit .5s steps(1,end) .75s both}
+.hero .sub{animation:rise .7s var(--out) .22s both}
+.hero .hero-cta{animation:rise .7s var(--out) .32s both}
+.hero .terms{animation:rise .7s var(--out) .4s both}
+.book{animation:card .8s var(--out) .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes stamp{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes card{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* "We keep it lit": the yellow words switch on like a light, one flicker */
+@keyframes lit{0%{color:var(--paper)}30%{color:var(--yellow)}45%{color:var(--paper)}60%,100%{color:var(--yellow)}}
+
 @media (min-width:900px){
+  .hero-bg{height:auto;bottom:0}
   .hero-bg img{object-position:70% 35%}
   .hero-bg::after{background:linear-gradient(90deg,rgba(7,7,7,.95) 0%,rgba(7,7,7,.86) 42%,rgba(7,7,7,.35) 70%,rgba(7,7,7,.55) 100%)}
   .hero-in{grid-template-columns:minmax(0,1fr) 400px;align-items:center;gap:72px;padding-top:64px;padding-bottom:72px;min-height:600px}
@@ -87,108 +114,153 @@ p{margin:0}
   .hero-cta .btn{width:auto;padding:0 34px}
 }
 
-/* Form card: paper on dark, one named shadow, no border, no tab label */
-.book{background:var(--paper);color:var(--ink);padding:24px 20px;box-shadow:0 24px 48px -16px rgba(0,0,0,.55)}
+/* ============ Form card: two steps (tap the problem, then contact). Without JS both steps show. ============ */
+.book{background:var(--paper);color:var(--ink);padding:24px 20px;box-shadow:0 24px 48px -16px rgba(0,0,0,.55);overflow:hidden}
 .book h2{font-size:1.5rem;line-height:1.1}
 .book .bsub{font-size:.95rem;color:var(--muted);margin-top:6px}
+.prog{display:none;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.prog i{height:4px;background:var(--line);position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--out)}
+.prog i.on::after{transform:scaleX(1)}
+.js .prog{display:grid}
+.steps-wrap{position:relative}
+.step{transition:opacity .3s var(--out),transform .4s var(--out)}
+.js .step2{display:none}
+.js .book.s2 .step1{display:none}
+.js .book.s2 .step2{display:block;animation:slideIn .45s var(--out) both}
+.js .book.back .step1{animation:slideBack .45s var(--out) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .q{border:0;margin:18px 0 0;padding:0}
 .q legend{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;padding:0}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chip{position:relative;min-width:0}
 .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip span{display:flex;align-items:center;min-height:52px;padding:8px 12px;background:#fff;border:1.5px solid var(--line);font-size:.92rem;font-weight:600;line-height:1.2;transition:border-color .12s ease-out,background-color .12s ease-out}
+.chip span{pointer-events:none;display:flex;align-items:center;min-height:56px;padding:8px 12px;background:#fff;border:1.5px solid var(--line);font-size:.92rem;font-weight:600;line-height:1.2;transition:border-color .15s var(--snap),background-color .15s var(--snap),transform .15s var(--snap)}
+.chip:hover span{border-color:var(--ink)}
+.chip input:active+span{transform:scale(.97)}
 .chip input:checked+span{border-color:var(--ink);background:var(--yellow)}
 .chip input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+.picked{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--yellow);padding:10px 12px;font-weight:700;font-size:.95rem;margin-top:16px}
+.picked button{background:none;border:0;font:700 .9rem var(--head);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .f{display:grid;gap:6px}
 .f.full{grid-column:1/-1}
 .f label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.f input{width:100%;min-width:0;height:50px;padding:0 14px;font:500 1rem var(--head);border:1.5px solid var(--line);background:#fff;border-radius:2px}
-.f input:focus{border-color:var(--ink);outline:none}
-.f input[aria-invalid=true]{border-color:#b3261e}
-.err{color:#b3261e;font-size:.9rem;margin-top:10px;min-height:0}
+.f input{width:100%;min-width:0;height:52px;padding:0 14px;font:500 1rem var(--head);border:1.5px solid var(--line);background:#fff;border-radius:2px;transition:border-color .15s var(--snap),box-shadow .15s var(--snap)}
+.f input:focus{border-color:var(--ink);outline:none;box-shadow:0 3px 0 var(--yellow)}
+.f input[aria-invalid=true]{border-color:#b3261e;animation:nudge .3s var(--snap)}
+@keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.err{color:#b3261e;font-size:.9rem;margin-top:10px}
 .book .btn{width:100%;margin-top:16px}
 .book .alt{font-size:.92rem;color:var(--muted);margin-top:12px;text-align:center}
 .book .alt a{font-weight:700;color:var(--ink)}
-.thanks{display:none;padding:8px 0}
+.thanks{display:none;padding:8px 0;text-align:center}
+.thanks svg{width:64px;height:64px;margin:4px auto 12px}
+.thanks circle{fill:var(--yellow)}
+.thanks path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.book.done .thanks path{animation:draw .5s var(--out) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
 .thanks h3{font-size:1.4rem}
 .thanks p{margin-top:8px;color:var(--muted)}
-.book.done form{display:none}.book.done .thanks{display:block}
+.book.done form{display:none}
+.book.done .thanks{display:block;animation:rise .5s var(--out) both}
 @media (min-width:900px){ .book{padding:28px} }
 
-/* ============ Proof band (yellow, typographic, hairline dividers, no boxes) ============ */
+/* ============ Proof band (yellow): the rating is the big moment ============ */
 .proof{background:var(--yellow)}
-.proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
-.proof li{padding:18px 0 18px 0;border-top:1px solid rgba(7,7,7,.18)}
-.proof li:nth-child(-n+2){border-top:0}
-.proof li:nth-child(odd){padding-right:14px;border-right:1px solid rgba(7,7,7,.18)}
-.proof li:nth-child(even){padding-left:14px}
-.proof b{display:flex;align-items:center;gap:8px;font-size:1.15rem;font-stretch:108%;line-height:1.15}
-.proof span{display:block;font-size:.88rem;line-height:1.35;margin-top:4px}
-.proof .g{width:20px;height:20px;background:#fff;border-radius:50%;padding:3px}
+.proof .wrap{display:grid;grid-template-columns:1fr 1fr}
+.proof .item{padding:18px 0;border-top:1px solid rgba(7,7,7,.18)}
+.proof .item:nth-child(even){padding-left:14px;border-left:1px solid rgba(7,7,7,.18)}
+.proof .big{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:22px 0 18px;border-top:0}
+.proof .big .num{font-size:3.4rem;font-weight:800;font-stretch:120%;line-height:.9;letter-spacing:-.04em}
+.proof .big .g{width:34px;height:34px;padding:5px}
+.proof .big .stars{color:var(--ink);font-size:1.05rem}
+.proof .big span{display:block;font-size:.95rem;font-weight:600;margin-top:4px}
+.proof b{display:block;font-size:1.15rem;font-stretch:108%;line-height:1.15}
+.proof .item span{display:block;font-size:.88rem;line-height:1.35;margin-top:4px}
 @media (min-width:900px){
-  .proof ul{grid-template-columns:repeat(4,1fr)}
-  .proof li,.proof li:nth-child(n){border-top:0;padding:26px 24px;border-right:1px solid rgba(7,7,7,.18)}
-  .proof li:first-child{padding-left:0}
-  .proof li:last-child{border-right:0}
+  .proof .wrap{grid-template-columns:1.5fr 1fr 1fr 1fr}
+  .proof .item,.proof .item:nth-child(even){border-top:0;padding:28px 24px;border-left:1px solid rgba(7,7,7,.18)}
+  .proof .big{grid-column:auto;padding:22px 24px 22px 0;border-left:0}
+  .proof .big .num{font-size:4rem}
   .proof b{font-size:1.3rem}
 }
 
-/* ============ Card section (paper, editorial split: photo + one numbered list) ============ */
+/* ============ Review ticker (black): one marquee on the page, pauses on hover ============ */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:1px solid #222}
+.ticker ul{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:run 60s linear infinite}
+.ticker:hover ul{animation-play-state:paused}
+.ticker li{display:flex;align-items:center;gap:12px;padding:16px 28px;white-space:nowrap;font-size:.98rem}
+.ticker li q{font-weight:600}
+.ticker li q::before,.ticker li q::after{content:none}
+.ticker li span{color:#a9a79f;font-size:.88rem}
+.ticker li i{color:var(--yellow);font-style:normal;letter-spacing:1px;font-size:.85rem}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ============ Scroll reveals (added by JS) ============ */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0) * .1s)}
+.js .rv.in{opacity:1;transform:none}
+/* Photos wipe in from one side and settle, like a print sliding out */
+.ph{position:relative;overflow:hidden;margin:0}
+.ph img{transition:transform 1.4s var(--out),clip-path 1.1s var(--snap)}
+/* The wipe sits on the image, not the figure: a fully clipped target never reports as visible */
+.js .ph.rv{opacity:1;transform:none}
+.js .ph.rv img{clip-path:inset(0 100% 0 0);transform:scale(1.12)}
+.js .ph.rv.in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+@media (hover:hover){ .ph:hover img{transform:scale(1.03)} }
+
+/* ============ Card section (paper) ============ */
 .card-sec{padding:var(--sec) 0}
 .card-grid{display:grid;gap:36px}
-.card-photo{position:relative}
 .card-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%}
-.card-photo figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
+.cap{font-size:.85rem;color:var(--muted);margin-top:10px}
 .card-sec .lead{margin-top:16px;color:#2c2c29}
 .points{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:24px}
-.points li{padding-top:14px;border-top:3px solid var(--ink)}
+.points li{position:relative;padding-top:16px}
+.points li::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ink);transform-origin:left;transition:transform .9s var(--snap) calc(var(--i,0) * .12s + .15s)}
+.js .points li.rv::before{transform:scaleX(0)}
+.js .points li.rv.in::before{transform:scaleX(1)}
 .points p{color:#3a3a36;font-size:1rem;margin-top:6px}
 @media (min-width:640px){ .points{grid-template-columns:1fr 1fr;gap:28px 32px} }
-@media (min-width:900px){
-  .card-grid{grid-template-columns:5fr 6fr;gap:80px;align-items:center}
-  .card-photo img{aspect-ratio:1/1}
-}
+@media (min-width:900px){ .card-grid{grid-template-columns:5fr 6fr;gap:80px;align-items:center} .card-photo img{aspect-ratio:1/1} }
 
-/* ============ Price section (black, big figure + steps) ============ */
-.price{background:var(--ink);color:var(--paper);padding:var(--sec) 0}
+/* ============ Price section (black, slanted top seam) ============ */
+.price{background:var(--ink);color:var(--paper);padding:calc(var(--sec) + var(--seam)) 0 var(--sec);clip-path:polygon(0 var(--seam),100% 0,100% 100%,0 100%);margin-top:calc(var(--seam) * -1)}
 .price-grid{display:grid;gap:40px}
-.fig{font-weight:800;font-stretch:125%;font-size:clamp(6rem,15vw,11rem);line-height:.82;letter-spacing:-.04em;color:var(--yellow)}
+.fig{font-weight:800;font-stretch:125%;font-size:clamp(6rem,15vw,11rem);line-height:.82;letter-spacing:-.04em;color:var(--yellow);font-variant-numeric:tabular-nums}
 .price h2{margin-top:20px;max-width:16ch}
 .price .lead{color:#d9d7cf;margin-top:18px}
 .price .note{margin-top:18px;color:#d9d7cf;font-size:1rem;max-width:52ch;padding-left:16px;border-left:3px solid var(--yellow)}
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:64px 1fr;gap:6px 16px;padding:24px 0;border-top:1px solid var(--line-d)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:6px 16px;padding:24px 0;border-top:1px solid var(--line-d);transition:background-color .2s var(--snap)}
 .steps li:last-child{border-bottom:1px solid var(--line-d)}
 .steps .n{grid-row:span 2;font-weight:800;font-stretch:125%;font-size:2.4rem;line-height:1;color:var(--cyan)}
 .steps p{color:#cfccc2;font-size:1rem}
 .price .btn{margin-top:28px}
 @media (min-width:900px){ .price-grid{grid-template-columns:1fr 1fr;gap:96px;align-items:start} .steps{margin-top:8px} }
 
-/* ============ Reviews (yellow, one large quote + two smaller) ============ */
+/* ============ Reviews (yellow) ============ */
 .reviews{background:var(--yellow);padding:var(--sec) 0}
 .rev-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
 .rev-head h2{max-width:20ch}
 .rev-g{display:flex;align-items:center;gap:10px;font-weight:700}
-.rev-g .g{width:28px;height:28px;background:#fff;border-radius:50%;padding:4px}
+.rev-g .g{width:28px;height:28px;padding:4px}
 .rev-grid{display:grid;gap:20px;margin-top:36px}
-.quote{margin:0;background:var(--ink);color:var(--paper);padding:28px 24px}
+.quote{margin:0;background:var(--ink);color:var(--paper);padding:28px 24px;transition:transform .25s var(--snap)}
 .quote blockquote{margin:0;font-size:1.1rem;line-height:1.5}
 .quote.big blockquote{font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.35;font-weight:600;font-stretch:104%;letter-spacing:-.01em}
 .quote figcaption{margin-top:18px;font-size:.92rem;color:#cfccc2}
 .quote figcaption b{color:var(--paper)}
-.quote .stars{color:var(--yellow);letter-spacing:1px;display:block;margin-bottom:12px}
+.quote .stars{display:flex;margin-bottom:12px}
 .quote.sm{background:transparent;color:var(--ink);padding:0 0 0 20px;border-left:3px solid var(--ink)}
 .quote.sm figcaption{color:#3a3a36}.quote.sm figcaption b{color:var(--ink)}
 .quote.sm .stars{color:var(--ink)}
-@media (min-width:900px){
-  .rev-grid{grid-template-columns:7fr 5fr;gap:56px;align-items:start}
-  .quote.big{padding:44px 44px}
-  .rev-side{display:grid;gap:36px;padding-top:12px}
-}
+@media (hover:hover){ .quote.big:hover{transform:translateY(-4px)} .quote.sm:hover{transform:translateX(4px)} }
 .rev-side{display:grid;gap:28px}
+@media (min-width:900px){ .rev-grid{grid-template-columns:7fr 5fr;gap:56px;align-items:start} .quote.big{padding:44px} .rev-side{gap:36px;padding-top:12px} }
 
-/* ============ Crew (paper2, photo-led) ============ */
+/* ============ Crew (paper2) ============ */
 .crew{background:var(--paper2);padding:var(--sec) 0}
 .crew-grid{display:grid;gap:32px}
 .crew-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
@@ -199,28 +271,35 @@ p{margin:0}
 .lic b{color:var(--ink)}
 @media (min-width:900px){ .crew-grid{grid-template-columns:6fr 5fr;gap:80px;align-items:center} .crew-photo{order:2} }
 
-/* ============ FAQ (black, heading left, answers right) ============ */
+/* ============ FAQ (black) ============ */
 .faq{background:var(--ink);color:var(--paper);padding:var(--sec) 0}
 .faq-grid{display:grid;gap:28px}
+.faq .side p{margin-top:16px;color:#d9d7cf}
+.faq .side a{color:var(--yellow);font-weight:700}
 .faq details{border-top:1px solid var(--line-d)}
 .faq details:last-child{border-bottom:1px solid var(--line-d)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:1.1rem;line-height:1.35}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:1.1rem;line-height:1.35;transition:color .15s var(--snap)}
+.faq summary:hover{color:var(--yellow)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--yellow);flex:none}
-.faq details[open] summary::after{content:"\2212"}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--yellow);flex:none;transition:transform .3s var(--out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 22px;color:#d9d7cf;max-width:60ch}
+.faq details[open] p{animation:rise .4s var(--out) both}
 .faq details p a{color:var(--yellow);font-weight:700}
 @media (min-width:900px){ .faq-grid{grid-template-columns:4fr 7fr;gap:80px} }
 
-/* ============ Final call (yellow) ============ */
-.final{background:var(--yellow);padding:var(--sec) 0}
-.final .wrap{display:grid;gap:24px}
-.final h2{max-width:18ch}
-.final p{max-width:50ch;font-size:1.05rem}
-.final .row{display:flex;flex-wrap:wrap;gap:12px}
-.final .row .btn{flex:1 1 260px;max-width:340px}
-.final .row .ghost{display:inline-flex;align-items:center;min-height:56px;font-weight:700;text-underline-offset:4px}
-@media (min-width:900px){ .final .wrap{grid-template-columns:1fr auto;align-items:end} }
+/* ============ Final call: yellow block beside a real job photo ============ */
+.final{display:grid;background:var(--yellow)}
+.final-copy{padding:var(--sec) var(--gut)}
+.final h2{max-width:16ch}
+.final p{max-width:44ch;font-size:1.05rem;margin-top:14px}
+.final .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
+.final .ghost{font-weight:700;text-underline-offset:4px}
+.final .ph img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:40% 45%}
+@media (min-width:900px){
+  .final{grid-template-columns:1fr 1fr}
+  .final-copy{padding:var(--sec) 64px var(--sec) max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut)))}
+}
 
 /* ============ Footer ============ */
 .foot{background:var(--ink);color:#cfccc2;padding:48px 0 120px;font-size:.95rem}
@@ -230,20 +309,27 @@ p{margin:0}
 .foot .logo{width:max-content}
 @media (min-width:900px){ .foot{padding-bottom:48px} .foot .wrap{grid-template-columns:auto 1fr 1fr;gap:56px;align-items:start} }
 
-/* ============ Sticky phone bar (mobile only) ============ */
-.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.25fr 1fr;border-top:2px solid var(--ink)}
+/* ============ Sticky phone bar (mobile) ============ */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.25fr 1fr;border-top:2px solid var(--ink);transform:translateY(0);transition:transform .35s var(--out)}
 .callbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font-weight:800;font-stretch:108%;text-decoration:none;font-size:1rem}
 .callbar .c1{background:var(--yellow);color:var(--ink)}
 .callbar .c2{background:var(--ink);color:var(--paper)}
 .callbar svg{width:18px;height:18px}
 @media (min-width:900px){ .callbar{display:none} }
 
-@media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important} }
+/* ============ Reduced motion: everything visible, nothing moves ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .ph.rv{opacity:1!important;transform:none!important}
+  .js .ph.rv img{transform:none!important;clip-path:none!important}
+  .js .points li.rv::before{transform:none!important}
+  .ticker{overflow-x:auto}
+  .thanks path{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
 
-<!-- Reusable Google "G" mark (real logo colors) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
   <symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1z"/></symbol>
@@ -254,51 +340,58 @@ p{margin:0}
     <span class="logo"><img src="assets/logo-all-thingz-hd.webp" alt="All Thingz Electric" width="300" height="88"></span>
     <div class="top-call">
       <a class="num" href="tel:+19497992034" data-cta="header-number"><small>Open 7 days, 8am to 6pm</small><b>(949) 799-2034</b></a>
-      <a class="btn btn-y" href="tel:+19497992034" data-cta="header"><svg><use href="#ph"/></svg>Call now</a>
+      <a class="btn btn-y" href="tel:+19497992034" data-cta="header"><svg class="ic"><use href="#ph"/></svg>Call now</a>
     </div>
   </div>
 </header>
 
 <main>
-<!-- HERO: headline swaps by ?s= (see VARIANTS in the script at the bottom) -->
+<!-- HERO: headline swaps by ?s= (VARIANTS in assets/lp.js) -->
 <section class="hero">
-  <div class="hero-bg"><img src="assets/crew-rewire.webp" alt="" width="1200" height="630" fetchpriority="high"></div>
+  <div class="hero-bg" data-parallax><div class="zoom"><img src="assets/crew-rewire.webp" alt="" width="1200" height="630" fetchpriority="high"></div></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="rating"><svg class="g" aria-hidden="true"><use href="#g"/></svg><span>5.0</span><span class="stars" aria-hidden="true">★★★★★</span><span>on Google</span></p>
+      <p class="rating"><svg class="g" aria-hidden="true"><use href="#g"/></svg><b>5.0</b><span class="stars" aria-hidden="true"><i style="--i:0">★</i><i style="--i:1">★</i><i style="--i:2">★</i><i style="--i:3">★</i><i style="--i:4">★</i></span><span>from 406 Google reviews</span></p>
       <h1 data-v="h1">A <span class="hl">$79 panel check</span> for Mission Viejo homes</h1>
       <p class="sub" data-v="sub">A licensed electrician works through our 99-point card and tells you what's fine and what isn't.</p>
-      <div class="hero-cta"><a class="btn btn-y" href="tel:+19497992034" data-cta="hero"><svg><use href="#ph"/></svg>Call (949) 799-2034</a></div>
+      <div class="hero-cta"><a class="btn btn-y" href="tel:+19497992034" data-cta="hero"><svg class="ic"><use href="#ph"/></svg>Call (949) 799-2034</a></div>
       <p class="terms"><b>$79 covers the visit and the check.</b> Any repair is quoted in writing first, and you decide.</p>
     </div>
 
     <div class="book" id="book">
       <!-- TODO go-live: replace the placeholder action with ATE's GHL form or TrackPilot webhook.
-           While the action contains "TODO", the script below does NOT send anything. -->
+           While the action contains "TODO", assets/lp.js does NOT send anything. -->
       <form id="leadForm" action="https://TODO-ghl-webhook.invalid/ate-79-panel-check" method="post" novalidate>
+        <div class="prog" aria-hidden="true"><i class="on"></i><i></i></div>
         <h2>Have us call you</h2>
-        <p class="bsub">Tap what's going on. We call back to set a time.</p>
-        <fieldset class="q">
-          <legend>What's going on?</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="need" value="Panel check, older home" checked><span>Panel check, older home</span></label>
-            <label class="chip"><input type="radio" name="need" value="Breaker keeps tripping"><span>Breaker keeps tripping</span></label>
-            <label class="chip"><input type="radio" name="need" value="Outlets or lights stopped working"><span>Outlets or lights out</span></label>
-            <label class="chip"><input type="radio" name="need" value="Something else"><span>Something else</span></label>
-          </div>
-        </fieldset>
-        <div class="fields">
-          <div class="f full"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" autocapitalize="words" required></div>
-          <div class="f"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
-          <div class="f"><label for="fZip">ZIP</label><input id="fZip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></div>
+        <p class="bsub" data-step-sub>Tap what's going on. We call back to set a time.</p>
+        <div class="step step1">
+          <fieldset class="q">
+            <legend>What's going on?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="need" value="Panel check, older home" checked><span>Panel check, older home</span></label>
+              <label class="chip"><input type="radio" name="need" value="Breaker keeps tripping"><span>Breaker keeps tripping</span></label>
+              <label class="chip"><input type="radio" name="need" value="Outlets or lights stopped working"><span>Outlets or lights out</span></label>
+              <label class="chip"><input type="radio" name="need" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
         </div>
-        <input type="hidden" name="offer" value="$79 panel check">
-        <input type="hidden" name="variant"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="gclid">
-        <p class="err" role="alert" id="fErr"></p>
-        <button class="btn btn-k" type="submit">Call me back</button>
+        <div class="step step2">
+          <p class="picked" hidden><span data-picked></span><button type="button" data-change>Change</button></p>
+          <div class="fields">
+            <div class="f full"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" autocapitalize="words" required></div>
+            <div class="f"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div class="f"><label for="fZip">ZIP</label><input id="fZip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></div>
+          </div>
+          <input type="hidden" name="offer" value="$79 panel check">
+          <input type="hidden" name="variant"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="gclid">
+          <p class="err" role="alert" id="fErr"></p>
+          <button class="btn btn-k" type="submit">Call me back</button>
+        </div>
         <p class="alt">Rather talk now? <a href="tel:+19497992034" data-cta="form">(949) 799-2034</a></p>
       </form>
       <div class="thanks" role="status">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33l9 9 17-19"/></svg>
         <h3>Got it. We'll call you.</h3>
         <p>We answer 7 days, 8am to 6pm. In a hurry? Call <a href="tel:+19497992034">(949) 799-2034</a>.</p>
       </div>
@@ -306,34 +399,46 @@ p{margin:0}
   </div>
 </section>
 
-<!-- PROOF BAND -->
+<!-- PROOF BAND: the rating is the loudest proof on the page -->
 <section class="proof" aria-label="Why homeowners call All Thingz Electric">
   <div class="wrap">
-    <ul>
-      <li><b><svg class="g" aria-hidden="true"><use href="#g"/></svg>5.0 on Google</b><span>Our Google business rating</span></li>
-      <li><b>License #1084610</b><span>California C-10 electrical contractor</span></li>
-      <li><b>Open 7 days</b><span>8am to 6pm, every day of the week</span></li>
-      <li><b>Aliso Viejo shop</b><span>26791 Aliso Creek Rd</span></li>
-    </ul>
+    <div class="item big rv"><svg class="g" aria-hidden="true"><use href="#g"/></svg><div><div class="num">5.0</div></div><div><span class="stars" aria-hidden="true">★★★★★</span><span><b style="display:inline;font-size:inherit"><span data-count="406" style="display:inline;margin:0">406</span></b> Google reviews</span></div></div>
+    <div class="item rv" style="--i:1"><b>License #1084610</b><span>California C-10 electrical contractor</span></div>
+    <div class="item rv" style="--i:2"><b>Open 7 days</b><span>8am to 6pm, every day of the week</span></div>
+    <div class="item rv" style="--i:3"><b>Aliso Viejo shop</b><span>26791 Aliso Creek Rd</span></div>
   </div>
+</section>
+
+<!-- REVIEW TICKER: real Google review lines, one marquee on the page -->
+<section class="ticker" aria-label="From Google reviews">
+  <ul>
+    <li><i aria-hidden="true">★★★★★</i><q>The 5 star ratings are real.</q><span>Terry Ohan</span></li>
+    <li><i aria-hidden="true">★★★★★</i><q>They actually answer the phone when I call.</q><span>Lisa Chace</span></li>
+    <li><i aria-hidden="true">★★★★★</i><q>Educated me on how the wiring in our house worked.</q><span>Sean McCann</span></li>
+    <li><i aria-hidden="true">★★★★★</i><q>Couldn't find a more honest straight forward team.</q><span>Brian Kazarian</span></li>
+    <li><i aria-hidden="true">★★★★★</i><q>Explained everything to us patiently.</q><span>Rahina Mahtab</span></li>
+    <li><i aria-hidden="true">★★★★★</i><q>A fair, clear and honest estimate.</q><span>Jana Alayra</span></li>
+    <li><i aria-hidden="true">★★★★★</i><q>Very competitive pricing and honesty.</q><span>Nathan Roberts</span></li>
+    <li><i aria-hidden="true">★★★★★</i><q>They explained the entire process well.</q><span>Rick Francis</span></li>
+  </ul>
 </section>
 
 <!-- WHAT THE CARD COVERS -->
 <section class="card-sec">
   <div class="wrap card-grid">
-    <figure class="card-photo" style="margin:0">
-      <img src="assets/crew-panel.webp" alt="All Thingz Electric electricians at an opened outdoor electrical panel" width="1200" height="1500" loading="lazy">
-      <figcaption>Our crew at a South OC panel.</figcaption>
-    </figure>
     <div>
-      <p class="eyebrow">The 99-point card</p>
-      <h2>What your electrician checks for $79</h2>
-      <p class="lead">Every visit runs off the same physical card, point by point. These are the parts homeowners ask about most.</p>
+      <figure class="ph card-photo rv"><img src="assets/crew-panel.webp" alt="All Thingz Electric electricians at an opened outdoor electrical panel" width="1200" height="1500" loading="lazy"></figure>
+      <p class="cap">Our crew at a South OC panel.</p>
+    </div>
+    <div>
+      <p class="eyebrow rv">The 99-point card</p>
+      <h2 class="rv" style="--i:1">What your electrician checks for $79</h2>
+      <p class="lead rv" style="--i:2">Every visit runs off the same physical card, point by point. These are the parts homeowners ask about most.</p>
       <ul class="points">
-        <li><h3>The panel and every breaker</h3><p>Breaker condition, labeling, and any sign of heat damage inside the panel.</p></li>
-        <li><h3>GFCI protection</h3><p>Whether the outlets near water and outdoors are protected the way they should be.</p></li>
-        <li><h3>Aluminum wiring</h3><p>We look for aluminum branch wiring and tell you what it means for your house.</p></li>
-        <li><h3>Whatever made you call</h3><p>A breaker that trips, a dead outlet or a flickering light gets traced to the cause.</p></li>
+        <li class="rv" style="--i:0"><h3>The panel and every breaker</h3><p>Breaker condition, labeling, and any sign of heat damage inside the panel.</p></li>
+        <li class="rv" style="--i:1"><h3>GFCI protection</h3><p>Whether the outlets near water and outdoors are protected the way they should be.</p></li>
+        <li class="rv" style="--i:2"><h3>Aluminum wiring</h3><p>We look for aluminum branch wiring and tell you what it means for your house.</p></li>
+        <li class="rv" style="--i:3"><h3>Whatever made you call</h3><p>A breaker that trips, a dead outlet or a flickering light gets traced to the cause.</p></li>
       </ul>
     </div>
   </div>
@@ -343,28 +448,28 @@ p{margin:0}
 <section class="price">
   <div class="wrap price-grid">
     <div>
-      <div class="fig" aria-hidden="true">$79</div>
-      <h2>Any repair waits for your yes</h2>
-      <p class="lead">$79 covers the electrician's visit and the 99-point check, or the diagnosis if something is already wrong. If anything needs fixing, you get the price in writing before work starts.</p>
-      <p class="note">A new panel is a big check, and plenty of panels have another 10 or 15 years in them. If yours does, we'll tell you.</p>
+      <div class="fig rv" aria-hidden="true">$<span data-count="79">79</span></div>
+      <h2 class="rv" style="--i:1">Any repair waits for your yes</h2>
+      <p class="lead rv" style="--i:2">$79 covers the electrician's visit and the 99-point check, or the diagnosis if something is already wrong. If anything needs fixing, you get the price in writing before work starts.</p>
+      <p class="note rv" style="--i:3">A new panel is a big check, and plenty of panels have another 10 or 15 years in them. If yours does, we'll tell you.</p>
     </div>
     <div>
       <ol class="steps">
-        <li><span class="n">01</span><h3>Call or send the form</h3><p>We answer 7 days, 8am to 6pm, and set a time that works for you.</p></li>
-        <li><span class="n">02</span><h3>Your electrician runs the card</h3><p>Panel, breakers, GFCI, wiring, and the problem that made you call.</p></li>
-        <li><span class="n">03</span><h3>You get answers and written prices</h3><p>Fix it with us, wait, or think it over. You decide what happens next.</p></li>
+        <li class="rv" style="--i:0"><span class="n">01</span><h3>Call or send the form</h3><p>We answer 7 days, 8am to 6pm, and set a time that works for you.</p></li>
+        <li class="rv" style="--i:1"><span class="n">02</span><h3>Your electrician runs the card</h3><p>Panel, breakers, GFCI, wiring, and the problem that made you call.</p></li>
+        <li class="rv" style="--i:2"><span class="n">03</span><h3>You get answers and written prices</h3><p>Fix it with us, wait, or think it over. You decide what happens next.</p></li>
       </ol>
-      <a class="btn btn-y" href="tel:+19497992034" data-cta="price"><svg><use href="#ph"/></svg>Call (949) 799-2034</a>
+      <a class="btn btn-y rv" style="--i:3" href="tel:+19497992034" data-cta="price"><svg class="ic"><use href="#ph"/></svg>Call (949) 799-2034</a>
     </div>
   </div>
 </section>
 
-<!-- REVIEWS: the lead quote swaps by ?s= -->
+<!-- REVIEWS: lead quote swaps by ?s= -->
 <section class="reviews">
   <div class="wrap">
     <div class="rev-head">
-      <h2>Homeowners say our electricians explain it straight</h2>
-      <p class="rev-g"><svg class="g" aria-hidden="true"><use href="#g"/></svg>5.0 on Google</p>
+      <h2 class="rv">Homeowners say our electricians explain it straight</h2>
+      <p class="rev-g rv" style="--i:1"><svg class="g" aria-hidden="true"><use href="#g"/></svg>5.0 from 406 Google reviews</p>
     </div>
     <div class="rev-grid">
       <figure class="quote big" data-rev="lead"></figure>
@@ -376,15 +481,13 @@ p{margin:0}
 <!-- CREW -->
 <section class="crew">
   <div class="wrap crew-grid">
-    <figure class="crew-photo" style="margin:0">
-      <img src="assets/owner-van.webp" alt="An All Thingz Electric electrician beside a company van in South Orange County" width="1200" height="1500" loading="lazy">
-    </figure>
+    <figure class="ph crew-photo rv"><img src="assets/owner-van.webp" alt="An All Thingz Electric electrician beside a company van in South Orange County" width="1200" height="1500" loading="lazy"></figure>
     <div>
-      <p class="eyebrow">Who comes out</p>
-      <h2>Anthony Feeney's crew, working out of Aliso Viejo</h2>
-      <p class="lead">All Thingz Electric is Anthony's shop on Aliso Creek Road. Customers name our electricians in their reviews, people like Jaxsen, Reed and Robert, and they're the ones who show up at your door.</p>
-      <blockquote class="pull">“Couldn't find a more honest straight forward team.”<cite>Brian Kazarian, Google review, October 2026</cite></blockquote>
-      <p class="lic"><b>California License C-10 #1084610.</b> Active with the Contractors State License Board.</p>
+      <p class="eyebrow rv">Who comes out</p>
+      <h2 class="rv" style="--i:1">Anthony Feeney's crew, working out of Aliso Viejo</h2>
+      <p class="lead rv" style="--i:2">All Thingz Electric is Anthony's shop on Aliso Creek Road. Customers name our electricians in their reviews, people like Jaxsen, Reed and Robert, and they're the ones who show up at your door.</p>
+      <blockquote class="pull rv" style="--i:3">“Couldn't find a more honest straight forward team.”<cite>Brian Kazarian, Google review, October 2026</cite></blockquote>
+      <p class="lic rv" style="--i:4"><b>California License C-10 #1084610.</b> Active with the Contractors State License Board.</p>
     </div>
   </div>
 </section>
@@ -392,8 +495,8 @@ p{margin:0}
 <!-- FAQ -->
 <section class="faq">
   <div class="wrap faq-grid">
-    <div><h2>Before you book</h2><p style="margin-top:16px;color:#d9d7cf">Rather ask a person? Call <a href="tel:+19497992034" data-cta="faq-side" style="color:var(--yellow);font-weight:700">(949) 799-2034</a>, 7 days, 8am to 6pm.</p></div>
-    <div>
+    <div class="side rv"><h2>Before you book</h2><p>Rather ask a person? Call <a href="tel:+19497992034" data-cta="faq-side">(949) 799-2034</a>, 7 days, 8am to 6pm.</p></div>
+    <div class="rv" style="--i:1">
       <details open><summary>What does the $79 cover?</summary><p>The electrician's visit and the 99-point check on your panel, or the diagnosis if something is already wrong. Any repair is quoted in writing before work starts, and you decide whether to go ahead.</p></details>
       <details><summary>Will you push me to replace my panel?</summary><p>No. If your panel has years left, we tell you that. If it needs work, you get your options and a written price for each.</p></details>
       <details><summary>How soon can you come out?</summary><p>Call <a href="tel:+19497992034" data-cta="faq">(949) 799-2034</a>. We answer 7 days, 8am to 6pm, and book the first open time that works for you.</p></details>
@@ -405,16 +508,15 @@ p{margin:0}
 
 <!-- FINAL CALL -->
 <section class="final">
-  <div class="wrap">
-    <div>
-      <h2>Find out where your panel stands for $79</h2>
-      <p style="margin-top:14px">Mission Viejo and South OC. Open 7 days, 8am to 6pm.</p>
-    </div>
-    <div class="row">
-      <a class="btn btn-k" href="tel:+19497992034" data-cta="final"><svg><use href="#ph"/></svg>Call (949) 799-2034</a>
+  <div class="final-copy">
+    <h2 class="rv">Find out where your panel stands for $79</h2>
+    <p class="rv" style="--i:1">Mission Viejo and South OC. Open 7 days, 8am to 6pm.</p>
+    <div class="row rv" style="--i:2">
+      <a class="btn btn-k" href="tel:+19497992034" data-cta="final"><svg class="ic"><use href="#ph"/></svg>Call (949) 799-2034</a>
       <a class="ghost" href="#book">Have us call you</a>
     </div>
   </div>
+  <figure class="ph rv"><img src="assets/hero-panel.webp" alt="All Thingz Electric electrician working on a garage electrical panel" width="1200" height="1248" loading="lazy"></figure>
 </section>
 </main>
 
@@ -431,79 +533,6 @@ p{margin:0}
   <a class="c2" href="#book">Call me back</a>
 </nav>
 
-<script>
-/* ATE $79 page: headline variants by ?s=, reviews, and the call-back form.
-   Variants: (none) or ?s=panel-check  |  ?s=breaker-tripping  |  ?s=old-panel
-   Each changes the H1, the one-line sub, the preselected form answer and the lead review. */
-(function(){
-  var p = new URLSearchParams(location.search);
-
-  var REVIEWS = {
-    pamela: {stars:5, text:"After checking our outside electrical panel, he advised us due to the age of the panel, 34 years, it is a good idea to replace it before anything serious occurs.", who:"Pamela Sanchez", when:"Google review, November 2026"},
-    annie:  {stars:5, text:"I originally called for a panel upgrade estimate, and he quickly identified a serious safety issue with my 1970s panel.", who:"Annie J", when:"Google review, March 2025"},
-    romel:  {stars:5, text:"Power stopped. 2 circuit breakers faulty and replaced. Reed was prompt, professional, and effective.", who:"Romel Posada", when:"Google review, August 2026"}
-  };
-
-  var VARIANTS = {
-    'panel-check': {
-      h1:'A <span class="hl">$79 panel check</span> for Mission Viejo homes',
-      sub:"A licensed electrician works through our 99-point card and tells you what's fine and what isn't.",
-      need:'Panel check, older home', lead:'pamela', side:['annie','romel'] },
-    'breaker-tripping': {
-      h1:'Breaker tripping? <span class="hl">Find the cause for $79</span>',
-      sub:'A licensed electrician tracks down why it trips and tells you if a smaller repair will fix it.',
-      need:'Breaker keeps tripping', lead:'romel', side:['pamela','annie'] },
-    'old-panel': {
-      h1:'Original panel? <span class="hl">Have it checked for $79</span>',
-      sub:'You may not need a new panel for another 10 to 15 years. A licensed electrician will tell you straight.',
-      need:'Panel check, older home', lead:'annie', side:['pamela','romel'] }
-  };
-
-  var key = p.get('s'); if (!VARIANTS[key]) key = 'panel-check';
-  var v = VARIANTS[key];
-  document.querySelector('[data-v="h1"]').innerHTML = v.h1;
-  document.querySelector('[data-v="sub"]').textContent = v.sub;
-  var radio = document.querySelector('input[name="need"][value="'+v.need+'"]'); if (radio) radio.checked = true;
-
-  function quote(r, big){
-    var f = document.createElement('figure'); f.className = 'quote ' + (big ? 'big' : 'sm');
-    f.innerHTML = '<span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote></blockquote><figcaption><b></b>, <span></span></figcaption>';
-    f.querySelector('blockquote').textContent = '“' + r.text + '”';
-    f.querySelector('b').textContent = r.who; f.querySelector('figcaption span').textContent = r.when;
-    return f;
-  }
-  var lead = document.querySelector('[data-rev="lead"]'), side = document.querySelector('[data-rev="side"]');
-  lead.replaceWith(quote(REVIEWS[v.lead], true));
-  v.side.forEach(function(k){ side.appendChild(quote(REVIEWS[k], false)); });
-
-  /* Hidden fields: variant + ad click data */
-  var form = document.getElementById('leadForm');
-  form.elements['variant'].value = key;
-  ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){ if (p.get(k)) form.elements[k].value = p.get(k); });
-
-  /* Form: validate, then post. Placeholder endpoint never sends. Non-production hosts send test:true. */
-  var PROD_HOST = 'allthingzelectric.com';
-  var err = document.getElementById('fErr');
-  form.addEventListener('submit', function(e){
-    e.preventDefault(); err.textContent = '';
-    var el = form.elements, name = el['name'], phone = el['phone'], zip = el['zip'], bad = null;
-    [name, phone, zip].forEach(function(i){ i.removeAttribute('aria-invalid'); });
-    var digits = phone.value.replace(/\D/g,'');
-    if (!name.value.trim()) bad = [name, 'Add your name so we know who to ask for.'];
-    else if (digits.length < 10) bad = [phone, 'Add a 10-digit phone number.'];
-    else if (!/^\d{5}$/.test(zip.value.trim())) bad = [zip, 'Add your 5-digit ZIP.'];
-    if (bad){ bad[0].setAttribute('aria-invalid','true'); bad[0].focus(); err.textContent = bad[1]; return; }
-
-    var data = {}; new FormData(form).forEach(function(val, k){ data[k] = val; });
-    data.test = location.hostname.indexOf(PROD_HOST) === -1;
-    var done = function(){ form.parentNode.classList.add('done'); };
-    var endpoint = form.getAttribute('action') || '';
-    if (/todo/i.test(endpoint)){ console.info('[preview] lead not sent, endpoint is a TODO placeholder', data); done(); return; }
-    fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
-      .then(function(r){ if (!r.ok) throw 0; done(); })
-      .catch(function(){ err.textContent = 'That did not go through. Please call (949) 799-2034.'; });
-  });
-})();
-</script>
+<script src="assets/lp.js"></script>
 </body>
 </html>
