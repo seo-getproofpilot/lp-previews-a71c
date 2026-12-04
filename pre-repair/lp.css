@@ -1,0 +1,110 @@
+/* PowerRoute repair landing page, shared styles for variants A and B.
+   Tokens come from the PRE service template v2.1 (ink, red, cool greys, Inter). No pink. */
+:root{
+  --ink:#0E121D; --ink-2:#161B29; --ink-3:#22283A;
+  --red:#D64339; --red-hot:#E82428; --red-dark:#B8332A;
+  --ground:#FFFFFF; --grey:#F4F5F7; --tile:#F1F2F4; --line:#E3E5EA;
+  --text:#1B2130; --muted:#5A6172; --on-ink:#C9CDD8;
+  --r-card:12px; --r-pill:50px;
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;scroll-padding-bottom:96px}
+.form-card{scroll-margin-top:84px}
+.form-ok{margin-top:14px;font-size:15px;font-weight:600;color:var(--ink);background:var(--tile);border-radius:10px;padding:12px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:var(--ground);font-size:17px;line-height:1.6;text-transform:none}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--ink);line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(34px,6.2vw,60px);font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.red{color:var(--red-hot)}
+.eyebrow{display:inline-block;background:var(--tile);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:var(--r-pill);margin-bottom:16px}
+.on-ink .eyebrow{background:var(--ink-3);color:#fff}
+section{padding:clamp(56px,8vw,104px) 0}
+.on-ink{background:var(--ink);color:var(--on-ink)}
+.on-ink h1,.on-ink h2,.on-ink h3{color:#fff}
+.grey{background:var(--grey)}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--muted);max-width:640px}
+.on-ink .lead{color:var(--on-ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;border-radius:var(--r-pill);padding:17px 28px;border:0;cursor:pointer;transition:background-color .15s,transform .15s,box-shadow .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-call{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(214,67,57,.7)}
+.btn-call:hover{background:var(--red-dark)}
+.btn-call:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--ink-3)}
+:focus-visible{outline:3px solid var(--red-hot);outline-offset:3px}
+
+/* Top bar */
+.topbar{background:#05070B;border-bottom:1px solid #1d2232;position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.topbar img{height:46px;width:auto}
+.topbar .tb-right{display:flex;align-items:center;gap:18px}
+.tb-open{color:#9AA1B2;font-size:14px;font-weight:600;display:none}
+.tb-open b{color:#fff}
+.topbar .btn{padding:11px 18px;font-size:16px}
+@media(min-width:860px){.tb-open{display:block}}
+
+/* Trust strip */
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--red-hot);flex:none}
+.stars{color:#FBBC04;letter-spacing:1px}
+
+/* Form card */
+.form-card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);color:var(--text)}
+.form-card h3,.on-ink .form-card h3{font-size:22px;margin-bottom:4px;color:var(--ink)}
+.form-card p.small{font-size:15px;color:var(--muted);margin-bottom:16px}
+.form-card label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin:12px 0 6px}
+.form-card input,.form-card select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.form-card input:focus,.form-card select:focus{border-color:var(--ink);outline:none}
+.form-card .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:14px;font-weight:500}
+.form-card .check input{width:18px;height:18px;margin-top:2px;flex:none}
+.form-card .btn{width:100%;margin-top:18px}
+.form-card .fine{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* Safety note */
+.safety{display:flex;gap:12px;align-items:flex-start;background:rgba(232,36,40,.1);border:1px solid rgba(232,36,40,.35);border-radius:12px;padding:14px 16px;font-size:15px;color:#fff;margin-top:22px;max-width:560px}
+.safety svg{width:22px;height:22px;color:var(--red-hot);flex:none;margin-top:1px}
+
+/* Reviews */
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:14px}
+.review blockquote{font-size:16.5px;color:var(--text)}
+.review .who{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--ink)}
+.review .who small{font-weight:500;color:var(--muted)}
+.g-mark{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:24px;line-height:1;color:var(--red-hot);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--muted);max-width:760px}
+
+/* Area chips */
+.area{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.area span{background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);padding:7px 14px;font-size:15px;font-weight:600}
+.on-ink .area span{background:var(--ink-2);border-color:var(--ink-3);color:#fff}
+
+/* Footer */
+footer{background:#05070B;color:#8A91A3;font-size:14px;padding:34px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer b{color:#fff}
+@media(min-width:860px){footer{padding-bottom:34px}}
+
+/* Sticky mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#05070B;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr;border-top:1px solid #1d2232}
+.callbar .btn{padding:15px 18px;font-size:17px}
+.callbar .btn-ghost{padding:15px 16px;font-size:15px}
+@media(min-width:860px){.callbar{display:none}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
