@@ -1,0 +1,107 @@
+/* v3 page script, beside Matthew's site.js (unchanged: entrance, lights-on hero, seams that draw on).
+   Adds: headline variants by ?s=, the two-step call-back form, item reveals, the job clip playing in view. */
+(function(){
+  var p = new URLSearchParams(location.search);
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. One variant per Google Ads ad group. The H1, the line under it, the preselected answer and the
+        first review card all match the search. */
+  var VARIANTS = {
+    'panel-check': { h1:'A <span class="hl">$79 panel check</span> for Mission Viejo homes',
+      sub:"A licensed electrician works through our 99-point card and tells you what's fine and what isn't.",
+      need:'Panel check, older home', lead:'pamela' },
+    'breaker-tripping': { h1:'Breaker tripping? <span class="hl">Find the cause for $79</span>',
+      sub:'A licensed electrician tracks down why it trips and tells you if a smaller repair will fix it.',
+      need:'Breaker keeps tripping', lead:'romel' },
+    'old-panel': { h1:'Original panel? <span class="hl">Have it checked for $79</span>',
+      sub:'You may not need a new panel for another 10 to 15 years. A licensed electrician will tell you straight.',
+      need:'Panel check, older home', lead:'annie' }
+  };
+  var key = p.get('s'); if (!VARIANTS[key]) key = 'panel-check';
+  var v = VARIANTS[key];
+  document.querySelector('[data-v="h1"]').innerHTML = v.h1;
+  document.querySelector('[data-v="sub"]').textContent = v.sub;
+  var radio = document.querySelector('input[name="need"][value="' + v.need + '"]'); if (radio) radio.checked = true;
+  var grid = document.querySelector('.rev-grid'), first = grid && grid.querySelector('[data-rev="' + v.lead + '"]');
+  if (first) grid.insertBefore(first, grid.firstChild);
+
+  /* 2. Items rise in as they arrive, staggered within each list */
+  var items = document.querySelectorAll('[data-item], .problem-photo');
+  document.querySelectorAll('.promises, .steps, .rev-grid').forEach(function(list){
+    [].forEach.call(list.children, function(li, i){ li.style.setProperty('--d', i % 3); });
+  });
+  if (still || !('IntersectionObserver' in window)) items.forEach(function(e){ e.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    items.forEach(function(e){ io.observe(e); });
+  }
+
+  /* 3. The job clip (a real 6-second ATE loop) loads near view and plays muted while on screen. Reduced motion keeps the poster. */
+  var clip = document.querySelector('.clip-vid');
+  if (clip && !still && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (e.isIntersecting) { if (!clip.src) clip.src = clip.dataset.src; clip.play().catch(function(){}); } else clip.pause();
+    }); }, { threshold: 0.35 }).observe(clip);
+  }
+
+  /* 4. Two-step call-back form */
+  var form = document.getElementById('leadForm'), book = document.getElementById('book');
+  var el = form.elements, bars = form.querySelectorAll('.prog i');
+  var picked = form.querySelector('.picked'), pickedTxt = form.querySelector('[data-picked]'), sub = form.querySelector('[data-step-sub]');
+  var err = form.querySelector('.form-err');
+  el['variant'].value = key;
+  ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){ if (p.get(k)) el[k].value = p.get(k); });
+
+  function toStep2(){
+    var r = form.querySelector('input[name="need"]:checked'); if (!r) return;
+    pickedTxt.textContent = r.value; picked.hidden = false;
+    book.classList.add('on2'); bars[1].classList.add('on');
+    sub.textContent = 'Where should we call you?';
+    setTimeout(function(){ el['name'].focus({ preventScroll: true }); }, 50);
+  }
+  function toStep1(){
+    book.classList.remove('on2'); bars[1].classList.remove('on');
+    sub.textContent = "Tap what's going on. We call you back to set a time.";
+    var r = form.querySelector('input[name="need"]:checked'); if (r) r.focus();
+  }
+  /* A tap on a tile moves on. Arrow keys only change the choice; Enter or Space moves on.
+     (Label clicks reach the radio too, so arrow presses are timed out instead of reading event.detail.) */
+  var arrowAt = 0;
+  form.querySelectorAll('.chip input').forEach(function(inp){
+    inp.addEventListener('keydown', function(e){
+      if (/Arrow/.test(e.key)) arrowAt = Date.now();
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.checked = true; toStep2(); }
+    });
+    inp.addEventListener('click', function(){ if (Date.now() - arrowAt > 150) setTimeout(toStep2, 160); });
+  });
+  form.querySelector('[data-change]').addEventListener('click', toStep1);
+
+  /* "Have us call you" in the close scrolls up to the form and opens it */
+  document.querySelectorAll('a[href="#book"]').forEach(function(a){ a.addEventListener('click', function(e){
+    e.preventDefault(); book.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+  }); });
+
+  var PROD_HOST = 'allthingzelectric.com';
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); err.textContent = '';
+    if (!book.classList.contains('on2')) { toStep2(); return; }
+    var name = el['name'], phone = el['phone'], zip = el['zip'], bad = null;
+    [name, phone, zip].forEach(function(i){ i.removeAttribute('aria-invalid'); });
+    if (!name.value.trim()) bad = [name, 'Add your name so we know who to ask for.'];
+    else if (phone.value.replace(/\D/g, '').length < 10) bad = [phone, 'Add a 10-digit phone number.'];
+    else if (!/^\d{5}$/.test(zip.value.trim())) bad = [zip, 'Add your 5-digit ZIP.'];
+    if (bad) { bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); err.textContent = bad[1]; return; }
+
+    var data = {}; new FormData(form).forEach(function(val, k){ data[k] = val; });
+    data.test = location.hostname.indexOf(PROD_HOST) === -1;
+    var done = function(){ book.classList.add('done'); };
+    var endpoint = form.getAttribute('action') || '';
+    /* TODO go-live: until the real webhook is in the action, nothing is sent */
+    if (/todo/i.test(endpoint)) { console.info('[preview] lead not sent, endpoint is a TODO placeholder', data); done(); return; }
+    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function(r){ if (!r.ok) throw 0; done(); })
+      .catch(function(){ err.textContent = 'That did not go through. Please call (949) 799-2034.'; });
+  });
+})();
