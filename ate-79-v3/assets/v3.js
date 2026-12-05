@@ -105,3 +105,9 @@
       .catch(function(){ err.textContent = 'That did not go through. Please call (949) 799-2034.'; });
   });
 })();
+
+/* Panel swap clip: same load-near-view and play-while-visible as the job clip */
+(function(){var v=document.querySelector('.swap-vid');if(!v)return;
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){});}else v.pause();});},{threshold:0.35}).observe(v);})();
