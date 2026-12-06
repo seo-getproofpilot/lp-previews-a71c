@@ -15,7 +15,7 @@
 <!-- Matthew's entrance runs in its short form on an ad page (0.75s), and never with reduced motion -->
 <script>(function(d){d.classList.add("js");try{if(/[?&]nointro/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("no-intro");else d.classList.add("intro-quick")}catch(e){d.classList.add("no-intro")}})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/v3.css?v=4">
+<link rel="stylesheet" href="assets/v3.css?v=5">
 <!-- TODO go-live: CallRail swap.js for this page's tracking number goes here -->
 </head>
 <body>
@@ -102,19 +102,19 @@
 
 <section class="problem issues paper halftone" data-section="problem" id="problem">
   <div class="wrap">
-    <header class="sec-head issues-head">
+    <header class="sec-head">
       <p class="label">Inside your panel</p>
       <h2>5 Problems That Could Be Happening in Your Panel Right Now</h2>
       <p class="sec-lede dark-ink">Most people never look inside their panel, and most of these don't show from the outside. Our electrician checks for all five on the $79 visit.</p>
     </header>
-    <ol class="issue-grid">
-      <li class="issue" data-item><span class="issue-n" aria-hidden="true">1</span><h3>Heat Building Up at the Breakers</h3><p>A loose or worn connection runs hot. Flickering lights can be one sign. A panel that overheats and melts has to be replaced.</p></li>
-      <li class="issue" data-item><span class="issue-n" aria-hidden="true">2</span><h3>A Breaker That Keeps Tripping</h3><p>Something on that circuit is overloaded, shorted or failing. Flipping the breaker back on resets the breaker, not the cause.</p></li>
-      <li class="issue" data-item><span class="issue-n" aria-hidden="true">3</span><h3>No GFCI Protection Near Water</h3><p>Kitchen, bath, garage and outdoor outlets should cut the power in a split second when current leaks where it shouldn't, like through water. A lot of older homes were built without it.</p></li>
-      <li class="issue" data-item><span class="issue-n" aria-hidden="true">4</span><h3>Aluminum Branch Wiring</h3><p>Some homes built in the mid '60s and early '70s were wired with aluminum. Its connections can loosen and heat up over the years.</p></li>
-      <li class="issue" data-item><span class="issue-n" aria-hidden="true">5</span><h3>A Panel Nobody Can Read</h3><p>Missing or wrong labels mean that when something goes out, you're flipping breakers and guessing which one runs what.</p></li>
-      <li class="issue issue-cta" data-item>
-        <p class="issue-cta-h">Our $79 check looks for all five</p>
+    <ol class="shelf">
+      <li class="obj issue" data-item><span class="issue-n" aria-hidden="true">1</span><div class="obj-pic"><img src="assets/img/orn/svc-panel.webp" alt="Screen-print drawing of a breaker panel" width="400" height="400" loading="lazy" decoding="async"></div><h3 class="svc-h"><img class="svc-bolt" src="assets/img/orn/mk-bolt.webp" alt="" width="139" height="220"><span class="plate">Heat Building Up at the Breakers</span></h3><p>A loose or worn connection runs hot. Flickering lights can be one sign. A panel that overheats and melts has to be replaced.</p></li>
+      <li class="obj issue" data-item><span class="issue-n" aria-hidden="true">2</span><div class="obj-pic"><img src="assets/img/orn/svc-repair.webp" alt="Screen-print drawing of wire strippers and a voltage tester" width="400" height="400" loading="lazy" decoding="async"></div><h3 class="svc-h"><img class="svc-bolt" src="assets/img/orn/mk-bolt.webp" alt="" width="139" height="220"><span class="plate">A Breaker That Keeps Tripping</span></h3><p>Something on that circuit is overloaded, shorted or failing. Flipping the breaker back on resets the breaker, not the cause.</p></li>
+      <li class="obj issue" data-item><span class="issue-n" aria-hidden="true">3</span><div class="obj-pic"><img src="assets/img/orn/svc-smart.webp" alt="Screen-print drawing of a wall plate" width="400" height="400" loading="lazy" decoding="async"></div><h3 class="svc-h"><img class="svc-bolt" src="assets/img/orn/mk-bolt.webp" alt="" width="139" height="220"><span class="plate">No GFCI Protection Near Water</span></h3><p>Kitchen, bath, garage and outdoor outlets should cut the power in a split second when current leaks where it shouldn't, like through water. A lot of older homes were built without it.</p></li>
+      <li class="obj issue" data-item><span class="issue-n" aria-hidden="true">4</span><div class="obj-pic"><img src="assets/img/orn/svc-repair.webp" alt="Screen-print drawing of wire strippers and a voltage tester" width="400" height="400" loading="lazy" decoding="async"></div><h3 class="svc-h"><img class="svc-bolt" src="assets/img/orn/mk-bolt.webp" alt="" width="139" height="220"><span class="plate">Aluminum Branch Wiring</span></h3><p>Some homes built in the mid '60s and early '70s were wired with aluminum. Its connections can loosen and heat up over the years.</p></li>
+      <li class="obj issue" data-item><span class="issue-n" aria-hidden="true">5</span><div class="obj-pic"><img src="assets/img/orn/svc-panel.webp" alt="Screen-print drawing of a breaker panel" width="400" height="400" loading="lazy" decoding="async"></div><h3 class="svc-h"><img class="svc-bolt" src="assets/img/orn/mk-bolt.webp" alt="" width="139" height="220"><span class="plate">A Panel Nobody Can Read</span></h3><p>Missing or wrong labels mean that when something goes out, you're flipping breakers and guessing which one runs what.</p></li>
+      <li class="obj issue-cta" data-item>
+        <h3>Our $79 check looks for all five</h3>
         <p>Caught early, some of these are a breaker or a connection fix, not a new panel. Plenty of panels have another 10 or 15 years in them.</p>
         <a class="btn btn-y callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="issues"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>Call (949) 799-2034</a>
       </li>
@@ -251,6 +251,6 @@
 </footer>
 <a class="callbar callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="sticky">Call (949) 799-2034</a>
 <script src="assets/site.js" defer></script>
-<script src="assets/v3.js?v=4" defer></script>
+<script src="assets/v3.js?v=5" defer></script>
 </body>
 </html>
