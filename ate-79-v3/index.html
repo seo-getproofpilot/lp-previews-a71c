@@ -15,7 +15,7 @@
 <!-- Matthew's entrance runs in its short form on an ad page (0.75s), and never with reduced motion -->
 <script>(function(d){d.classList.add("js");try{if(/[?&]nointro/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("no-intro");else d.classList.add("intro-quick")}catch(e){d.classList.add("no-intro")}})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/v3.css?v=3">
+<link rel="stylesheet" href="assets/v3.css?v=4">
 <!-- TODO go-live: CallRail swap.js for this page's tracking number goes here -->
 </head>
 <body>
@@ -40,8 +40,8 @@
 <section class="hero dark" data-section="hero" id="hero">
   <div class="hero-in wrap">
     <div class="hero-copy">
-      <h1><small class="h1-label"><svg class="g-lbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 406 Google reviews</small><span data-v="h1">A <span class="hl">$79 panel check</span> for Mission Viejo homes</span></h1>
-      <p class="hero-sub" data-v="sub">A licensed electrician works through our 99-point card and tells you what's fine and what isn't.</p>
+      <h1><small class="h1-label"><svg class="g-lbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 406 Google reviews</small><span data-v="h1">Know What Your Panel Needs After One <span class="hl">$79 Panel Check</span></span></h1>
+      <p class="hero-sub" data-v="sub">A licensed electrician runs our 99-point card at your Mission Viejo home and gives you a straight answer, not a sales pitch.</p>
       <div class="hero-acts">
         <a class="btn btn-y callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="hero"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>Call (949) 799-2034</a>
       </div>
@@ -100,19 +100,25 @@
   </ul>
 </section>
 
-<section class="problem paper halftone" data-section="problem" id="problem">
-  <div class="wrap problem-in">
-    <div class="problem-copy">
-      <p class="label">Mission Viejo panel check</p>
-      <h2>Most people never look inside their panel. So how would you know?</h2>
-      <p>A lot of Mission Viejo went up in the '60s, '70s and '80s, and the electrical in those homes is getting old.</p>
-      <p>It usually shows up as a breaker that keeps tripping or an outlet that starts to melt. By then you're calling in a hurry, and a panel that overheats doesn't leave you a choice about replacing it.</p>
-      <h3>The other worry is the visit itself</h3>
-      <p>Nobody wants to pay for a visit and get handed a quote for a whole new panel with no explanation and no other option.</p>
-      <p class="problem-turn">A new panel is a big check, and plenty of panels have another 10 or 15 years in them. The $79 check tells you which kind you have.</p>
-      <a class="btn btn-k callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="problem"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>Call (949) 799-2034</a>
-    </div>
-    <figure class="frame problem-photo"><img src="assets/img/photo/crew-rewire.webp" width="1200" height="630" alt="All Thingz Electric electrician at an opened panel with old wiring pulled out" loading="lazy" decoding="async"></figure>
+<section class="problem issues paper halftone" data-section="problem" id="problem">
+  <div class="wrap">
+    <header class="sec-head issues-head">
+      <p class="label">Inside your panel</p>
+      <h2>5 Problems That Could Be Happening in Your Panel Right Now</h2>
+      <p class="sec-lede dark-ink">Most people never look inside their panel, and most of these don't show from the outside. Our electrician checks for all five on the $79 visit.</p>
+    </header>
+    <ol class="issue-grid">
+      <li class="issue" data-item><span class="issue-n" aria-hidden="true">1</span><h3>Heat Building Up at the Breakers</h3><p>A loose or worn connection runs hot. Flickering lights can be one sign. A panel that overheats and melts has to be replaced.</p></li>
+      <li class="issue" data-item><span class="issue-n" aria-hidden="true">2</span><h3>A Breaker That Keeps Tripping</h3><p>Something on that circuit is overloaded, shorted or failing. Flipping the breaker back on resets the breaker, not the cause.</p></li>
+      <li class="issue" data-item><span class="issue-n" aria-hidden="true">3</span><h3>No GFCI Protection Near Water</h3><p>Kitchen, bath, garage and outdoor outlets should cut the power in a split second when current leaks where it shouldn't, like through water. A lot of older homes were built without it.</p></li>
+      <li class="issue" data-item><span class="issue-n" aria-hidden="true">4</span><h3>Aluminum Branch Wiring</h3><p>Some homes built in the mid '60s and early '70s were wired with aluminum. Its connections can loosen and heat up over the years.</p></li>
+      <li class="issue" data-item><span class="issue-n" aria-hidden="true">5</span><h3>A Panel Nobody Can Read</h3><p>Missing or wrong labels mean that when something goes out, you're flipping breakers and guessing which one runs what.</p></li>
+      <li class="issue issue-cta" data-item>
+        <p class="issue-cta-h">Our $79 check looks for all five</p>
+        <p>Caught early, some of these are a breaker or a connection fix, not a new panel. Plenty of panels have another 10 or 15 years in them.</p>
+        <a class="btn btn-y callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="issues"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>Call (949) 799-2034</a>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -121,21 +127,21 @@
   <div class="wrap">
     <header class="sec-head center">
       <p class="label label-cy">The 99-point card</p>
-      <h2>One card, 99 points, the same steps on every visit</h2>
-      <p class="sec-lede">Your electrician works through a physical card, point by point, so you see what was checked and why. These are the parts homeowners ask about most.</p>
+      <h2>We Run a 99-Point Check and Show You What We Found</h2>
+      <p class="sec-lede">Your electrician works through a physical card, point by point, so you see what was checked and why. Here is what you get on the visit.</p>
     </header>
     <div class="seal-grid">
       <ul class="promises promises-l">
-        <li class="promise" data-item><img src="assets/img/orn/mk-shield.webp" alt="" width="72" height="72" loading="lazy"><div><h3>The panel and every breaker</h3><p>Breaker condition, labeling, and any sign of heat damage inside the panel.</p></div></li>
-        <li class="promise" data-item><img src="assets/img/orn/mk-bolt.webp" alt="" width="72" height="72" loading="lazy"><div><h3>GFCI protection</h3><p>Whether the outlets near water and outdoors are protected the way they should be.</p></div></li>
-        <li class="promise" data-item><img src="assets/img/orn/mk-magnifier.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Aluminum wiring</h3><p>We look for aluminum branch wiring and tell you what it means for your house.</p></div></li>
+        <li class="promise" data-item><img src="assets/img/orn/mk-shield.webp" alt="" width="72" height="72" loading="lazy"><div><h3>A physical card, point by point</h3><p>Your electrician works through the same 99 points the same way on every visit.</p></div></li>
+        <li class="promise" data-item><img src="assets/img/orn/mk-bolt.webp" alt="" width="72" height="72" loading="lazy"><div><h3>We show you what we found</h3><p>You see the breaker, connection or outlet we're talking about for yourself.</p></div></li>
+        <li class="promise" data-item><img src="assets/img/orn/mk-magnifier.webp" alt="" width="72" height="72" loading="lazy"><div><h3>What can wait, and what can't</h3><p>Not everything we find needs fixing today. We tell you which is which.</p></div></li>
       </ul>
       <figure class="van clip" aria-label="All Thingz Electric electrician checking the breakers in a new panel">
         <video class="clip-vid" muted loop playsinline preload="none" poster="assets/video/DG8anB_poBv.webp" data-src="assets/video/DG8anB_poBv-loop.mp4" aria-hidden="true"></video>
         <figcaption>A real All Thingz job</figcaption>
       </figure>
       <ul class="promises promises-r">
-        <li class="promise" data-item><img src="assets/img/orn/mk-phone.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Whatever made you call</h3><p>A breaker that trips, a dead outlet or a flickering light gets traced to the cause.</p></div></li>
+        <li class="promise" data-item><img src="assets/img/orn/mk-phone.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Whatever made you call</h3><p>A breaker that trips, a dead outlet or a flickering light gets diagnosed.</p></div></li>
         <li class="promise" data-item><img src="assets/img/orn/mk-tag.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Prices in writing</h3><p>Anything that needs work gets a written price before anyone starts.</p></div></li>
         <li class="promise" data-item><img src="assets/img/orn/mk-clipboard.webp" alt="" width="72" height="72" loading="lazy"><div><h3>You decide</h3><p>Fix it with us, wait, or think it over. Nothing gets fixed without your OK.</p></div></li>
       </ul>
@@ -148,7 +154,7 @@
     <div class="process-stick">
       <p class="label">Your $79 visit</p>
       <p class="fig" aria-hidden="true">$79</p>
-      <h2>What happens after you call</h2>
+      <h2>Call Today and Know Where Your Panel Stands After One Visit</h2>
       <p>$79 covers the electrician's visit and the 99-point check, or the diagnosis if something is already wrong. If anything needs fixing, you get the price in writing before work starts.</p>
       <a class="btn btn-k callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="process"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg>Call (949) 799-2034</a>
     </div>
@@ -166,7 +172,7 @@
     <div class="reviews-top">
       <header class="sec-head">
         <p class="label">Google reviews</p>
-        <h2>406 Google reviews.<br>Rated 5.0.</h2>
+        <h2>See Why 406 Google Reviewers Rate Us 5.0</h2>
         <p class="rev-sub">Homeowners wrote these after a panel or breaker visit. Most of them name the electrician who came out.</p>
       </header>
       <div class="pf pf-solo" aria-label="Google, rated 5.0 from 406 reviews"><svg class="pf-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg><span class="pf-name">Google</span><span class="pf-score"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span></span><span class="pf-count">406 reviews</span></div>
@@ -183,7 +189,7 @@
     <figure class="frame owner-photo"><img src="assets/img/photo/crew-panel.webp" width="1200" height="1500" alt="Three All Thingz Electric electricians at an opened wall panel on a South Orange County home" loading="lazy" decoding="async"><div class="swap-frame" style="position:absolute;width:38%"><video class="swap-vid" muted loop playsinline preload="none" poster="assets/video/panel-swap.webp" data-src="assets/video/panel-swap.mp4" aria-label="An old breaker panel changing into the new panel our crew installed"></video><span class="swap-tag">Before and after, one of our panel swaps</span></div></figure>
     <div class="owner-copy">
       <p class="label label-cy">Who comes out</p>
-      <h2>The licensed crew from our Aliso Viejo shop</h2>
+      <h2>A Licensed Electrician Comes Out, Not a Salesperson</h2>
       <p>Anthony owns All Thingz Electric. Customers name Jaxsen, Andrew, Michael and Robert in their reviews. Those are the electricians who show up at your door.</p>
       <blockquote class="core"><p>We're not about gimmicks.</p><cite>Anthony Feeney, owner</cite></blockquote>
       <ul class="owner-facts">
@@ -201,7 +207,7 @@
   <div class="wrap faq-in">
     <header class="sec-head">
       <p class="label">Before you book</p>
-      <h2>Questions people ask before a $79 panel check</h2>
+      <h2>Worried We'll Push a New Panel? Read This First</h2>
       <p class="sec-lede dark-ink">Rather ask a person? Call <a class="callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="faq-side">(949) 799-2034</a>, 7 days, 8am to 6pm.</p>
     </header>
     <div class="qs">
@@ -219,9 +225,9 @@
   <div class="wrap quote-in">
     <div class="quote-copy">
       <p class="label label-cy">P.S.</p>
-      <h2>Waiting lets the panel decide for you</h2>
+      <h2>Book Your $79 Check Before Your Panel Makes the Call for You</h2>
       <p>For $79, a licensed electrician runs the 99-point card on your panel and tells you what's fine and what isn't. Anything that needs work gets a written price, and you decide.</p>
-      <p>If a panel overheats and melts, replacing it stops being your call. A check now means you pick the timing.</p>
+      <p>If a panel overheats and melts, replacing it stops being your call. A check now gives you the time to plan it.</p>
     </div>
     <div class="close-card">
       <p class="card-plate">Book your $79 panel check</p>
@@ -245,6 +251,6 @@
 </footer>
 <a class="callbar callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="sticky">Call (949) 799-2034</a>
 <script src="assets/site.js" defer></script>
-<script src="assets/v3.js?v=3" defer></script>
+<script src="assets/v3.js?v=4" defer></script>
 </body>
 </html>

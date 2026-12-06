@@ -7,13 +7,13 @@
   /* 1. One variant per Google Ads ad group. The H1, the line under it, the preselected answer and the
         first review card all match the search. */
   var VARIANTS = {
-    'panel-check': { h1:'A <span class="hl">$79 panel check</span> for Mission Viejo homes',
-      sub:"A licensed electrician works through our 99-point card and tells you what's fine and what isn't.",
+    'panel-check': { h1:'Know What Your Panel Needs After One <span class="hl">$79 Panel Check</span>',
+      sub:'A licensed electrician runs our 99-point card at your Mission Viejo home and gives you a straight answer, not a sales pitch.',
       need:'Panel check, older home', lead:'pamela' },
-    'breaker-tripping': { h1:'Breaker tripping? <span class="hl">Find the cause for $79</span>',
+    'breaker-tripping': { h1:'Breaker Keeps Tripping? <span class="hl">Have It Diagnosed for $79</span>',
       sub:'A licensed electrician tracks down why it trips and tells you if a smaller repair will fix it.',
       need:'Breaker keeps tripping', lead:'romel' },
-    'old-panel': { h1:'Original panel? <span class="hl">Have it checked for $79</span>',
+    'old-panel': { h1:'Original Panel? Find Out If It Has Years Left, <span class="hl">for $79</span>',
       sub:'You may not need a new panel for another 10 to 15 years. A licensed electrician will tell you straight.',
       need:'Panel check, older home', lead:'annie' }
   };
