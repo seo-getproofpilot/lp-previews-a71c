@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/tech-at-meter.webp">
-<meta name="pp-build" content="pre-repair-v2 v=6 (12/7 Matthew notes)">
+<meta name="pp-build" content="pre-repair-v2 v=7 (12/7 Matthew notes)">
 <!-- Motion is opt-in: the .js class gates every entrance state, so the page is fully visible without JS -->
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -1070,7 +1070,8 @@ if (clip && !reduceMotion && 'IntersectionObserver' in window) {
 var topbar = document.getElementById('topbar');
 var bar = document.getElementById('callbar');
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(function (e) { bar.classList.toggle('show', !e[0].isIntersecting); document.body.classList.toggle('bar-up', !e[0].isIntersecting); }).observe(document.getElementById('heroCall'));
+  // The bar shows unless the hero call button is fully on screen (a half-visible button is not a call action)
+  new IntersectionObserver(function (e) { var off = e[0].intersectionRatio < 0.99; bar.classList.toggle('show', off); document.body.classList.toggle('bar-up', off); }, { threshold: [0, 0.99, 1] }).observe(document.getElementById('heroCall'));
   new IntersectionObserver(function (e) { topbar.classList.toggle('scrolled', !e[0].isIntersecting); }).observe(document.getElementById('h1'));
 } else { bar.classList.add('show'); }
 
