@@ -83,7 +83,11 @@
     e.preventDefault(); book.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }); });
 
-  var PROD_HOST = 'allthingzelectric.com';
+  /* 12/7: leads go to TrackPilot's leads-webhook as ATE's panel funnel, the same path panelprosoc.com uses.
+     TrackPilot emails contact@allthingzelectric.com (and Matthew) and adds the contact to ATE's GoHighLevel
+     for the speed-to-lead workflow. Test leads (?test=1 on the page URL, a "TEST" name or an @example.com
+     email) are logged by TrackPilot and never delivered. The endpoint sends no CORS header, so the post is
+     text/plain no-cors (a simple request) and the reply can't be read: a network failure shows the call line. */
   form.addEventListener('submit', function(e){
     e.preventDefault(); err.textContent = '';
     if (!book.classList.contains('on2')) { toStep2(); return; }
@@ -94,15 +98,25 @@
     else if (!/^\d{5}$/.test(zip.value.trim())) bad = [zip, 'Add your 5-digit ZIP.'];
     if (bad) { bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); err.textContent = bad[1]; return; }
 
-    var data = {}; new FormData(form).forEach(function(val, k){ data[k] = val; });
-    data.test = location.hostname.indexOf(PROD_HOST) === -1;
-    var done = function(){ book.classList.add('done'); };
+    var f = {}; new FormData(form).forEach(function(val, k){ f[k] = val; });
+    var parts = f.name.trim().split(/\s+/);
+    var payload = {
+      first_name: parts[0], last_name: parts.slice(1).join(' '),
+      phone: f.phone, zip: f.zip, service: f.need || '',
+      notes: '$79 panel check request. Issue: ' + (f.need || 'not picked') + '. ZIP ' + f.zip + '. Wants a call back to set a time.',
+      lead_stage: '$79 panel check, call back to book', offer: f.offer, variant: f.variant || 'default',
+      utm_source: f.utm_source, utm_medium: f.utm_medium, utm_campaign: f.utm_campaign, utm_term: f.utm_term, gclid: f.gclid,
+      funnel: 'panel_health_check', page_url: location.href, source_url: location.href
+    };
+    if (/[?&]test=1(&|$)/.test(location.search)) payload.test = true;
     var endpoint = form.getAttribute('action') || '';
-    /* TODO go-live: until the real webhook is in the action, nothing is sent */
-    if (/todo/i.test(endpoint)) { console.info('[preview] lead not sent, endpoint is a TODO placeholder', data); done(); return; }
-    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function(r){ if (!r.ok) throw 0; done(); })
-      .catch(function(){ err.textContent = 'That did not go through. Please call (949) 799-2034.'; });
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    var fail = function(){ btn.disabled = false; err.innerHTML = 'That did not go through. Please call <a href="tel:+19497992034" class="callrail-swap">(949) 799-2034</a>.'; };
+    if (!/^https:\/\//.test(endpoint)) { fail(); return; }
+    try {
+      fetch(endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload) })
+        .then(function(){ book.classList.add('done'); }, fail);
+    } catch (x) { fail(); }
   });
 })();
 

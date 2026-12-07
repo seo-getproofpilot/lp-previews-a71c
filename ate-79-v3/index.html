@@ -15,8 +15,9 @@
 <!-- Matthew's entrance runs in its short form on an ad page (0.75s), and never with reduced motion -->
 <script>(function(d){d.classList.add("js");try{if(/[?&]nointro/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("no-intro");else d.classList.add("intro-quick")}catch(e){d.classList.add("no-intro")}})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/v3.css?v=6">
-<!-- TODO go-live: CallRail swap.js for this page's tracking number goes here -->
+<link rel="stylesheet" href="assets/v3.css?v=7">
+<!-- ATE CallRail (company 389303399, same script as allthingzelectric.com and panelprosoc.com): swaps (949) 799-2034 for the visitor's source-pool number, e.g. a Google Ads number -->
+<script src="https://cdn.callrail.com/companies/389303399/95f0716bb48e71e57644/12/swap.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></symbol><symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1z"/></symbol></svg>
@@ -52,8 +53,8 @@
         <img class="lit" src="assets/img/photo/hero-panel.webp" srcset="assets/img/photo/hero-panel-640.webp 640w, assets/img/photo/hero-panel.webp 1200w" sizes="(max-width:900px) 100vw, 46vw" width="1200" height="1248" fetchpriority="high" alt="All Thingz Electric electrician in the black crew shirt working inside a home electrical panel">
       </figure>
       <div class="hero-card" id="book">
-        <!-- TODO go-live: point the action at ATE's GHL form or TrackPilot webhook. While it says TODO, v3.js sends nothing. -->
-        <form id="leadForm" action="https://TODO-ghl-webhook.invalid/ate-79-panel-check" method="post" novalidate>
+        <!-- Leads post to TrackPilot (ATE token, funnel panel_health_check): emails contact@allthingzelectric.com and adds the GHL contact. See v3.js. -->
+        <form id="leadForm" action="https://flwwktymgronwwtuvual.supabase.co/functions/v1/leads-webhook?provider=form&amp;t=c6823c1402daf1328b1b2a47103027c114a1b77fafb2c310" method="post" novalidate>
           <p class="card-plate">Book your $79 panel check</p>
           <div class="prog" aria-hidden="true"><i class="on"></i><i></i></div>
           <p class="bk-sub" data-step-sub>Tap what's going on. We call you back to set a time.</p>
@@ -251,6 +252,6 @@
 </footer>
 <a class="callbar callrail-swap" data-callrail="(949) 799-2034" href="tel:+19497992034" data-cta="sticky">Call (949) 799-2034</a>
 <script src="assets/site.js" defer></script>
-<script src="assets/v3.js?v=6" defer></script>
+<script src="assets/v3.js?v=7" defer></script>
 </body>
 </html>
