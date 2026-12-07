@@ -237,3 +237,21 @@ a[href^="tel:"]{white-space:nowrap}
   .swap-tag{left:auto;right:-4px;width:170%;font-size:11px;padding:6px 8px;text-align:right}
   .owner-photo{margin-bottom:64px}
 }
+
+/* 12/7 desktop fix. site.css stretches .owner-photo to the copy column's height (min-height 640px), which on our
+   longer copy made an 870px+ portrait frame that cropped to bare wall. Square crop on the crew instead (phones keep the 12/5 4:5 frame),
+   centred against the copy, with a smaller before/after clip hanging off the corner. */
+@media (min-width:901px){
+  .owner-in{align-items:center}
+  .owner-photo{height:auto;min-height:0;max-height:none;aspect-ratio:1/1;align-self:center}
+  .owner-photo img{object-position:50% 80%}
+  .js .owner-photo img{transform:none!important}
+  .owner-photo .swap-frame{width:27%!important;right:-34px;bottom:-40px}
+  .owner-photo .swap-tag{font-size:11.5px;padding:6px 8px}
+}
+/* 12/7: site.css lines each .obj up on a 5-row subgrid, which pushed the dark CTA card's heading into the
+   picture row and left a 150px gap above its text. Lay the card out as its own column, centred. */
+@media (min-width:641px){
+  .shelf>.obj.issue-cta{display:flex!important;flex-direction:column;justify-content:center;gap:0;align-self:stretch}
+  .issue-cta .btn{margin-top:18px}
+}
