@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/tech-at-meter.webp">
-<meta name="pp-build" content="pre-repair-v2 v=7 (12/7 Matthew notes)">
+<meta name="pp-build" content="pre-repair-v2 v=8 (12/7 Matthew notes)">
 <!-- Motion is opt-in: the .js class gates every entrance state, so the page is fully visible without JS -->
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -431,6 +431,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .sign .num{position:absolute;right:14px;top:8px;font-family:var(--display);font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(227,6,19,.35)}
 .sign h3{font-size:1.6rem;line-height:1.05;max-width:calc(100% - 44px);color:var(--ink)}
 .sign p{margin-top:10px;font-size:1.02rem;line-height:1.5;max-width:52ch}
+.sign-lines{margin:12px 0 0;max-width:56ch}
+.sign-lines dt{font-family:var(--label);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep);margin-top:12px}
+.sign-lines dt:first-child{margin-top:0}
+.sign-lines dd{margin:3px 0 0;font-size:1.02rem;line-height:1.5}
 .sign .urgent-tag{display:inline-block;margin-top:12px;font-family:var(--label);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep)}
 .sign-close{background:var(--ink);color:#fff;padding:24px 20px;border-left:5px solid var(--red)}
 .sign-close h3{color:#fff;font-size:1.7rem;max-width:16ch}
@@ -514,7 +518,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="PowerRoute Electric and Plumbing"><img src="img/logo.png" width="240" height="191" alt="PowerRoute Electric and Plumbing logo"></a>
     <div class="top-right">
-      <span class="top-hours">Van Nuys shop, 24/7 emergency service</span>
+      <span class="top-hours">Van Nuys shop</span>
       <a class="top-phone" href="tel:+13236162829" data-cta="head-number">(323) 616-2829</a>
       <a class="btn btn-red" href="tel:+13236162829" data-cta="head-call"><svg class="ph"><use href="#i-phone"/></svg>Call Now</a>
     </div>
@@ -583,20 +587,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
         <li><span class="label k">State license</span><span class="v">C-10 + C-36</span><span class="s">CSLB 1136300</span></li>
         <li data-fact="warranty"><span class="label k">Labor warranty</span><span class="v">2 Years</span><span class="s">on our repair work</span></li>
         <li><span class="label k">Our shop</span><span class="v">Van Nuys</span><span class="s">16735 Saticoy St</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- REVIEW TICKER: verbatim Google snippets (see FACTS.md). The script duplicates the list for a seamless loop. -->
-  <section class="ticker" aria-label="What customers wrote on Google">
-    <div class="ticker-track" id="tickerTrack">
-      <ul>
-        <li><span>"They immediately solved the problem and did not overcharge me."</span><span class="n">Bunny and Gavin</span><span class="s5" aria-hidden="true">★★★★★</span></li>
-        <li><span>"We really appreciate the honesty."</span><span class="n">Jocelyn I.</span><span class="s5" aria-hidden="true">★★★★★</span></li>
-        <li><span>"Super responsive and communicative."</span><span class="n">Lisa Bianconi</span><span class="s5" aria-hidden="true">★★★★★</span></li>
-        <li><span>"Power Route was very transparent and delivered high quality work."</span><span class="n">Edwin R.</span><span class="s5" aria-hidden="true">★★★★★</span></li>
-        <li><span>"Told them my issue, they gave a solution and executed."</span><span class="n">Tommy H.</span><span class="s5" aria-hidden="true">★★★★★</span></li>
-        <li><span>"He was able to promptly identify the issue and fix it."</span><span class="n">Tomas Martin-Mur</span><span class="s5" aria-hidden="true">★★★★★</span></li>
       </ul>
     </div>
   </section>
@@ -712,10 +702,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     <div class="wrap shop">
       <div>
         <p class="label eyebrow" style="color:var(--red-deep)">Where we work from</p>
-        <h2 id="shop-h">Our Van Nuys Trucks Cover the Valley, With 24/7 Emergency Electrical Service</h2>
+        <h2 id="shop-h">Our Van Nuys Trucks Cover the Valley</h2>
         <div class="shop-facts">
           <div><span class="label k">Shop</span><p class="v">16735 Saticoy St, Unit 102<span>Van Nuys, CA 91406</span></p></div>
-          <div><span class="label k">Hours</span><p class="v">Mon to Fri, 7 AM to 5 PM<span>Saturday, 8 AM to 2 PM. Emergency electrical service 24/7.</span></p></div>
+          <div><span class="label k">Hours</span><p class="v">Mon to Fri, 7 AM to 5 PM<span>Saturday, 8 AM to 2 PM</span></p></div>
         </div>
         <p class="areas">We cover the San Fernando Valley, Santa Clarita, Glendale, Burbank, Pasadena and central LA, including Sherman Oaks, Encino, Studio City, North Hollywood, Northridge, Woodland Hills and Chatsworth.</p>
         <p style="margin-top:20px"><a class="textlink" href="https://www.google.com/maps/search/?api=1&query=16735+Saticoy+St+Unit+102+Van+Nuys+CA+91406" target="_blank" rel="noopener">Get directions to the shop</a></p>
@@ -737,7 +727,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
       <div class="faq">
         <details open><summary>How much does a repair cost?</summary><p>It depends on what failed. Our <span data-trade>electrician</span> finds the cause first, then gives you the repair price at your home. You approve it before any repair starts.</p></details>
         <details><summary>Will you try to sell me something I don't need?</summary><p>No. We show you what failed and price the fix for that. If replacing something is the better long-term move, we tell you why and what it costs, and the choice is yours.</p></details>
-        <details><summary>Can you come after hours?</summary><p>The shop is open Monday to Friday, 7 AM to 5 PM, and Saturday, 8 AM to 2 PM, and emergency electrical service runs 24/7. Call (323) 616-2829 and the office tells you how soon someone can come out. <strong>If you see smoke, flames or sparking that won't stop, or smell gas, get out and call 911 first.</strong></p></details>
+        <details><summary>Can you come after hours?</summary><p>For an electrical emergency, yes. Call (323) 616-2829 any time and tell us what the house is doing. Other repairs are booked Monday to Friday, 7 AM to 5 PM, and Saturday, 8 AM to 2 PM. <strong>If you see smoke, flames or sparking that won't stop, or smell gas, get out and call 911 first.</strong></p></details>
         <details><summary>Do you do plumbing too?</summary><p>Yes. Our license, CSLB 1136300, covers C-10 electrical and C-36 plumbing. Leaks, water heaters, drains and repiping go through the same office and the same phone number.</p></details>
         <details data-fact="warranty"><summary>What if the repair doesn't hold?</summary><p>Our repair work carries a 2-year labor warranty. Call the office and we come back out.</p></details>
         <details><summary>Do you pull permits?</summary><p>When the repair needs one, yes. We handle LADBS permits and inspections.</p></details>
@@ -870,9 +860,9 @@ var VARIANTS = {
   'emergency-electrician': {
     title: 'Emergency Electrician in the Valley | PowerRoute, Van Nuys',
     bar: '24/7 emergency electrical service. Call (323) 616-2829',
-    eyebrow: 'Emergency electricians, 24/7, from Van Nuys',
-    h1: 'Power Out, Sparks or a Hot Smell? Call Our 24/7 Valley Electricians Now',
-    sub: 'Our electricians take emergency calls 24/7 from our Van Nuys shop. On site, we find what failed and price the repair before any work starts.',
+    eyebrow: 'Emergency electricians from our Van Nuys shop',
+    h1: 'Power Out, Sparks or a Hot Smell? Call Our 24/7 Valley Electricians',
+    sub: 'Tell us what the house is doing. On site, we find what failed and price the repair before any work starts.',
     img: 'img/tech-at-meter.webp', imgAlt: "A PowerRoute electrician in a branded uniform at a home's electric meter and panel",
     trade: 'electrical', signs: 'electrical', issue: 'Burning smell or sparking', show911: true, safety: SAFETY_ELEC
   },
@@ -892,12 +882,29 @@ var VARIANTS = {
 /* ---------- Big callouts. Body lines come from the symptom sources in FACTS.md. ---------- */
 var CLOSE_DEFAULT = { h: 'Seeing Any of These? Call Our Van Nuys Shop', p: 'Our {trade} finds the cause and prices the repair at your home before any work starts.' };
 var SIGNS = {
-  electrical: { eyebrow: "Don't reset it and hope", h2: '5 Signs Your Wiring Needs an Electrician Right Now', safety: "Smoke, flames or sparking that won't stop? Get out and call 911 first.", items: [
-    { t: 'A Burning Smell or Sparking', p: 'It can mean wiring or a device is overheating. Turn off that breaker if you can do it safely, stay clear of the spot, and call.', tag: 'Call now' },
-    { t: 'A Panel That Buzzes or Feels Hot', p: 'A breaker that is failing or not seated, a loose bus connection, or a panel carrying more than it was built for.', tag: 'Call now' },
-    { t: 'A Breaker That Keeps Tripping', p: 'Too much load on one circuit, a short on the line, or a breaker that has worn out. Resetting it again leaves the cause in place.' },
-    { t: "An Outlet That's Dead or Warm", p: 'A loose wire behind it, a tripped GFCI somewhere else on the circuit, or a worn outlet. Keep a warm outlet unplugged until it is checked.' },
-    { t: 'Lights That Flicker or Dim', p: 'A loose connection at the fixture or switch, a shared circuit under heavy load, or a loose neutral at the panel.' }
+  // Each card: what the customer notices (n), what we find on these calls (f), what to do now (d).
+  // Written from PRE's Housecall Pro job notes and Google reviews, see FACTS.md "Sign cards".
+  electrical: { eyebrow: 'What we see on service calls', h2: '5 Signs You Need an Electrician Right Now', safety: "Smoke, flames or sparking that won't stop? Get out and call 911 first.", items: [
+    { t: 'A Breaker That Keeps Shutting Off',
+      n: 'You reset it and it trips again, sometimes with a snap, a spark or a hum from the panel.',
+      f: 'One of four things. Too much on one circuit (a space heater and a microwave together is a common one), a short, a loose connection, or a breaker that has worn out.',
+      d: 'Stop resetting it. If you saw a spark, leave it off and call.' },
+    { t: 'A Warm Outlet or a Burning Smell',
+      n: 'An outlet or a plug that gets hot, a brown mark around the outlet, or a hot plastic smell you can\'t place.',
+      f: 'We pull the outlet and look for a loose wire that has been heating up, or an outlet that has worn out and no longer grips the plug.',
+      d: 'If you can tell which breaker it is, turn it off, then unplug what\'s on it. Don\'t use that outlet until it\'s fixed.' },
+    { t: 'Rooms or Outlets With No Power',
+      n: 'Two bedrooms go dark, or one outlet quits, and every breaker in the panel looks fine.',
+      f: 'We\'ve traced these to a tripped GFCI in another room, a loose wire at an outlet down the line, a failed breaker and a worn main breaker.',
+      d: 'Look for a tripped GFCI outlet in the kitchen, baths, garage or outside and reset it once. If it trips again or won\'t reset, leave it and call us.' },
+    { t: 'Lights That Flicker or Dip',
+      n: 'One light flickers, or every light in the house dips when the AC or the dryer kicks on.',
+      f: 'With one fixture, we check the connections at the fixture and the switch, and whether the dimmer matches the bulbs. When the whole house dips, we check the panel and the connections coming in from the utility.',
+      d: 'If it\'s one light, try a new bulb first. If the whole house dips, call.' },
+    { t: 'A Zinsco or Federal Pacific Panel',
+      n: 'Open the panel door. If the label says Zinsco or Federal Pacific Stab-Lok, the panel is likely 40 or more years old.',
+      f: 'We check the panel and each breaker, then tell you what can be repaired and whether a new panel makes sense, with a price for each.',
+      d: 'Hold off on adding an EV charger or a new AC until it\'s been checked.' }
   ] },
   plumbing: { eyebrow: "Don't wait on these", h2: '5 Plumbing Problems You Should Call About Right Now', safety: 'Smell gas? Leave the house, then call 911 or SoCalGas from outside.', items: [
     { t: 'A Gas Smell', p: 'It can mean a leak at an appliance connection or on the gas line. Leave the house and call from outside first. Once the utility makes it safe, we repair your side of the meter.', tag: 'Leave the house first' },
@@ -906,13 +913,7 @@ var SIGNS = {
     { t: 'A Drain That Keeps Backing Up', p: 'A clog in the branch line, or a problem in the main line if more than one fixture backs up.' },
     { t: 'No Hot Water', p: 'A failed part on the water heater, a gas or power supply problem, or a tank at the end of its life.' }
   ] },
-  panel99: { eyebrow: 'What the electrician checks', h2: '5 Problems Our $99 Check Can Catch in Your Panel and Outlets', safety: "Smoke, flames or sparking that won't stop? Get out and call 911 first.", items: [
-    { t: 'Heat or Buzzing at the Panel', p: 'A breaker that is failing or not seated, a loose bus connection, or a panel carrying more than it was built for.' },
-    { t: 'A Worn or Loose Breaker', p: 'A breaker that has worn out or is not seated can trip on a normal load. We look at each one in the panel.' },
-    { t: 'A Loose or Warm Outlet', p: 'A loose wire behind the outlet or a worn outlet can run warm before it fails.' },
-    { t: 'No GFCI Protection Near Water', p: "Kitchen, bath, garage and outdoor outlets are where GFCI protection matters, because it cuts the power when current leaks where it shouldn't. We check for it and test the GFCIs we can reach." },
-    { t: 'Loose Connections Behind Flickering Lights', p: 'A loose connection at a fixture or switch, or a loose neutral at the panel.' }
-  ] },
+  panel99: null, // filled below from the electrical cards
   drain99: { eyebrow: 'What the camera shows', h2: 'What Our $99 Camera Check Can Show Inside Your Main Line', safety: 'Smell gas? Leave the house, then call 911 or SoCalGas from outside.', items: [
     { t: 'Roots in the Line', p: 'Roots get into older sewer lines at the joints and catch what comes down the pipe.' },
     { t: 'A Crack or a Break', p: 'The camera can show where it is, and whether one section can be repaired instead of the whole line.' },
@@ -920,6 +921,8 @@ var SIGNS = {
     { t: 'Why It Keeps Coming Back', p: 'If the same drain backs up after every clearing, the camera can show the cause inside the pipe.' }
   ] }
 };
+
+SIGNS.panel99 = Object.assign({}, SIGNS.electrical, { eyebrow: 'What the $99 check looks for', h2: '5 Problems Our $99 Check Can Catch in Your Panel and Outlets' });
 
 /* ---------- OFFER. Change this ONE line to switch the page's offer: 'none' | 'repair50' | 'panel99' | 'drain99'.
    Terms are drafts until Albert picks on 12/8 (credit toward a repair, end date, who qualifies).
@@ -1022,17 +1025,16 @@ var grid = document.getElementById('signsGrid');
 function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 SG.items.forEach(function (it, i) {
   var li = document.createElement('li'); li.className = 'sign';
-  li.innerHTML = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><h3>' + esc(it.t) + '</h3><p>' + esc(it.p) + '</p>' + (it.tag ? '<span class="urgent-tag">' + esc(it.tag) + '</span>' : '');
+  var body = it.n
+    ? '<dl class="sign-lines"><dt>You notice</dt><dd>' + esc(it.n) + '</dd><dt>What we find</dt><dd>' + esc(it.f) + '</dd><dt>Do this now</dt><dd>' + esc(it.d) + '</dd></dl>'
+    : '<p>' + esc(it.p) + '</p>';
+  li.innerHTML = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><h3>' + esc(it.t) + '</h3>' + body + (it.tag ? '<span class="urgent-tag">' + esc(it.tag) + '</span>' : '');
   grid.appendChild(li);
 });
 var CL = (O && O.close) || CLOSE_DEFAULT;
 var closeLi = document.createElement('li'); closeLi.className = 'sign-close';
 closeLi.innerHTML = '<h3>' + esc(CL.h) + '</h3><p>' + esc(CL.p.replace('{trade}', tradeWord)) + '</p><a class="btn btn-red" href="tel:+13236162829" data-cta="signs-call"><svg class="ph"><use href="#i-phone"/></svg>Call (323) 616-2829</a>';
 grid.appendChild(closeLi);
-
-/* ---------- Ticker: duplicate the list once for a seamless loop ---------- */
-var track = document.getElementById('tickerTrack');
-var copy = track.querySelector('ul').cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.appendChild(copy);
 
 /* ---------- Scroll reveals: tag elements, stagger siblings, reveal once ---------- */
 var groups = [
