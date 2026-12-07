@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/tech-at-meter.webp">
+<meta name="pp-build" content="pre-repair-v2 v=6 (12/7 Matthew notes)">
 <!-- Motion is opt-in: the .js class gates every entrance state, so the page is fully visible without JS -->
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -408,6 +409,92 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .tab{width:100%;min-height:54px;padding:8px 12px;line-height:1.2;font-size:.95rem}
   .label{font-size:.84rem}
 }
+
+/* ---------- 12/7: Matthew's notes (urgency strip, offer block, big callouts, mobile pass 2) ---------- */
+/* Urgency strip above the header, like the drains page "Same-day drain slots." bar */
+.urgent{margin:0;background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:.95rem;line-height:1.3;padding:9px 16px}
+.urgent a{color:#fff;text-decoration:none}
+/* Offer block in the hero: one config line (OFFER in the script) picks which one shows */
+.offer{margin-top:16px;display:grid;grid-template-columns:auto 1fr;background:#fff;color:var(--text);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.offer-price{background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 14px;min-width:92px;text-align:center}
+.offer-price b{font-family:var(--display);font-weight:400;font-size:2.7rem;line-height:.95}
+.offer-price span{font-family:var(--label);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;line-height:1.2}
+.offer-body{padding:12px 14px}
+.offer-name{font-family:var(--display);font-size:1.3rem;line-height:1.08;color:var(--ink)}
+.offer-items{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
+.offer-items li{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:.95rem;line-height:1.35}
+.offer-items li::before{content:"";flex:none;width:12px;height:7px;margin-top:5px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+.offer-terms{margin-top:8px;font-size:.8rem;line-height:1.4;color:var(--muted)}
+/* Big numbered callouts (Matthew's ATE "5 problems in your panel right now") */
+.signs-grid{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.sign{background:#fff;padding:22px 20px 20px;position:relative;border-left:5px solid var(--red)}
+.sign .num{position:absolute;right:14px;top:8px;font-family:var(--display);font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(227,6,19,.35)}
+.sign h3{font-size:1.6rem;line-height:1.05;max-width:calc(100% - 44px);color:var(--ink)}
+.sign p{margin-top:10px;font-size:1.02rem;line-height:1.5;max-width:52ch}
+.sign .urgent-tag{display:inline-block;margin-top:12px;font-family:var(--label);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep)}
+.sign-close{background:var(--ink);color:#fff;padding:24px 20px;border-left:5px solid var(--red)}
+.sign-close h3{color:#fff;font-size:1.7rem;max-width:16ch}
+.sign-close p{margin-top:8px;color:#C9C9D0}
+.sign-close .btn{margin-top:16px;width:100%}
+.signs-safety{margin-top:18px;display:flex;gap:10px;font-weight:600;font-size:.98rem;line-height:1.45;color:var(--red-deep)}
+.signs-safety svg{flex:none;width:20px;height:20px;margin-top:1px}
+@media (min-width:760px){
+  .signs-grid{grid-template-columns:1fr 1fr}
+  .sign-close .btn{width:auto}
+}
+@media (min-width:1024px){
+  .signs-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .offer{max-width:560px}
+}
+/* Mobile pass 2 */
+@media (max-width:759px){
+  /* Hero: shorter photo so the eyebrow and H1 sit on solid ink, not on the tech's shirt */
+  .hero-photo{height:300px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
+  .hero-photo img{object-position:50% 12%}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(15,15,17,0) 0,rgba(15,15,17,.25) 45%,rgba(15,15,17,.92) 82%,var(--ink) 100%)}
+  .hero-inner{padding-top:236px;gap:20px}
+  .hero h1{font-size:clamp(2.15rem,9.4vw,2.9rem);line-height:1.0;max-width:none}
+  .hero-sub{font-size:1.02rem;margin-top:10px}
+  .cta-proof{gap:6px 14px;font-size:.9rem}
+  .hero-cta{margin-top:16px}
+  /* One call action on screen at a time: the header button hides once the bottom bar is up */
+  .top .btn{transition:opacity .2s ease-out}
+  body.bar-up .top .btn{opacity:0;pointer-events:none}
+  /* Sections: tighter rhythm, H2s that fit in 3 lines */
+  .sec{padding:56px 0}
+  .seam{padding-top:calc(56px + var(--seam))}
+  h2{font-size:clamp(1.95rem,8.4vw,2.45rem)}
+  .lede{font-size:1.02rem}
+  /* The pull quote was 4 lines of display type; it now reads as a quote, not a second headline */
+  .big-quote blockquote{font-size:1.55rem;line-height:1.15;padding-top:34px}
+  .big-quote blockquote::before{font-size:4.6rem;top:-14px}
+  /* Photos no longer fill a whole phone screen */
+  .steps-photo{aspect-ratio:4/3}
+  .trades-photos{padding-bottom:54px}
+  .trades-photos .big{aspect-ratio:1/1;width:80%}
+  .trades-photos .small{width:42%;aspect-ratio:3/4}
+  .shop-photo{aspect-ratio:16/10}
+  .steps li{grid-template-columns:52px 1fr;padding:16px 0}
+  .steps .n{font-size:2.2rem}
+  /* Tap targets: footer phone, FAQ rows */
+  .foot a[href^="tel"]{display:inline-block;padding:10px 0}
+  .faq summary{padding:18px 40px 18px 0}
+  .final .btn-ink{width:100%;min-width:0}
+  .final .big-phone{font-size:2.5rem}
+  .urgent{font-size:.88rem;padding:8px 12px}
+  /* Offer pages: shorter photo so the price block and call button reach the first screen */
+  .hero.has-offer .hero-photo{height:220px}
+  .hero.has-offer .hero-inner{padding-top:150px}
+  .hero.has-offer .hero-sub{display:none}
+}
+@media (max-width:380px){
+  .hero-inner{padding-top:220px}
+  .hero.has-offer .hero-inner{padding-top:140px}
+  .offer-price{min-width:80px;padding:10px}
+  .offer-price b{font-size:2.3rem}
+  .offer-name{font-size:1.18rem}
+  .sign h3{font-size:1.45rem}
+}
 </style>
 </head>
 <body>
@@ -420,11 +507,14 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   <symbol id="i-google" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></symbol>
 </svg>
 
+<!-- Urgency strip. Text comes from the variant, or from the offer when one is on. -->
+<p class="urgent" id="urgent"><a href="tel:+13236162829" data-cta="urgent-bar" id="urgentText">24/7 emergency electrical service in the Valley</a></p>
+
 <header class="top" id="topbar">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="PowerRoute Electric and Plumbing"><img src="img/logo.png" width="240" height="191" alt="PowerRoute Electric and Plumbing logo"></a>
     <div class="top-right">
-      <span class="top-hours">Van Nuys shop, open Mon to Sat</span>
+      <span class="top-hours">Van Nuys shop, 24/7 emergency service</span>
       <a class="top-phone" href="tel:+13236162829" data-cta="head-number">(323) 616-2829</a>
       <a class="btn btn-red" href="tel:+13236162829" data-cta="head-call"><svg class="ph"><use href="#i-phone"/></svg>Call Now</a>
     </div>
@@ -437,9 +527,18 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     <div class="hero-photo"><img id="heroImg" src="img/tech-at-meter.webp" width="900" height="1200" alt="A PowerRoute electrician in a branded uniform at a home's electric meter and panel" fetchpriority="high"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="label eyebrow" id="eyebrow">Valley homeowners rate us 5.0 on Google</p>
-        <h1 id="h1">Get the Real Cause Fixed at a Price You Approve</h1>
-        <p class="hero-sub" id="heroSub">Our electricians find what failed and fix that, not a list of extras. Here's how our Cause-First Repair works.</p>
+        <p class="label eyebrow" id="eyebrow">Licensed Valley electricians, 24/7 emergency service</p>
+        <h1 id="h1">Breaker Keeps Tripping or Lights Flickering? A Valley Electrician Fixes the Cause</h1>
+        <p class="hero-sub" id="heroSub">Call our Van Nuys shop. Our electrician finds what failed, gives you the repair price at your home, and starts only after you say yes.</p>
+        <!-- OFFER BLOCK. Filled from OFFERS in the script; hidden when OFFER = 'none'. -->
+        <div class="offer" id="offer" hidden>
+          <div class="offer-price"><b id="offerPrice"></b><span id="offerUnit"></span></div>
+          <div class="offer-body">
+            <p class="offer-name" id="offerName"></p>
+            <ul class="offer-items" id="offerItems"></ul>
+            <p class="offer-terms" id="offerTerms"></p>
+          </div>
+        </div>
         <div class="hero-cta">
           <a class="btn btn-red sweep" id="heroCall" href="tel:+13236162829" data-cta="hero-call"><svg class="ph"><use href="#i-phone"/></svg>Call (323) 616-2829</a>
         </div>
@@ -502,12 +601,22 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     </div>
   </section>
 
+  <!-- BIG CALLOUTS (Matthew 12/5). Cards come from SIGNS in the script, picked by the variant or the offer. -->
+  <section class="sec sec-paper" aria-labelledby="signs-h">
+    <div class="wrap">
+      <p class="label eyebrow" style="color:var(--red-deep)" id="signsEyebrow">Don't reset it and hope</p>
+      <h2 id="signs-h">5 Signs Your Wiring Needs an Electrician Right Now</h2>
+      <ol class="signs-grid" id="signsGrid"></ol>
+      <p class="signs-safety" id="signsSafety"><svg><use href="#i-alert"/></svg><span id="signsSafetyText">Smoke, flames or sparking that won't stop? Get out and call 911 first.</span></p>
+    </div>
+  </section>
+
   <!-- PROBLEM: the pain in the customers' own words, then the promise -->
   <section class="sec" aria-labelledby="prob-h">
     <div class="wrap problem">
       <div>
         <p class="label eyebrow" style="color:var(--red-deep)">What goes on your bill</p>
-        <h2 id="prob-h">You Should Pay to Fix What Failed, Not What Someone Can Sell You</h2>
+        <h2 id="prob-h">We Show You What Failed and You Approve the Price Before We Fix It</h2>
         <figure class="big-quote" style="margin-top:34px">
           <blockquote>Instead of replacing the breaker, our technician (Kevin) found one not in use already in our panel.</blockquote>
           <figcaption><svg class="g" width="20" height="20" aria-hidden="true"><use href="#i-google"/></svg><strong>Jocelyn I.</strong> on Google <span class="stars" aria-hidden="true">★★★★★</span></figcaption>
@@ -524,36 +633,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     </div>
   </section>
 
-  <!-- SYMPTOM PICKER -->
-  <section class="sec sec-paper" aria-labelledby="sym-h">
-    <div class="wrap">
-      <p class="label eyebrow" style="color:var(--red-deep)">Pick what you're seeing</p>
-      <h2 id="sym-h">Start With What You Noticed. We Find the Cause.</h2>
-      <p class="lede" id="symLede">Tap the closest match to see what it can mean and what our electrician checks first.</p>
-      <div class="picker">
-        <div class="tabs" role="tablist" id="tabs" aria-label="Symptoms"></div>
-        <div class="panel" id="panel" role="tabpanel">
-          <div class="panel-photo cut"><img id="panelImg" src="img/open-panel.webp" width="600" height="1300" alt="" loading="lazy"></div>
-          <div class="panel-text">
-            <h3 id="panelTitle"></h3>
-            <dl>
-              <div><dt class="label">What it can mean</dt><dd id="panelMeans"></dd></div>
-              <div><dt class="label">What we do</dt><dd id="panelDo"></dd></div>
-            </dl>
-            <p class="safety" id="panelSafety" hidden><svg><use href="#i-alert"/></svg><span></span></p>
-            <a class="btn btn-ink" href="tel:+13236162829" data-cta="picker-call"><svg class="ph"><use href="#i-phone"/></svg>Call About This</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- THE METHOD -->
   <section class="sec sec-ink seam" aria-labelledby="steps-h">
     <div class="wrap steps-grid">
       <div>
         <p class="label eyebrow">How every repair call runs</p>
-        <h2 id="steps-h">Four Steps From Your Call to a Repair You Approved</h2>
+        <h2 id="steps-h">Your Repair in Four Steps, From the Call to the Fix</h2>
         <span class="method-name">The Cause-First Repair</span>
         <ol class="steps">
           <li><span class="n">01</span><h3>Tell us what the house is doing</h3><p>Call, or leave your number and the office calls you back to set the visit.</p></li>
@@ -600,7 +685,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     <div class="wrap rev-grid">
       <div class="rev-head">
         <p class="label eyebrow" style="color:var(--red-deep)">What customers wrote</p>
-        <h2 id="rev-h">Valley Homeowners Rate PowerRoute 5.0 on Google</h2>
+        <h2 id="rev-h">Rated 5.0 on Google Across 119 Reviews</h2>
         <a class="badge" href="https://search.google.com/local/reviews?placeid=ChIJhSbpqBKRwoAR_rM-OT_ZZL8" target="_blank" rel="noopener">
           <svg class="g" aria-hidden="true"><use href="#i-google"/></svg>
           <span class="score">5.0</span>
@@ -627,10 +712,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     <div class="wrap shop">
       <div>
         <p class="label eyebrow" style="color:var(--red-deep)">Where we work from</p>
-        <h2 id="shop-h">Our Trucks Leave From Saticoy Street in Van Nuys</h2>
+        <h2 id="shop-h">Our Van Nuys Trucks Cover the Valley, With 24/7 Emergency Electrical Service</h2>
         <div class="shop-facts">
           <div><span class="label k">Shop</span><p class="v">16735 Saticoy St, Unit 102<span>Van Nuys, CA 91406</span></p></div>
-          <div><span class="label k">Hours</span><p class="v">Mon to Fri, 7 AM to 5 PM<span>Saturday, 8 AM to 2 PM. Emergency service available.</span></p></div>
+          <div><span class="label k">Hours</span><p class="v">Mon to Fri, 7 AM to 5 PM<span>Saturday, 8 AM to 2 PM. Emergency electrical service 24/7.</span></p></div>
         </div>
         <p class="areas">We cover the San Fernando Valley, Santa Clarita, Glendale, Burbank, Pasadena and central LA, including Sherman Oaks, Encino, Studio City, North Hollywood, Northridge, Woodland Hills and Chatsworth.</p>
         <p style="margin-top:20px"><a class="textlink" href="https://www.google.com/maps/search/?api=1&query=16735+Saticoy+St+Unit+102+Van+Nuys+CA+91406" target="_blank" rel="noopener">Get directions to the shop</a></p>
@@ -647,12 +732,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     <div class="wrap faq-grid">
       <div>
         <p class="label eyebrow" style="color:var(--red-deep)">Before you call</p>
-        <h2 id="faq-h">Straight Answers on Price, Upsells, Hours and Permits</h2>
+        <h2 id="faq-h">Worried About the Price or an Upsell? Read This Before You Call</h2>
       </div>
       <div class="faq">
         <details open><summary>How much does a repair cost?</summary><p>It depends on what failed. Our <span data-trade>electrician</span> finds the cause first, then gives you the repair price at your home. You approve it before any repair starts.</p></details>
         <details><summary>Will you try to sell me something I don't need?</summary><p>No. We show you what failed and price the fix for that. If replacing something is the better long-term move, we tell you why and what it costs, and the choice is yours.</p></details>
-        <details><summary>Can you come after hours?</summary><p>The shop is open Monday to Friday, 7 AM to 5 PM, and Saturday, 8 AM to 2 PM, and emergency service is available. Call (323) 616-2829 and the office tells you how soon someone can come out. <strong>If you see smoke, flames or sparking that won't stop, or smell gas, get out and call 911 first.</strong></p></details>
+        <details><summary>Can you come after hours?</summary><p>The shop is open Monday to Friday, 7 AM to 5 PM, and Saturday, 8 AM to 2 PM, and emergency electrical service runs 24/7. Call (323) 616-2829 and the office tells you how soon someone can come out. <strong>If you see smoke, flames or sparking that won't stop, or smell gas, get out and call 911 first.</strong></p></details>
         <details><summary>Do you do plumbing too?</summary><p>Yes. Our license, CSLB 1136300, covers C-10 electrical and C-36 plumbing. Leaks, water heaters, drains and repiping go through the same office and the same phone number.</p></details>
         <details data-fact="warranty"><summary>What if the repair doesn't hold?</summary><p>Our repair work carries a 2-year labor warranty. Call the office and we come back out.</p></details>
         <details><summary>Do you pull permits?</summary><p>When the repair needs one, yes. We handle LADBS permits and inspections.</p></details>
@@ -666,7 +751,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   <section class="final seam" aria-labelledby="final-h">
     <div class="wrap">
       <div>
-        <h2 id="final-h">One Call to Van Nuys Gets the Repair Started</h2>
+        <h2 id="final-h">Call Now and Get the Cause Found and Priced at Your Home</h2>
         <p class="final-lede">When you call, three things happen.</p>
         <ol class="next">
           <li><span>The office answers and asks what the house is doing.</span></li>
@@ -775,46 +860,146 @@ var SYMPTOMS = {
 var VARIANTS = {
   'electrical-repair': {
     title: 'Electrical Repair in the Valley | PowerRoute, Van Nuys',
-    eyebrow: 'Valley homeowners rate us 5.0 on Google',
-    h1: 'Get the Real Cause Fixed at a Price You Approve',
-    sub: "Our electricians find what failed and fix that, not a list of extras. Here's how our Cause-First Repair works.",
+    bar: '24/7 emergency electrical service in the Valley',
+    eyebrow: 'Licensed Valley electricians, 24/7 emergency service',
+    h1: 'Breaker Keeps Tripping or Lights Flickering? A Valley Electrician Fixes the Cause',
+    sub: 'Call our Van Nuys shop. Our electrician finds what failed, gives you the repair price at your home, and starts only after you say yes.',
     img: 'img/tech-at-meter.webp', imgAlt: "A PowerRoute electrician in a branded uniform at a home's electric meter and panel",
-    trade: 'electrical', issue: 'Something else', show911: false
+    trade: 'electrical', signs: 'electrical', issue: 'Something else', show911: false
   },
   'emergency-electrician': {
     title: 'Emergency Electrician in the Valley | PowerRoute, Van Nuys',
-    eyebrow: 'Emergency electrical service in the Valley',
-    h1: 'Power Out, Sparks or a Hot Smell? Call PowerRoute.',
-    sub: 'Emergency service is available from our Van Nuys shop.',
+    bar: '24/7 emergency electrical service. Call (323) 616-2829',
+    eyebrow: 'Emergency electricians, 24/7, from Van Nuys',
+    h1: 'Power Out, Sparks or a Hot Smell? Call Our 24/7 Valley Electricians Now',
+    sub: 'Our electricians take emergency calls 24/7 from our Van Nuys shop. On site, we find what failed and price the repair before any work starts.',
     img: 'img/tech-at-meter.webp', imgAlt: "A PowerRoute electrician in a branded uniform at a home's electric meter and panel",
-    trade: 'electrical', issue: 'Some rooms lost power', first: 'burning', show911: true, safety: SAFETY_ELEC
+    trade: 'electrical', signs: 'electrical', issue: 'Burning smell or sparking', show911: true, safety: SAFETY_ELEC
   },
   'plumbing-repair': {
     title: 'Plumbing Repair in the Valley | PowerRoute, Van Nuys',
+    bar: 'Licensed C-36 plumbers from our Van Nuys shop. Call (323) 616-2829',
     eyebrow: 'Valley homeowners rate us 5.0 on Google',
-    h1: 'Get the Leak or Clog Fixed at a Price You Approve',
-    sub: 'We repair the part that failed, like one cracked section instead of the whole line, under our C\u201136 plumbing license.',
+    h1: 'Leak, Clog or No Hot Water? A Valley Plumber Fixes the Cause',
+    sub: 'Call our Van Nuys shop. Our plumber finds what failed, like one cracked section instead of the whole line, and prices the repair before any work starts.',
     img: 'img/water-heater-tech.webp', imgAlt: 'A PowerRoute plumber checking a new tank water heater in a utility room',
-    trade: 'plumbing', issue: 'A leak or a water stain', show911: false,
+    trade: 'plumbing', signs: 'plumbing', issue: 'A leak or a water stain', show911: false,
+    shopH: 'Our Van Nuys Trucks Cover the Valley, Burbank, Glendale and Central LA',
     ps: "A slow leak or a drain that keeps backing up doesn't fix itself, and a towel or a plunger leaves the cause in place. One call to (323) 616-2829 gets it found and priced at your home before any repair starts. If you smell gas, leave the house and call 911 first."
+  }
+};
+
+/* ---------- Big callouts. Body lines come from the symptom sources in FACTS.md. ---------- */
+var CLOSE_DEFAULT = { h: 'Seeing Any of These? Call Our Van Nuys Shop', p: 'Our {trade} finds the cause and prices the repair at your home before any work starts.' };
+var SIGNS = {
+  electrical: { eyebrow: "Don't reset it and hope", h2: '5 Signs Your Wiring Needs an Electrician Right Now', safety: "Smoke, flames or sparking that won't stop? Get out and call 911 first.", items: [
+    { t: 'A Burning Smell or Sparking', p: 'It can mean wiring or a device is overheating. Turn off that breaker if you can do it safely, stay clear of the spot, and call.', tag: 'Call now' },
+    { t: 'A Panel That Buzzes or Feels Hot', p: 'A breaker that is failing or not seated, a loose bus connection, or a panel carrying more than it was built for.', tag: 'Call now' },
+    { t: 'A Breaker That Keeps Tripping', p: 'Too much load on one circuit, a short on the line, or a breaker that has worn out. Resetting it again leaves the cause in place.' },
+    { t: "An Outlet That's Dead or Warm", p: 'A loose wire behind it, a tripped GFCI somewhere else on the circuit, or a worn outlet. Keep a warm outlet unplugged until it is checked.' },
+    { t: 'Lights That Flicker or Dim', p: 'A loose connection at the fixture or switch, a shared circuit under heavy load, or a loose neutral at the panel.' }
+  ] },
+  plumbing: { eyebrow: "Don't wait on these", h2: '5 Plumbing Problems You Should Call About Right Now', safety: 'Smell gas? Leave the house, then call 911 or SoCalGas from outside.', items: [
+    { t: 'A Gas Smell', p: 'It can mean a leak at an appliance connection or on the gas line. Leave the house and call from outside first. Once the utility makes it safe, we repair your side of the meter.', tag: 'Leave the house first' },
+    { t: 'A Leak or a Water Stain', p: 'A failed fitting or valve, a pinhole in an old line, or a slab leak under the floor.' },
+    { t: 'Sewer Smell or Gurgling Drains', p: 'A dry trap, a venting problem, or a blockage or break in the sewer line.' },
+    { t: 'A Drain That Keeps Backing Up', p: 'A clog in the branch line, or a problem in the main line if more than one fixture backs up.' },
+    { t: 'No Hot Water', p: 'A failed part on the water heater, a gas or power supply problem, or a tank at the end of its life.' }
+  ] },
+  panel99: { eyebrow: 'What the electrician checks', h2: '5 Problems Our $99 Check Can Catch in Your Panel and Outlets', safety: "Smoke, flames or sparking that won't stop? Get out and call 911 first.", items: [
+    { t: 'Heat or Buzzing at the Panel', p: 'A breaker that is failing or not seated, a loose bus connection, or a panel carrying more than it was built for.' },
+    { t: 'A Worn or Loose Breaker', p: 'A breaker that has worn out or is not seated can trip on a normal load. We look at each one in the panel.' },
+    { t: 'A Loose or Warm Outlet', p: 'A loose wire behind the outlet or a worn outlet can run warm before it fails.' },
+    { t: 'No GFCI Protection Near Water', p: "Kitchen, bath, garage and outdoor outlets are where GFCI protection matters, because it cuts the power when current leaks where it shouldn't. We check for it and test the GFCIs we can reach." },
+    { t: 'Loose Connections Behind Flickering Lights', p: 'A loose connection at a fixture or switch, or a loose neutral at the panel.' }
+  ] },
+  drain99: { eyebrow: 'What the camera shows', h2: 'What Our $99 Camera Check Can Show Inside Your Main Line', safety: 'Smell gas? Leave the house, then call 911 or SoCalGas from outside.', items: [
+    { t: 'Roots in the Line', p: 'Roots get into older sewer lines at the joints and catch what comes down the pipe.' },
+    { t: 'A Crack or a Break', p: 'The camera can show where it is, and whether one section can be repaired instead of the whole line.' },
+    { t: 'A Clog in the Main Line', p: 'When more than one fixture backs up, the clog is usually in the main line. The camera can show what it is and how far down.' },
+    { t: 'Why It Keeps Coming Back', p: 'If the same drain backs up after every clearing, the camera can show the cause inside the pipe.' }
+  ] }
+};
+
+/* ---------- OFFER. Change this ONE line to switch the page's offer: 'none' | 'repair50' | 'panel99' | 'drain99'.
+   Terms are drafts until Albert picks on 12/8 (credit toward a repair, end date, who qualifies).
+   ?o=<key> overrides it for previews. ---------- */
+var OFFER = 'none';
+var OFFERS = {
+  repair50: {
+    title: '$50 Off Repairs of $500 or More | PowerRoute, Van Nuys',
+    bar: '$50 off any repair of $500 or more. Book by Jan 31',
+    eyebrow: 'PowerRoute winter offer, through Jan 31',
+    h1: 'Take $50 Off Any Electrical or Plumbing Repair of $500 or More',
+    sub: 'Our licensed electricians and plumbers find what failed and price the repair at your home. Book by January 31 and $50 comes off any repair of $500 or more.',
+    price: '$50', unit: 'Off', name: 'Any electrical or plumbing repair of $500 or more',
+    items: ['Panels, breakers, outlets and wiring', 'Leaks, drains, water heaters and repiping', 'You approve the price before work starts'],
+    terms: 'For past PowerRoute customers. Book by Jan 31. One per home. Not combined with other offers.',
+    trade: 'electrical', signs: 'electrical', issue: 'Book the $50-off repair',
+    close: { h: 'Book by January 31 and Take $50 Off Your Repair', p: 'Call the shop, tell us what the house is doing, and mention the winter offer.' },
+    finalH: 'Book by January 31 and Take $50 Off Your Repair'
+  },
+  panel99: {
+    title: '$99 Panel and Outlet Safety Check | PowerRoute, Van Nuys',
+    bar: '$99 panel and outlet safety check. Book by Jan 31',
+    eyebrow: 'For PowerRoute customers, book by Jan 31',
+    h1: 'Get Your Panel and Outlets Checked by a Licensed Electrician for $99',
+    sub: 'Our electrician checks your panel, breakers, outlets and GFCIs at your Valley home and shows you what we find. If something needs fixing, you get the price first and decide.',
+    price: '$99', unit: 'Safety check', name: 'Panel and outlet safety check',
+    items: ['Your panel and every breaker', 'Outlets, including warm or dead ones', 'GFCIs in kitchens, baths and outside'],
+    terms: 'For past PowerRoute customers. Book by Jan 31. Repairs are priced separately and only done with your OK.',
+    trade: 'electrical', signs: 'panel99', issue: 'Book the $99 panel and outlet check',
+    close: { h: 'Book Your $99 Check Before January 31', p: 'If we find something, you get the repair price and decide. Nothing gets fixed without your yes.' },
+    finalH: 'Book Your $99 Panel and Outlet Check Before January 31'
+  },
+  drain99: {
+    title: '$99 Drain Camera Check | PowerRoute, Van Nuys',
+    bar: '$99 drain camera check. Book by Jan 31',
+    eyebrow: 'For PowerRoute customers, book by Jan 31',
+    h1: 'See Inside Your Main Line With a $99 Drain Camera Check',
+    sub: 'Our plumber runs a camera down your main line from the cleanout and shows you what is in there. If it needs clearing or a repair, you get the price first and decide.',
+    img: 'img/water-heater-tech.webp', imgAlt: 'A PowerRoute plumber checking a new tank water heater in a utility room',
+    price: '$99', unit: 'Camera check', name: 'Drain camera check of your main line',
+    items: ['Camera run from your cleanout', 'You watch the footage with our plumber', 'Roots, cracks or a clog, shown on screen'],
+    terms: 'Needs a cleanout we can get to. Clearing the line is priced separately. For past PowerRoute customers, book by Jan 31.',
+    trade: 'plumbing', signs: 'drain99', issue: 'Book the $99 drain camera check',
+    close: { h: 'Book Your $99 Camera Check Before January 31', p: 'If the line needs clearing or a repair, you get the price first and decide.' },
+    finalH: 'Book Your $99 Drain Camera Check Before January 31',
+    shopH: 'Our Van Nuys Trucks Cover the Valley, Burbank, Glendale and Central LA'
   }
 };
 var params = new URLSearchParams(location.search);
 var vKey = VARIANTS[params.get('s')] ? params.get('s') : 'electrical-repair';
-var V = VARIANTS[vKey];
+var V = Object.assign({}, VARIANTS[vKey]);
+var oKey = OFFERS[params.get('o')] ? params.get('o') : OFFER;
+var O = OFFERS[oKey] || null;
+if (O) { ['title','bar','eyebrow','h1','sub','img','imgAlt','trade','signs','issue','shopH'].forEach(function (k) { if (O[k]) V[k] = O[k]; }); V.show911 = false; V.ps = null; }
 document.title = V.title;
 document.getElementById('eyebrow').textContent = V.eyebrow;
 document.getElementById('h1').textContent = V.h1;
 document.getElementById('heroSub').textContent = V.sub;
+document.getElementById('urgentText').textContent = V.bar;
+if (V.shopH) document.getElementById('shop-h').textContent = V.shopH;
+if (O) {
+  document.getElementById('offer').hidden = false;
+  document.querySelector('.hero').classList.add('has-offer');
+  document.getElementById('offerPrice').textContent = O.price;
+  document.getElementById('offerUnit').textContent = O.unit;
+  document.getElementById('offerName').textContent = O.name;
+  document.getElementById('offerTerms').textContent = O.terms;
+  var oi = document.getElementById('offerItems');
+  O.items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; oi.appendChild(li); });
+  document.getElementById('final-h').textContent = O.finalH;
+  document.getElementById('heroCall').lastChild.textContent = 'Call to Book (323) 616-2829';
+}
 var heroImg = document.getElementById('heroImg');
 if (heroImg.getAttribute('src') !== V.img) { heroImg.src = V.img; }
 heroImg.alt = V.imgAlt;
-document.getElementById('f-variant').value = vKey;
+document.getElementById('f-variant').value = vKey + (O ? '|' + oKey : '');
 if (V.show911) { document.getElementById('hero911').hidden = false; document.getElementById('hero911Text').textContent = V.safety; }
 var tradeWord = V.trade === 'plumbing' ? 'plumber' : 'electrician';
 document.querySelectorAll('[data-trade]').forEach(function (el) { el.textContent = tradeWord; });
 if (V.trade === 'plumbing') {
-  document.getElementById('symLede').textContent = 'Tap the closest match to see what it can mean and what our plumber checks first.';
   var ti = document.getElementById('tradesImg'); ti.src = 'img/tech-at-meter.webp'; ti.alt = "A PowerRoute electrician at a home's electric meter and panel";
   // The clip shows the same tankless scene as the plumbing picker, so swap it for a still here
   document.getElementById('tradesSmall').innerHTML = '<img src="img/switchgear-repair.webp" width="800" height="1065" alt="A PowerRoute electrician working inside commercial switchgear" loading="lazy">';
@@ -825,31 +1010,25 @@ if (V.ps) { document.getElementById('psText').innerHTML = V.ps.replace('(323) 61
 /* Form issue list follows the trade, with the variant's answer preselected */
 var set = SYMPTOMS[V.trade];
 var sel = document.getElementById('f-issue');
-set.map(function (s) { return s.tab; }).concat(['Something else', V.trade === 'plumbing' ? 'An electrical problem' : 'A plumbing problem'])
+(O ? [O.issue] : []).concat(set.map(function (s) { return s.tab; })).concat(['Something else', V.trade === 'plumbing' ? 'An electrical problem' : 'A plumbing problem'])
   .forEach(function (t) { var o = document.createElement('option'); o.textContent = t; if (t === V.issue) o.selected = true; sel.appendChild(o); });
 
-/* ---------- Symptom picker ---------- */
-var tabs = document.getElementById('tabs');
-var panel = document.getElementById('panel');
-var order = set.slice();
-if (V.first) { order.sort(function (a, b) { return (b.key === V.first) - (a.key === V.first); }); }
-function show(s, btn, animate) {
-  tabs.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t === btn ? 'true' : 'false'); });
-  document.getElementById('panelTitle').textContent = s.tab;
-  document.getElementById('panelMeans').textContent = s.means;
-  document.getElementById('panelDo').textContent = s.todo;
-  var img = document.getElementById('panelImg'); img.src = s.img; img.alt = s.alt;
-  var sf = document.getElementById('panelSafety');
-  if (s.safety) { sf.hidden = false; sf.querySelector('span').textContent = s.safety; } else { sf.hidden = true; }
-  if (animate) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
-}
-order.forEach(function (s, i) {
-  var b = document.createElement('button');
-  b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = s.tab;
-  b.addEventListener('click', function () { show(s, b, true); });
-  tabs.appendChild(b);
-  if (i === 0) show(s, b, false);
+/* ---------- Big callouts ---------- */
+var SG = SIGNS[V.signs];
+document.getElementById('signsEyebrow').textContent = SG.eyebrow;
+document.getElementById('signs-h').textContent = SG.h2;
+document.getElementById('signsSafetyText').textContent = SG.safety;
+var grid = document.getElementById('signsGrid');
+function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+SG.items.forEach(function (it, i) {
+  var li = document.createElement('li'); li.className = 'sign';
+  li.innerHTML = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><h3>' + esc(it.t) + '</h3><p>' + esc(it.p) + '</p>' + (it.tag ? '<span class="urgent-tag">' + esc(it.tag) + '</span>' : '');
+  grid.appendChild(li);
 });
+var CL = (O && O.close) || CLOSE_DEFAULT;
+var closeLi = document.createElement('li'); closeLi.className = 'sign-close';
+closeLi.innerHTML = '<h3>' + esc(CL.h) + '</h3><p>' + esc(CL.p.replace('{trade}', tradeWord)) + '</p><a class="btn btn-red" href="tel:+13236162829" data-cta="signs-call"><svg class="ph"><use href="#i-phone"/></svg>Call (323) 616-2829</a>';
+grid.appendChild(closeLi);
 
 /* ---------- Ticker: duplicate the list once for a seamless loop ---------- */
 var track = document.getElementById('tickerTrack');
@@ -858,7 +1037,7 @@ var copy = track.querySelector('ul').cloneNode(true); copy.setAttribute('aria-hi
 /* ---------- Scroll reveals: tag elements, stagger siblings, reveal once ---------- */
 var groups = [
   '.sec .eyebrow', '.sec h2', '.sec .lede', '.method-name', '.problem-copy > *', '.big-quote',
-  '.tabs', '.panel', '.steps li', '.lic-list', '.body-copy', '.feature', '.quotes li', '.badge',
+  '.sign', '.sign-close', '.signs-safety', '.steps li', '.lic-list', '.body-copy', '.feature', '.quotes li', '.badge',
   '.shop-facts > div', '.areas', '.faq details', '.final h2', '.final-lede', '.next li', '.big-phone',
   '.covered li', '.final-cta', '.ps-card > *', '.proof li'
 ];
@@ -891,7 +1070,7 @@ if (clip && !reduceMotion && 'IntersectionObserver' in window) {
 var topbar = document.getElementById('topbar');
 var bar = document.getElementById('callbar');
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(function (e) { bar.classList.toggle('show', !e[0].isIntersecting); }).observe(document.getElementById('heroCall'));
+  new IntersectionObserver(function (e) { bar.classList.toggle('show', !e[0].isIntersecting); document.body.classList.toggle('bar-up', !e[0].isIntersecting); }).observe(document.getElementById('heroCall'));
   new IntersectionObserver(function (e) { topbar.classList.toggle('scrolled', !e[0].isIntersecting); }).observe(document.getElementById('h1'));
 } else { bar.classList.add('show'); }
 
