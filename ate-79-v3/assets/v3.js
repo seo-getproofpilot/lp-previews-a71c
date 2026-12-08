@@ -7,17 +7,18 @@
   /* 1. One variant per Google Ads ad group. The H1, the line under it, the preselected answer and the
         first review card all match the search. */
   var VARIANTS = {
-    'panel-check': { h1:'Know What Your Panel Needs After One <span class="hl">$79 Panel Check</span>',
-      sub:'A licensed electrician runs our 99-point card at your Mission Viejo home and gives you a straight answer, not a sales pitch.',
-      need:'Panel check, older home', lead:'pamela' },
+    'evaluation': { h1:'Know Where Your Home Stands After One <span class="hl">$79 Electrical System Evaluation</span>',
+      sub:'A licensed electrician diagnoses what you called about, then checks the rest of your Mission Viejo home on our 99-point card, from the panel to the smoke detectors.',
+      need:'Full home evaluation', lead:'pamela' },
     'breaker-tripping': { h1:'Breaker Keeps Tripping? <span class="hl">Have It Diagnosed for $79</span>',
-      sub:'A licensed electrician tracks down why it trips and tells you if a smaller repair will fix it.',
+      sub:'A licensed electrician tracks down why it trips, then runs our $79 electrical system evaluation on the rest of your home.',
       need:'Breaker keeps tripping', lead:'romel' },
     'old-panel': { h1:'Original Panel? Find Out If It Has Years Left, <span class="hl">for $79</span>',
-      sub:'You may not need a new panel for another 10 to 15 years. A licensed electrician will tell you straight.',
-      need:'Panel check, older home', lead:'annie' }
+      sub:'You may not need a new panel for another 10 to 15 years. Our $79 electrical system evaluation checks the panel and the rest of your home, and we tell you straight.',
+      need:'Full home evaluation', lead:'annie' }
   };
-  var key = p.get('s'); if (!VARIANTS[key]) key = 'panel-check';
+  VARIANTS['panel-check'] = VARIANTS.evaluation; /* old ad links keep working */
+  var key = p.get('s'); if (!VARIANTS[key]) key = 'evaluation';
   var v = VARIANTS[key];
   document.querySelector('[data-v="h1"]').innerHTML = v.h1;
   document.querySelector('[data-v="sub"]').textContent = v.sub;
@@ -103,8 +104,8 @@
     var payload = {
       first_name: parts[0], last_name: parts.slice(1).join(' '),
       phone: f.phone, zip: f.zip, service: f.need || '',
-      notes: '$79 panel check request. Issue: ' + (f.need || 'not picked') + '. ZIP ' + f.zip + '. Wants a call back to set a time.',
-      lead_stage: '$79 panel check, call back to book', offer: f.offer, variant: f.variant || 'default',
+      notes: '$79 electrical system evaluation request. Issue: ' + (f.need || 'not picked') + '. ZIP ' + f.zip + '. Wants a call back to set a time.',
+      lead_stage: '$79 electrical system evaluation, call back to book', offer: f.offer, variant: f.variant || 'default',
       utm_source: f.utm_source, utm_medium: f.utm_medium, utm_campaign: f.utm_campaign, utm_term: f.utm_term, gclid: f.gclid,
       funnel: 'panel_health_check', page_url: location.href, source_url: location.href
     };
