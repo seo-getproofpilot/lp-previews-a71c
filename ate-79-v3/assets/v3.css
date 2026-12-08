@@ -255,3 +255,6 @@ a[href^="tel:"]{white-space:nowrap}
   .shelf>.obj.issue-cta{display:flex!important;flex-direction:column;justify-content:center;gap:0;align-self:stretch}
   .issue-cta .btn{margin-top:18px}
 }
+
+/* 12/8 v=9: the evaluation highlight is four words long, so it wraps at every width (it overflowed under the photo at 1024 and 1440). */
+.hero h1 .hl{white-space:normal}
