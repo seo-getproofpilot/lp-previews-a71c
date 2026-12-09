@@ -4,50 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PREVIEW ONLY. Never indexed. The repo's robots.txt also blocks every crawler. -->
+<!-- SOURCE FILE: edit build/index.src.html, then run build/build.py. double-bracket icon tokens become inline lucide SVGs. -->
 <meta name="robots" content="noindex, nofollow">
 <title>$79 Electrical System Evaluation | All Thingz Electric</title>
 <meta name="description" content="Take the 60-second quiz, check your ZIP and book a $79 electrical system evaluation with a licensed All Thingz Electric electrician. Rated 5.0 from 410 Google reviews.">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+<!-- Same pairing as Matthew's offers.allthingzelectric.com pages: Poppins headings (700 is the heaviest he loads), Tahoma body -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
 <link rel="preload" as="image" href="img/hero-panel-640.webp">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
-  // ATE brand tokens, same values as Matthew's ATE homepage demo (site.css)
+  // Design tokens read off Matthew's /panel-upgrade page (12/9): yellow primary, sky-blue quiz accent,
+  // warm grey borders and section tints, near-black text and footer.
   tailwind.config = {
     theme: {
       extend: {
-        colors: { ink: "#070707", ink2: "#121212", volt: "#FDCD44", sky: "#07DCFC", paper: "#F7F6F1", paper2: "#ECEAE2", stone: "#5d5d58" },
-        fontFamily: { sans: ["Archivo", "system-ui", "sans-serif"] },
-        boxShadow: { card: "0 10px 30px -12px rgba(7,7,7,.25)" }
+        colors: {
+          primary: "#FFD738", primaryDeep: "#9A7400", sky: "#4FC3EA", skyDeep: "#0B87AE",
+          fg: "#1A1A1A", muted: "#F6F4F1", mutedFg: "#5F5F5F", line: "#E3E2DD", charcoal: "#1A1A1A"
+        },
+        fontFamily: {
+          sans: ["Tahoma", "Verdana", "system-ui", "sans-serif"],
+          display: ["Poppins", "system-ui", "sans-serif"]
+        },
+        boxShadow: {
+          soft: "0 1px 3px rgba(0,0,0,.06)",
+          medium: "0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -2px rgba(0,0,0,.06)",
+          hard: "0 20px 25px -5px rgba(0,0,0,.10), 0 8px 10px -6px rgba(0,0,0,.10)",
+          glow: "0 10px 40px -10px rgba(255,200,40,.40)"
+        }
       }
     }
   };
 </script>
 <style>
   html { scroll-behavior: smooth; }
-  body { background: #F7F6F1; color: #070707; -webkit-tap-highlight-color: transparent; }
-  /* Quiz answer rows: radio circle on the right, like the EV quiz */
-  .opt { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:left;
-         border:2px solid #e3e1d8; background:#fff; border-radius:14px; padding:16px 16px; font-weight:700; font-size:16px; line-height:1.3;
-         transition:border-color .15s, background .15s, box-shadow .15s; }
-  .opt:hover { border-color:#FDCD44; }
-  .opt .dot { flex:none; width:22px; height:22px; border-radius:999px; border:2px solid #c9c6ba; display:grid; place-items:center; }
-  .opt[aria-pressed="true"] { border-color:#FDCD44; background:#FFF8E1; box-shadow:0 0 0 3px rgba(253,205,68,.25); }
-  .opt[aria-pressed="true"] .dot { border-color:#070707; background:#FDCD44; }
-  .opt[aria-pressed="true"] .dot::after { content:""; width:8px; height:8px; border-radius:999px; background:#070707; }
-  .opt small { display:block; font-weight:500; color:#5d5d58; font-size:13px; margin-top:2px; }
-  .field { width:100%; border:2px solid #e3e1d8; border-radius:12px; padding:13px 14px; font-size:16px; background:#fff; }
-  .field:focus { outline:none; border-color:#FDCD44; box-shadow:0 0 0 3px rgba(253,205,68,.3); }
-  .btn-volt { background:#FDCD44; color:#070707; font-weight:800; border-radius:14px; }
-  .btn-volt:hover { background:#ffd862; }
-  .btn-volt:disabled { opacity:.45; cursor:not-allowed; }
-  .snap { scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
-  .snap > * { scroll-snap-align:start; }
-  .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
+  body { background:#fff; color:#1A1A1A; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, .font-display { font-family: Poppins, system-ui, sans-serif; }
   [hidden] { display:none !important; }
+
+  /* Yellow button, same shape as Matthew's (10px radius, 48px tall, bold) */
+  .btn-y { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#FFD738; color:#000; font-weight:700;
+           border-radius:10px; height:48px; padding:0 32px; font-size:16px; transition:background .15s, transform .15s; }
+  @media (hover:hover) { .btn-y:hover { background:#F5CB24; } }
+  .btn-y:active { transform:translateY(1px); }
+  .btn-y:disabled { opacity:.45; cursor:not-allowed; }
+  .btn-o { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#fff; color:#1A1A1A; font-weight:700;
+           border:2px solid #E3E2DD; border-radius:10px; height:52px; padding:0 32px; font-size:16px; }
+  @media (hover:hover) { .btn-o:hover { border-color:#FFD738; } }
+  @media (min-width:768px){ .btn-y { font-size:18px; height:52px; } .btn-o { font-size:18px; } }
+
+  /* Q1 icon tiles on the landing quiz card */
+  .tile { display:flex; flex-direction:column; align-items:center; gap:8px; border:2px solid #E3E2DD; background:#fff; border-radius:12px;
+          padding:12px; text-align:center; transition:border-color .2s, background .2s; touch-action:manipulation; }
+  .tile .ic { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:12px; background:#F6F4F1; color:#5F5F5F; transition:background .2s, color .2s; }
+  .tile .lb { font-size:12px; font-weight:700; line-height:1.35; }
+  @media (hover:hover) { .tile:hover { border-color:#FFD738; background:#FBFAF8; } .tile:hover .ic { background:#FFD738; color:#000; } }
+  .tile[aria-pressed="true"] .ic { background:#FFD738; color:#000; }
+  .tile[aria-pressed="true"] { border-color:#FFD738; background:#FFFBEA; }
+  @media (min-width:768px){ .tile { padding:16px; } .tile .ic { width:48px; height:48px; } .tile .lb { font-size:14px; } }
+
+  /* Quiz rows: soft icon tile left, round check right, yellow when picked */
+  .row { position:relative; display:flex; align-items:center; gap:14px; width:100%; text-align:left; border:2px solid #E3E2DD; background:#fff;
+         border-radius:12px; padding:12px 14px 12px 16px; transition:border-color .15s, background .15s, box-shadow .15s; touch-action:manipulation; }
+  @media (hover:hover) { .row:hover { border-color:#FFE27A; } }
+  .row .ic { flex:none; display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; background:#F6F4F1; color:#3a3a3a; }
+  .row .lb { flex:1; font-weight:700; font-size:16px; line-height:1.3; }
+  .row .lb small { display:block; font-weight:400; font-size:13px; color:#5F5F5F; margin-top:2px; }
+  .row .ck { flex:none; display:flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:999px; border:2px solid #CFCDC6; color:transparent; }
+  .row[aria-pressed="true"] { border-color:#FFD738; background:#FFFBEA; box-shadow:inset 4px 0 0 #FFD738, 0 4px 14px -6px rgba(255,200,40,.6); }
+  .row[aria-pressed="true"] .ic { background:#FFD738; color:#000; }
+  .row[aria-pressed="true"] .ck { background:#FFD738; border-color:#FFD738; color:#000; }
+
+  .field { width:100%; border:2px solid #E3E2DD; border-radius:12px; padding:13px 14px; font-size:16px; background:#fff; }
+  .field:focus { outline:none; border-color:#FFD738; box-shadow:0 0 0 3px rgba(255,215,56,.3); }
+
+  /* FAQ accordion */
+  details summary { list-style:none; cursor:pointer; }
+  details summary::-webkit-details-marker { display:none; }
+  details[open] .chev { transform:rotate(90deg); }
+
+  /* Faint circuit grid on the footer, like Matthew's */
+  .circuit { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 28px 28px; }
+
+  .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
@@ -67,231 +110,235 @@
   <ol id="evLog" hidden class="max-w-6xl mx-auto px-4 pb-2 font-mono text-[11px] space-y-0.5"></ol>
 </div>
 
-<!-- HEADER: logo + call, same as the EV quiz -->
-<header class="bg-white border-t-4 border-volt shadow-sm sticky top-0 z-30">
-  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-    <a href="./" data-home class="block" aria-label="All Thingz Electric, back to start">
-      <img src="img/logo-400.webp" width="400" height="122" alt="All Thingz Electric logo" class="h-9 w-auto">
+<!-- 1. HEADER: yellow top line, logo left, black call button right (icon only on phones) -->
+<header class="w-full bg-white border-b border-line sticky top-0 z-40 shadow-soft">
+  <div class="h-1 bg-gradient-to-r from-primary via-[#FFE680] to-primary"></div>
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <a href="./" data-home class="flex items-center" aria-label="All Thingz Electric, back to start">
+      <img src="img/logo-400.webp" width="400" height="122" alt="All Thingz Electric logo" class="h-11 w-auto">
     </a>
-    <a href="tel:+19497992034" class="inline-flex items-center gap-2 bg-ink text-white rounded-xl h-11 px-3 sm:px-4 font-bold text-[15px]" aria-label="Call All Thingz Electric at (949) 799-2034">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1z"/></svg>
-      <span class="hidden sm:inline">Call (949) 799-2034</span>
+    <a href="tel:+19497992034" class="hidden sm:inline-flex items-center gap-2 bg-charcoal text-[#F2F2F2] px-4 py-2.5 rounded-xl font-bold text-sm shadow-medium hover:bg-black">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call Now: (949) 799-2034</span>
+    </a>
+    <a href="tel:+19497992034" class="sm:hidden flex items-center justify-center bg-charcoal text-[#F2F2F2] w-11 h-11 rounded-xl shadow-medium" aria-label="Call All Thingz Electric at (949) 799-2034">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     </a>
   </div>
 </header>
 
-<!-- ================= VIEW 1: LANDING (same section order as offers.allthingzelectric.com) ================= -->
+<!-- ================= VIEW 1: LANDING (section for section like Matthew's /panel-upgrade) ================= -->
 <main id="landing">
 
-  <!-- 1. HERO: rating, eyebrow, price headline, quiz promise, 4 checks, one button. Quiz card sits beside it on desktop. -->
-  <section class="relative bg-ink text-white overflow-hidden">
-    <img src="img/hero-panel-640.webp" srcset="img/hero-panel-640.webp 640w, img/hero-panel.webp 1200w" sizes="(min-width:1024px) 50vw, 100vw"
-         alt="All Thingz Electric electrician checking a home's electrical panel" class="absolute inset-0 w-full h-full object-cover opacity-25" fetchpriority="high">
-    <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/80 to-ink"></div>
-    <div class="relative max-w-6xl mx-auto px-4 pt-7 pb-10 lg:py-16 grid lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <p class="flex items-center gap-2 text-[14px] text-white/80">
-          <span class="text-volt tracking-[2px] text-[17px]" aria-hidden="true">★★★★★</span>
-          Rated 5.0 from 410 Google reviews
+  <!-- 2. HERO over a faded real job photo -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="img/hero-panel-640.webp" srcset="img/hero-panel-640.webp 640w, img/hero-panel.webp 1200w" sizes="100vw"
+           alt="All Thingz Electric electrician working at a home's electrical panel" class="w-full h-full object-cover object-[50%_30%]" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/[.86] to-white"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 pt-8 pb-4 md:pt-16">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="inline-flex items-center gap-2 rounded-full border border-primary/60 bg-primary/20 px-3 py-1.5 text-xs md:text-sm font-bold uppercase tracking-wider text-fg">
+          <svg class="w-3.5 h-3.5 md:w-4 md:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span data-v="pill"></span>
         </p>
-        <p class="mt-3 text-volt font-extrabold uppercase tracking-wide text-[13px] sm:text-[14px]" data-v="eyebrow"></p>
-        <h1 class="mt-2 font-black leading-[1.05] text-[38px] sm:text-[52px]" data-v="h1"></h1>
-        <p class="mt-4 text-[17px] text-white/80 max-w-xl" data-v="sub"></p>
-        <ul class="mt-5 space-y-2 text-[15px] text-white/90">
-          <li class="flex gap-2"><svg class="w-5 h-5 text-volt flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Check your ZIP and book in about 60 seconds</li>
-          <li class="flex gap-2"><svg class="w-5 h-5 text-volt flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Licensed electricians, CA License C-10 #1084610</li>
-          <li class="flex gap-2"><svg class="w-5 h-5 text-volt flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>99-point card, from the panel to the smoke detectors</li>
-          <li class="flex gap-2"><svg class="w-5 h-5 text-volt flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Four options at the end, each priced in writing</li>
+        <h1 class="mt-4 text-[30px] leading-[1.25] md:text-6xl md:leading-[1.1] font-black tracking-[-0.025em] text-fg" data-v="h1"></h1>
+        <p class="mx-auto mt-4 max-w-xl text-base md:text-lg text-mutedFg" data-v="sub"></p>
+        <ul class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs md:text-sm font-semibold text-mutedFg">
+          <li class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#E8B800] fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>Rated 5.0 on Google</li>
+          <li class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>CA License C-10 #1084610</li>
+          <li class="flex items-center gap-1.5"><svg class="w-4 h-4 text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>South Orange County</li>
         </ul>
-        <button type="button" data-start class="btn-volt mt-6 w-full sm:w-auto px-8 h-14 text-[18px] inline-flex items-center justify-center gap-2 shadow-card">
-          I Want the $79 Evaluation <span aria-hidden="true">→</span>
-        </button>
       </div>
-      <!-- Desktop: question 1 next to the headline, like the EV quiz -->
-      <div class="hidden lg:block" data-q1-slot></div>
-    </div>
-  </section>
 
-  <!-- 2. Question 1 right under the hero on phones (the EV quiz does the same) -->
-  <section class="lg:hidden px-4 -mt-4 relative z-10">
-    <div data-q1-slot></div>
-  </section>
-
-  <!-- 3. PROOF STATS: only numbers we can back up -->
-  <section class="max-w-6xl mx-auto px-4 py-10">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="bg-white rounded-2xl p-4 text-center shadow-card"><p class="text-[30px] font-black">5.0</p><p class="text-[13px] text-stone font-semibold">from 410 Google reviews</p></div>
-      <div class="bg-white rounded-2xl p-4 text-center shadow-card"><p class="text-[30px] font-black">C-10</p><p class="text-[13px] text-stone font-semibold">CA License #1084610</p></div>
-      <div class="bg-white rounded-2xl p-4 text-center shadow-card"><p class="text-[30px] font-black">99</p><p class="text-[13px] text-stone font-semibold">points on the card</p></div>
-      <div class="bg-white rounded-2xl p-4 text-center shadow-card"><p class="text-[30px] font-black">7 days</p><p class="text-[13px] text-stone font-semibold">a week, 8am to 6pm</p></div>
-    </div>
-  </section>
-
-  <!-- 4. STRIP: what's on the card (the EV page shows car brand logos here) -->
-  <section class="bg-white border-y border-paper2 py-6">
-    <p class="text-center text-[12px] font-extrabold tracking-[2px] text-stone">WHAT'S ON THE 99-POINT CARD</p>
-    <ul class="mt-3 flex flex-wrap justify-center gap-2 px-4 max-w-3xl mx-auto text-[14px] font-bold">
-      <li class="px-3 py-1.5 rounded-full bg-paper">Electrical panel</li>
-      <li class="px-3 py-1.5 rounded-full bg-paper">Grounding and bonding</li>
-      <li class="px-3 py-1.5 rounded-full bg-paper">Outlets and switches</li>
-      <li class="px-3 py-1.5 rounded-full bg-paper">GFCI protection</li>
-      <li class="px-3 py-1.5 rounded-full bg-paper">Smoke and CO detectors</li>
-      <li class="px-3 py-1.5 rounded-full bg-paper">Weatherproof outlets</li>
-      <li class="px-3 py-1.5 rounded-full bg-paper">Dedicated circuits</li>
-    </ul>
-  </section>
-
-  <!-- 5. SEE IF YOU QUALIFY: the quiz again + four reasons (EV: "See What Offer You Qualify For") -->
-  <section class="max-w-6xl mx-auto px-4 py-12 lg:py-16">
-    <p class="text-[12px] font-extrabold tracking-[2px] text-stone text-center">CHECK YOUR ZIP</p>
-    <h2 class="mt-2 text-center font-black text-[30px] sm:text-[40px] leading-tight">See If Your Home Qualifies for the $79 Evaluation</h2>
-    <p class="mt-3 text-center text-stone text-[16px] max-w-2xl mx-auto">Answer a few questions about your home and your panel. We check your ZIP and show you times for a 15-minute call.</p>
-    <div class="mt-6 text-center"><button type="button" data-start class="btn-volt w-full sm:w-auto px-8 h-14 text-[18px]">Start the Quiz →</button></div>
-    <div class="mt-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-white rounded-2xl p-5 shadow-card"><h3 class="font-extrabold text-[17px]">The Whole System, Not One Outlet</h3><p class="mt-1.5 text-stone text-[15px]">Panel, grounding and bonding, outlets and switches, GFCI, smoke and CO detectors, weatherproof outlets and dedicated circuits.</p></div>
-        <div class="bg-white rounded-2xl p-5 shadow-card"><h3 class="font-extrabold text-[17px]">What You Called About Gets Diagnosed</h3><p class="mt-1.5 text-stone text-[15px]">A breaker that trips, a dead outlet or a flickering light gets diagnosed on the same visit.</p></div>
-        <div class="bg-white rounded-2xl p-5 shadow-card"><h3 class="font-extrabold text-[17px]">Four Options, Each Priced in Writing</h3><p class="mt-1.5 text-stone text-[15px]">From fixing what you called about to the other improvements we found. You pick.</p></div>
-        <div class="bg-white rounded-2xl p-5 shadow-card"><h3 class="font-extrabold text-[17px]">Nothing Gets Fixed Without Your OK</h3><p class="mt-1.5 text-stone text-[15px]">Plenty of panels have another 10 or 15 years in them. If yours does, we tell you.</p></div>
+      <!-- 3. QUIZ CARD: question 1 as icon tiles. Tapping a tile answers it and opens step 2. -->
+      <div id="quiz-card" class="relative z-10 mx-auto mt-8 max-w-2xl md:mt-10 scroll-mt-24">
+        <div class="relative overflow-hidden rounded-2xl border border-line bg-white p-5 md:p-8 shadow-hard">
+          <div class="absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r from-sky via-sky to-[#2BA9D6]"></div>
+          <div class="mb-5 md:mb-6 text-center">
+            <p class="mb-2 md:mb-3 inline-flex items-center gap-2 text-xs md:text-sm font-bold uppercase tracking-wider text-skyDeep"><svg class="w-3.5 h-3.5 md:w-4 md:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>60-Second Quiz</p>
+            <h2 class="text-xl md:text-2xl font-black text-fg">What's going on at your home?</h2>
+            <p class="mt-1 text-sm text-mutedFg">Pick the one that sounds most like your home</p>
+          </div>
+          <div id="q1grid" class="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3"></div>
+          <button type="button" data-start class="btn-y mt-5 w-full">Start the 60-second quiz <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <p class="mt-3 text-center text-xs text-mutedFg">Any repair is priced in writing before work starts. You decide.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. HOW IT WORKS: three steps (EV: quiz, consultation, install) -->
-  <section class="bg-white py-12 lg:py-16">
-    <div class="max-w-6xl mx-auto px-4">
-      <p class="text-[12px] font-extrabold tracking-[2px] text-stone text-center">HOW IT WORKS</p>
-      <h2 class="mt-2 text-center font-black text-[30px] sm:text-[40px] leading-tight">3 Steps to Knowing Where Your Home Stands</h2>
-      <ol class="mt-10 grid lg:grid-cols-3 gap-8">
-        <li>
-          <img src="img/crew-rewire-640.webp" width="640" height="336" loading="lazy" alt="Two All Thingz Electric electricians talking with a homeowner beside an open panel" class="w-full aspect-[16/9] object-cover rounded-2xl">
-          <p class="mt-4 text-[12px] font-extrabold tracking-[2px] text-stone"><span class="inline-grid place-items-center w-7 h-7 rounded-full bg-volt text-ink mr-2">1</span>TAKE THE QUIZ</p>
-          <h3 class="mt-2 font-black text-[22px] leading-snug">Check Your ZIP and Book in 60 Seconds</h3>
-          <p class="mt-2 text-stone text-[15px]">Answer a few questions about your home and panel, then pick a time for a 15-minute call with our team.</p>
-          <button type="button" data-start class="btn-volt mt-4 h-12 px-6 text-[16px]">Start the Quiz →</button>
-        </li>
-        <li>
-          <img src="img/crew-panel-640.webp" width="640" height="800" loading="lazy" alt="All Thingz Electric electrician working inside a home's electrical panel" class="w-full aspect-[16/9] object-cover object-top rounded-2xl">
-          <p class="mt-4 text-[12px] font-extrabold tracking-[2px] text-stone"><span class="inline-grid place-items-center w-7 h-7 rounded-full bg-volt text-ink mr-2">2</span>THE $79 EVALUATION</p>
-          <h3 class="mt-2 font-black text-[22px] leading-snug">A Licensed Electrician Runs the 99-Point Card</h3>
-          <p class="mt-2 text-stone text-[15px]">Whatever made you call gets diagnosed first. Then the rest of the system gets checked, point by point, and you see what we found.</p>
-        </li>
-        <li>
-          <img src="img/panel-check-480.webp" width="480" height="854" loading="lazy" alt="An opened residential electrical panel during an All Thingz Electric job" class="w-full aspect-[16/9] object-cover rounded-2xl">
-          <p class="mt-4 text-[12px] font-extrabold tracking-[2px] text-stone"><span class="inline-grid place-items-center w-7 h-7 rounded-full bg-volt text-ink mr-2">3</span>YOUR FOUR OPTIONS</p>
-          <h3 class="mt-2 font-black text-[22px] leading-snug">Four Options, Each Priced in Writing</h3>
-          <p class="mt-2 text-stone text-[15px]">Fix what you called about, or take care of the other improvements too. You pick, and nothing gets fixed without your OK.</p>
-        </li>
-      </ol>
+  <!-- 4. WARNING SIGNS: six cards, one button back up to the quiz -->
+  <section class="max-w-6xl mx-auto px-4 py-12 md:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-2xl md:text-4xl font-black text-fg">Don't ignore these warning signs</h2>
+      <p class="mt-3 text-sm md:text-base text-mutedFg">Any one of these is worth a visit from a licensed electrician before it turns into a bigger job.</p>
+    </div>
+    <div class="mx-auto mt-8 grid max-w-4xl gap-3 md:grid-cols-2 md:gap-4">
+      <div class="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 md:p-5"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><h3 class="text-sm md:text-base font-bold">Burning smell or scorch marks</h3><p class="mt-1 text-xs md:text-sm text-mutedFg">Heat is building up at a connection. A panel that overheats and melts has to be replaced.</p></div></div>
+      <div class="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 md:p-5"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><h3 class="text-sm md:text-base font-bold">Breakers that trip</h3><p class="mt-1 text-xs md:text-sm text-mutedFg">A breaker cuts power for a reason. We find the circuit and the cause.</p></div></div>
+      <div class="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 md:p-5"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><h3 class="text-sm md:text-base font-bold">Warm panel or buzzing</h3><p class="mt-1 text-xs md:text-sm text-mutedFg">Loose connections run hot and can buzz behind the panel cover.</p></div></div>
+      <div class="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 md:p-5"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><h3 class="text-sm md:text-base font-bold">Federal Pacific or Zinsco panel</h3><p class="mt-1 text-xs md:text-sm text-mutedFg">Two older panel brands with a record of breakers that don't trip when they should.</p></div></div>
+      <div class="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 md:p-5"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><h3 class="text-sm md:text-base font-bold">60 or 100 amp service</h3><p class="mt-1 text-xs md:text-sm text-mutedFg">Common in homes from the '60s, '70s and '80s. We check it against what your home runs today.</p></div></div>
+      <div class="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 md:p-5"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><h3 class="text-sm md:text-base font-bold">Outlets or GFCIs that don't work</h3><p class="mt-1 text-xs md:text-sm text-mutedFg">A dead outlet or a GFCI that won't reset gets traced back to where the problem starts.</p></div></div>
+    </div>
+    <div class="mt-8 text-center">
+      <button type="button" data-scroll-quiz class="btn-y">See if my home qualifies</button>
     </div>
   </section>
 
-  <!-- 7. CTA BAND -->
-  <section class="bg-ink text-white py-12 text-center px-4">
-    <p class="flex justify-center items-center gap-2 text-[14px] text-white/80"><span class="text-volt tracking-[2px] text-[17px]" aria-hidden="true">★★★★★</span>Rated 5.0 from 410 Google reviews</p>
-    <h2 class="mt-3 font-black text-[30px] sm:text-[40px] leading-tight">Know Where Your Electrical System Stands</h2>
-    <p class="mt-3 text-white/75 text-[16px] max-w-xl mx-auto">Take the 60-second quiz, check your ZIP and pick a time to talk.</p>
-    <button type="button" data-start class="btn-volt mt-6 w-full sm:w-auto px-8 h-14 text-[18px]">See If My Home Qualifies →</button>
-  </section>
-
-  <!-- 8. GOOGLE REVIEWS: swipe row. Each quote checked word for word on 12/4 (ate-79-v3 FACTS.md) -->
-  <section class="py-12 lg:py-16">
-    <div class="max-w-6xl mx-auto px-4">
-      <p class="text-[12px] font-extrabold tracking-[2px] text-stone text-center">GOOGLE REVIEWS</p>
-      <h2 class="mt-2 text-center font-black text-[30px] sm:text-[40px] leading-tight">Rated 5.0 From 410 Google Reviews</h2>
-      <p class="mt-3 text-center text-stone text-[16px]">Homeowners wrote these after a panel or breaker visit.</p>
-    </div>
-    <div class="mt-8 flex gap-4 overflow-x-auto snap no-scrollbar px-4 max-w-6xl mx-auto pb-2" id="reviews"></div>
-    <p class="mt-3 text-center text-[13px] text-stone lg:hidden">Swipe to see more reviews</p>
-  </section>
-
-  <!-- 9. RECENT WORK -->
-  <section class="bg-white py-12">
-    <div class="max-w-6xl mx-auto px-4">
-      <p class="text-[12px] font-extrabold tracking-[2px] text-stone text-center">OUR WORK</p>
-      <h2 class="mt-2 text-center font-black text-[30px] sm:text-[40px] leading-tight">Recent Panel Jobs</h2>
-      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <img src="img/hero-panel-640.webp" loading="lazy" width="640" height="666" alt="All Thingz Electric electrician working at a garage electrical panel" class="w-full aspect-square object-cover rounded-xl">
-        <img src="img/crew-panel-640.webp" loading="lazy" width="640" height="800" alt="Electrician from All Thingz Electric wiring a new panel on an exterior wall" class="w-full aspect-square object-cover rounded-xl">
-        <img src="img/panel-swap-540.webp" loading="lazy" width="540" height="960" alt="Exterior electrical panel and meter after an All Thingz Electric panel job" class="w-full aspect-square object-cover rounded-xl">
-        <img src="img/panel-check-480.webp" loading="lazy" width="480" height="854" alt="Inside of a residential electrical panel with new breakers" class="w-full aspect-square object-cover object-top rounded-xl">
+  <!-- 5. WHAT THE $79 EVALUATION INCLUDES: checks from Anthony's 99-point card + real job photos -->
+  <section class="bg-[#FBFAF9] py-12 md:py-20">
+    <div class="max-w-5xl mx-auto px-4 grid items-center gap-8 md:grid-cols-2 md:gap-12">
+      <div>
+        <h2 class="text-2xl md:text-4xl font-black text-fg">What your $79 evaluation includes</h2>
+        <p class="mt-3 text-sm md:text-base text-mutedFg">A licensed electrician diagnoses what you called about, then works through our 99-point card.</p>
+        <ul class="mt-5 space-y-3 text-sm md:text-base">
+          <li class="flex items-start gap-3"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Your electrical panel and breakers</li>
+          <li class="flex items-start gap-3"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Grounding and bonding</li>
+          <li class="flex items-start gap-3"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Outlets and switches</li>
+          <li class="flex items-start gap-3"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>GFCI protection</li>
+          <li class="flex items-start gap-3"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Smoke and CO detectors</li>
+          <li class="flex items-start gap-3"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Dedicated circuits</li>
+          <li class="flex items-start gap-3 font-bold"><svg class="mt-0.5 w-5 h-5 flex-none text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Four options at the end, each priced in writing</li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <img src="img/hero-panel-640.webp" loading="lazy" width="640" height="666" alt="All Thingz Electric electrician working at a garage electrical panel" class="h-32 md:h-40 w-full rounded-xl object-cover shadow-medium">
+        <img src="img/crew-panel-640.webp" loading="lazy" width="640" height="800" alt="All Thingz Electric electrician wiring a panel on an exterior wall" class="h-32 md:h-40 w-full rounded-xl object-cover object-top shadow-medium">
+        <img src="img/panel-check-480.webp" loading="lazy" width="480" height="854" alt="Inside of a residential electrical panel with new breakers" class="h-32 md:h-40 w-full rounded-xl object-cover object-top shadow-medium">
+        <img src="img/panel-swap-540.webp" loading="lazy" width="540" height="960" alt="Exterior electrical panel and meter after an All Thingz Electric job" class="h-32 md:h-40 w-full rounded-xl object-cover shadow-medium">
       </div>
     </div>
   </section>
 
-  <!-- 10. FINAL CTA with a short version of question 1 (EV: "See What You Qualify For Today!") -->
-  <section class="bg-ink text-white py-12 px-4">
-    <div class="max-w-xl mx-auto text-center">
-      <p class="text-[12px] font-extrabold tracking-[2px] text-volt">READY WHEN YOU ARE</p>
-      <h2 class="mt-2 font-black text-[30px] sm:text-[40px] leading-tight">Book Your $79 Electrical System Evaluation</h2>
-      <p class="mt-3 text-white/75 text-[16px]">Serving Mission Viejo and the rest of South Orange County.</p>
-      <div class="mt-6 bg-white text-ink rounded-2xl p-5 text-left">
-        <p class="font-extrabold text-[18px] text-center">Check your ZIP and pick a time in about 60 seconds.</p>
-        <button type="button" data-start class="btn-volt mt-4 w-full h-12 text-[16px]">Start the Quiz →</button>
+  <!-- 6. REVIEWS: three short Google reviews, word for word (checked 12/4, ate-79-v3 FACTS.md) -->
+  <section class="max-w-6xl mx-auto px-4 py-12 md:py-20">
+    <div class="text-center">
+      <div class="inline-flex items-center gap-1.5 text-primary" aria-hidden="true"><svg class="w-5 h-5 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-5 h-5 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-5 h-5 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-5 h-5 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-5 h-5 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+      <h2 class="mt-3 text-2xl md:text-4xl font-black text-fg">Rated 5.0 from 410 Google reviews</h2>
+    </div>
+    <div class="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
+      <figure class="rounded-2xl border border-line bg-white p-5 shadow-medium">
+        <div class="mb-2 flex gap-1 text-primary" aria-label="5 stars"><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+        <blockquote class="text-sm text-mutedFg">"I originally called for a panel upgrade estimate, and he quickly identified a serious safety issue with my 1970s panel."</blockquote>
+        <figcaption class="mt-3 text-sm font-bold">Annie J <span class="font-normal text-mutedFg">· Google review, March 2025</span></figcaption>
+      </figure>
+      <figure class="rounded-2xl border border-line bg-white p-5 shadow-medium">
+        <div class="mb-2 flex gap-1 text-primary" aria-label="5 stars"><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+        <blockquote class="text-sm text-mutedFg">"Power stopped. 2 circuit breakers faulty and replaced. Reed was prompt, professional, and effective."</blockquote>
+        <figcaption class="mt-3 text-sm font-bold">Romel Posada <span class="font-normal text-mutedFg">· Google review, August 2026</span></figcaption>
+      </figure>
+      <figure class="rounded-2xl border border-line bg-white p-5 shadow-medium">
+        <div class="mb-2 flex gap-1 text-primary" aria-label="5 stars"><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+        <blockquote class="text-sm text-mutedFg">"Jaxsen and Andrew did an amazing job upgrading our electrical panel. My husband is a retired electrician and has high standards and expectations and he was very impressed with their work."</blockquote>
+        <figcaption class="mt-3 text-sm font-bold">Stacy Simler <span class="font-normal text-mutedFg">· Google review, September 2026</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. FAQ: four questions, every answer sourced (open items say "we'll go over that on your call") -->
+  <section class="bg-[#FBFAF9] py-12 md:py-20">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-center text-2xl md:text-4xl font-black text-fg">$79 evaluation questions</h2>
+      <div class="mt-6 space-y-3">
+        <details class="overflow-hidden rounded-2xl border border-line bg-white">
+          <summary class="flex items-center justify-between gap-3 p-4 md:p-5"><span class="text-sm md:text-base font-bold">What does the $79 evaluation cover?</span><svg class="chev w-5 h-5 flex-none text-[#E8B800] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></summary>
+          <p class="px-4 md:px-5 pb-4 md:pb-5 -mt-1 text-sm md:text-base text-mutedFg">The electrician's visit, a diagnosis of what you called about, and our 99-point card on the rest of your system: the panel, grounding and bonding, outlets and switches, GFCI protection, smoke and CO detectors, weatherproof outlets and dedicated circuits.</p>
+        </details>
+        <details class="overflow-hidden rounded-2xl border border-line bg-white">
+          <summary class="flex items-center justify-between gap-3 p-4 md:p-5"><span class="text-sm md:text-base font-bold">Does the $79 come off a repair?</span><svg class="chev w-5 h-5 flex-none text-[#E8B800] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></summary>
+          <p class="px-4 md:px-5 pb-4 md:pb-5 -mt-1 text-sm md:text-base text-mutedFg">We'll go over that on your call.</p>
+        </details>
+        <details class="overflow-hidden rounded-2xl border border-line bg-white">
+          <summary class="flex items-center justify-between gap-3 p-4 md:p-5"><span class="text-sm md:text-base font-bold">How long does it take?</span><svg class="chev w-5 h-5 flex-none text-[#E8B800] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></summary>
+          <p class="px-4 md:px-5 pb-4 md:pb-5 -mt-1 text-sm md:text-base text-mutedFg">The quiz takes about 60 seconds and the call after it takes 15 minutes. On that call we set your visit and tell you how long the electrician will need at your home. We're open 7 days, 8am to 6pm.</p>
+        </details>
+        <details class="overflow-hidden rounded-2xl border border-line bg-white">
+          <summary class="flex items-center justify-between gap-3 p-4 md:p-5"><span class="text-sm md:text-base font-bold">Do I have to fix what you find?</span><svg class="chev w-5 h-5 flex-none text-[#E8B800] transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></summary>
+          <p class="px-4 md:px-5 pb-4 md:pb-5 -mt-1 text-sm md:text-base text-mutedFg">No. You get four options, each priced in writing, and nothing gets fixed without your OK. Plenty of panels have another 10 or 15 years in them, and if yours does, we tell you.</p>
+        </details>
       </div>
-      <p class="mt-5 text-white/75 text-[15px]">Prefer to talk? <a href="tel:+19497992034" class="text-volt font-bold underline">(949) 799-2034</a>, 7 days, 8am to 6pm.</p>
+    </div>
+  </section>
+
+  <!-- 8. END BOX: the one re-engage spot after they've read everything -->
+  <section class="max-w-6xl mx-auto px-4 py-12 md:py-20">
+    <div class="mx-auto max-w-3xl rounded-2xl border-2 border-primary/30 bg-white p-6 md:p-10 text-center shadow-glow">
+      <svg class="mx-auto w-10 h-10 text-[#E8B800]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+      <h2 class="mt-4 text-2xl md:text-4xl font-black text-fg">Book your $79 evaluation, see if your home qualifies</h2>
+      <p class="mt-3 text-sm md:text-base text-mutedFg">Answer a few quick questions about your home. Takes about 60 seconds.</p>
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <button type="button" data-start class="btn-y w-full sm:w-auto">Start the quiz <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        <a href="tel:+19497992034" class="btn-o w-full sm:w-auto"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(949) 799-2034</a>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- ================= VIEW 2: THE 9-STEP QUIZ (one question per screen, like /ev-charger/*) ================= -->
-<main id="quiz" hidden class="min-h-[80vh] bg-gradient-to-b from-paper2 to-paper py-6 lg:py-12 px-4">
+<!-- ================= VIEW 2: THE 9-STEP QUIZ (one question per screen) ================= -->
+<main id="quiz" hidden class="min-h-[80vh] bg-[#F8F7F4] py-6 md:py-12 px-4">
   <div class="max-w-lg mx-auto">
-    <div class="h-2 bg-white rounded-full overflow-hidden" aria-hidden="true"><div id="bar" class="h-full bg-volt rounded-full transition-all duration-300" style="width:11%"></div></div>
-    <p id="stepLabel" class="mt-4 text-center text-[#8A6100] font-extrabold tracking-[2px] text-[13px]">STEP 1 OF 9</p>
-    <div class="mt-3 bg-white rounded-2xl shadow-card p-5 sm:p-7 border border-paper2">
-      <div id="stepBody"></div>
+    <div class="h-1.5 bg-[#ECEAE4] rounded-full overflow-hidden" aria-hidden="true"><div id="bar" class="h-full bg-primary rounded-full transition-all duration-300" style="width:11%"></div></div>
+    <p id="stepLabel" class="mt-4 text-center text-primaryDeep font-bold tracking-[0.12em] text-[13px]">STEP 1 OF 9</p>
+    <div class="relative overflow-hidden mt-4 bg-white rounded-2xl shadow-hard p-5 sm:p-7 border border-line">
+      <div class="pointer-events-none absolute -left-10 -top-10 w-28 h-28 rotate-45 bg-primary/10" aria-hidden="true"></div>
+      <div id="stepBody" class="relative"></div>
       <p id="stepErr" class="mt-3 text-[14px] text-[#B42318] text-center" role="alert"></p>
-      <div class="mt-5 flex gap-3">
-        <button type="button" id="backBtn" class="h-14 w-16 rounded-xl border-2 border-paper2 grid place-items-center" aria-label="Back to the previous question">←</button>
-        <button type="button" id="nextBtn" class="btn-volt flex-1 h-14 text-[17px]">Continue</button>
+      <div class="relative mt-5 flex gap-3">
+        <button type="button" id="backBtn" class="h-12 w-14 rounded-[10px] border-2 border-line grid place-items-center hover:border-primary" aria-label="Back to the previous question"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <button type="button" id="nextBtn" class="btn-y flex-1 px-4">Continue</button>
       </div>
     </div>
-    <p class="mt-4 text-center text-[13px] text-stone">Questions? Call <a href="tel:+19497992034" class="font-bold underline">(949) 799-2034</a>, 7 days, 8am to 6pm.</p>
+    <p class="mt-4 text-center text-[13px] text-mutedFg">Questions? Call <a href="tel:+19497992034" class="font-bold underline">(949) 799-2034</a>, 7 days, 8am to 6pm.</p>
   </div>
 </main>
 
-<!-- ================= VIEW 3: RESULT + BOOKING (the step the EV quiz leaves to a follow-up text) ================= -->
-<main id="done" hidden class="bg-gradient-to-b from-paper2 to-paper py-6 lg:py-12 px-4">
+<!-- ================= VIEW 3: RESULT + BOOKING ================= -->
+<main id="done" hidden class="bg-[#F8F7F4] py-6 md:py-12 px-4">
   <div class="max-w-lg mx-auto">
-    <div class="bg-white rounded-2xl shadow-card p-5 sm:p-7 border border-paper2">
-      <p id="resBadge" class="text-center text-[12px] font-extrabold tracking-[2px]"></p>
-      <h1 id="resTitle" class="mt-2 text-center font-black text-[28px] leading-tight"></h1>
-      <p id="resSub" class="mt-3 text-center text-stone text-[16px]"></p>
+    <div class="relative overflow-hidden bg-white rounded-2xl shadow-hard p-5 sm:p-7 border border-line">
+      <div class="absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r from-sky via-sky to-[#2BA9D6]"></div>
+      <p id="resBadge" class="mt-1 text-center text-[12px] font-bold tracking-[0.12em]"></p>
+      <h1 id="resTitle" class="mt-2 text-center font-black text-[26px] leading-tight"></h1>
+      <p id="resSub" class="mt-3 text-center text-mutedFg text-[16px]"></p>
       <p id="resUrgent" hidden class="mt-4 rounded-xl bg-[#FFF4E5] border border-[#F5C26B] p-3 text-[15px]"></p>
 
-      <!-- BOOKING: the main step. Live version = Matthew's GHL calendar embed. Preview = example times, nothing books. -->
+      <!-- BOOKING: live version = Matthew's GHL calendar embed. Preview = example times, nothing books. -->
       <div id="booking" class="mt-6">
-        <p class="font-extrabold text-[18px]">Pick a time for your 15-minute call</p>
-        <p class="text-[14px] text-stone">We confirm what's going on and set your electrician's visit.</p>
+        <p class="font-display font-bold text-[18px]">Pick a time for your 15-minute call</p>
+        <p class="text-[14px] text-mutedFg">We confirm what's going on and set your electrician's visit.</p>
         <div id="days" class="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         <div id="times" class="mt-3 grid grid-cols-3 gap-2"></div>
-        <button type="button" id="bookBtn" disabled class="btn-volt mt-4 w-full h-14 text-[17px]">Book My Call</button>
+        <button type="button" id="bookBtn" disabled class="btn-y mt-4 w-full">Book My Call</button>
         <p class="mt-2 text-center text-[12px] text-[#B42318] font-semibold">Preview: example times only. The live page books on ATE's calendar.</p>
         <div id="booked" hidden class="mt-4 rounded-xl bg-[#ECFDF3] border border-[#75E0A7] p-4 text-[15px]"></div>
       </div>
 
-      <div id="nextSteps" class="mt-7 border-t border-paper2 pt-5">
-        <p class="font-extrabold text-[17px]">What happens next</p>
+      <div id="nextSteps" class="mt-7 border-t border-line pt-5">
+        <p class="font-display font-bold text-[17px]">What happens next</p>
         <ol class="mt-3 space-y-3 text-[15px]">
-          <li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-full bg-volt grid place-items-center font-black text-[14px]">1</span><span><strong>Your 15-minute call.</strong> We confirm what's going on and set your visit.</span></li>
-          <li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-full bg-volt grid place-items-center font-black text-[14px]">2</span><span><strong>The $79 evaluation.</strong> A licensed electrician diagnoses what you called about, then runs the 99-point card.</span></li>
-          <li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-full bg-volt grid place-items-center font-black text-[14px]">3</span><span><strong>Four options, you pick.</strong> Each one is priced in writing before any work starts.</span></li>
+          <li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-full bg-primary grid place-items-center font-bold text-[14px]">1</span><span><strong>Your 15-minute call.</strong> We confirm what's going on and set your visit.</span></li>
+          <li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-full bg-primary grid place-items-center font-bold text-[14px]">2</span><span><strong>The $79 evaluation.</strong> A licensed electrician diagnoses what you called about, then runs the 99-point card.</span></li>
+          <li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-full bg-primary grid place-items-center font-bold text-[14px]">3</span><span><strong>Four options, you pick.</strong> Each one is priced in writing before any work starts.</span></li>
         </ol>
       </div>
-      <a href="tel:+19497992034" class="mt-6 flex items-center justify-center gap-2 h-14 px-3 rounded-xl bg-ink text-white font-bold text-[16px]">Rather talk now? Call (949) 799-2034</a>
+      <a href="tel:+19497992034" class="mt-6 flex items-center justify-center gap-2 h-12 px-3 rounded-[10px] bg-charcoal text-white font-bold text-[16px]"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Rather talk now? (949) 799-2034</a>
     </div>
   </div>
 </main>
 
-<!-- FOOTER: plain terms in place of the EV page's disclaimer -->
-<footer class="bg-ink text-white/75 text-[14px]">
-  <div class="max-w-6xl mx-auto px-4 py-10 text-center">
-    <img src="img/logo-400.webp" width="400" height="122" alt="All Thingz Electric logo" loading="lazy" class="h-10 w-auto mx-auto bg-white rounded-lg px-3 py-1.5">
-    <p class="mt-5 font-bold text-white">What the $79 covers</p>
-    <p class="mt-1 max-w-xl mx-auto">The electrician's visit, the diagnosis of what you called about, and the 99-point evaluation of your electrical system. Any repair is priced in writing before work starts, and nothing gets fixed without your OK.</p>
-    <p class="mt-5">All Thingz Electric · 26791 Aliso Creek Rd, Aliso Viejo, CA 92656 · <a href="tel:+19497992034" class="underline">(949) 799-2034</a></p>
-    <p class="mt-1">CA License C-10 #1084610 · Open 7 days, 8am to 6pm</p>
+<!-- 9. FOOTER: dark, logo on a white plate, plain terms in place of Matthew's disclaimer -->
+<footer class="relative overflow-hidden bg-charcoal circuit text-white/60 text-sm">
+  <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+  <div class="relative max-w-4xl mx-auto px-4 py-12 text-center">
+    <img src="img/logo-400.webp" width="400" height="122" alt="All Thingz Electric logo" loading="lazy" class="h-14 w-auto mx-auto bg-white rounded-md px-4 py-2">
+    <p class="mt-4 inline-flex items-center gap-2 font-medium"><svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Serving South Orange County<svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></p>
+    <p class="mt-8 font-semibold text-white">What the $79 covers</p>
+    <p class="mt-2 max-w-2xl mx-auto">The electrician's visit, the diagnosis of what you called about, and the 99-point evaluation of your electrical system. Any repair is priced in writing before work starts, and nothing gets fixed without your OK.</p>
+    <p class="mt-6">All Thingz Electric · 26791 Aliso Creek Rd, Aliso Viejo, CA 92656 · <a href="tel:+19497992034" class="text-primary hover:underline">(949) 799-2034</a></p>
+    <p class="mt-1">Open 7 days, 8am to 6pm</p>
+    <div class="mt-8 flex items-center justify-center gap-3" aria-hidden="true"><span class="h-px w-12 bg-white/15"></span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span class="h-px w-12 bg-white/15"></span></div>
+    <p class="mt-6 text-xs text-white/45">© 2026 All Thingz Electric. CA License C-10 #1084610.</p>
   </div>
 </footer>
 
@@ -306,25 +353,29 @@
      to the red bar ("Tracking events"). Nothing leaves the browser.
    ===================================================================== */
 
+// Inline lucide icons (stroke paths), injected at build time
+const ICONS = {"triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/><path d=\"m2 22 3-3\"/><path d=\"M7.5 13.5 10 11\"/><path d=\"M10.5 16.5 13 14\"/><path d=\"m18 3-4 4h6l-4 4\"/>", "thermometer": "<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\"/>", "power": "<path d=\"M12 2v10\"/><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\"/>", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>", "building": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M9 22v-4h6v4\"/><path d=\"M8 6h.01\"/><path d=\"M16 6h.01\"/><path d=\"M12 6h.01\"/><path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/>", "caravan": "<path d=\"M18 19V9a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v8a2 2 0 0 0 2 2h2\"/><path d=\"M2 9h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2\"/><path d=\"M22 17v1a1 1 0 0 1-1 1H10v-9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v9\"/><circle cx=\"8\" cy=\"19\" r=\"2\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "warehouse": "<path d=\"M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z\"/><path d=\"M6 18h12\"/><path d=\"M6 14h12\"/><rect width=\"12\" height=\"12\" x=\"6\" y=\"10\"/>", "brick-wall": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 9v6\"/><path d=\"M16 15v6\"/><path d=\"M16 3v6\"/><path d=\"M3 15h18\"/><path d=\"M3 9h18\"/><path d=\"M8 15v6\"/><path d=\"M8 3v6\"/>", "door-closed": "<path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\"/><path d=\"M2 20h20\"/><path d=\"M14 12v.01\"/>", "battery-low": "<rect width=\"16\" height=\"10\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\"/><line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\"/>", "battery-medium": "<rect width=\"16\" height=\"10\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\"/><line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\"/><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"13\"/>", "battery-full": "<rect width=\"16\" height=\"10\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/><line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\"/><line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\"/><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"13\"/><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"13\"/>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "calendar": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>", "alarm-smoke": "<path d=\"M11 21c0-2.5 2-2.5 2-5\"/><path d=\"M16 21c0-2.5 2-2.5 2-5\"/><path d=\"m19 8-.8 3a1.25 1.25 0 0 1-1.2 1H7a1.25 1.25 0 0 1-1.2-1L5 8\"/><path d=\"M21 3a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z\"/><path d=\"M6 21c0-2.5 2-2.5 2-5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "calendar-clock": "<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h5\"/><path d=\"M17.5 17.5 16 16.3V14\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>"};
+const icon = (n, cls) => '<svg class="' + (cls || "w-5 h-5") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || "") + "</svg>";
+
 // ---------- 1. Headline variants ----------
 const VARIANTS = {
   price: {
-    eyebrow: "New for Mission Viejo and South OC homeowners",
-    h1: 'Your Whole Electrical System Checked for <span class="text-volt">$79</span>',
-    sub: "Take the 60-second quiz to check your ZIP and book. A licensed electrician runs our 99-point card, from the panel to the smoke detectors.",
+    pill: "$79 electrical system evaluation",
+    h1: 'Your Whole Electrical System Checked for <span class="text-[#F5C400]">$79</span>',
+    sub: "Breakers tripping? Lights flickering? Burning smell? Take the 60-second quiz to check your ZIP and book a licensed electrician in South Orange County.",
     title: "$79 Electrical System Evaluation | All Thingz Electric"
   },
   peace: {
-    eyebrow: "New for Mission Viejo and South OC homeowners",
-    h1: 'Know Your Home Is <span class="text-volt">Safer</span> After We Leave Than When We Arrived',
-    sub: "That's our promise on every visit. For $79, a licensed electrician runs our 99-point card on your whole electrical system. Take the 60-second quiz to check your ZIP.",
+    pill: "$79 electrical system evaluation",
+    h1: 'Know Your Home Is <span class="text-[#F5C400]">Safer</span> After We Leave Than When We Arrived',
+    sub: "Breakers tripping? Lights flickering? Burning smell? For $79 a licensed electrician checks your whole electrical system. Take the 60-second quiz to check your ZIP.",
     title: "Peace of Mind for $79: Electrical System Evaluation | All Thingz Electric"
   }
 };
 const params = new URLSearchParams(location.search);
 const variant = VARIANTS[params.get("h")] ? params.get("h") : "price";
 const V = VARIANTS[variant];
-document.querySelector('[data-v="eyebrow"]').textContent = V.eyebrow;
+document.querySelector('[data-v="pill"]').textContent = V.pill;
 document.querySelector('[data-v="h1"]').innerHTML = V.h1;
 document.querySelector('[data-v="sub"]').textContent = V.sub;
 document.title = V.title;
@@ -343,27 +394,29 @@ function track(name, data) {
 document.getElementById("evToggle").onclick = () => { evLog.hidden = !evLog.hidden; };
 
 // ---------- 3. The nine questions ----------
-// Same count and order of jobs as the EV quiz: reason, home type, panel spot, panel size,
-// home age, warning signs, timeline, area check by ZIP, contact.
+// Each option: [label, icon, optional hint]. Same 9 jobs as the EV quiz: reason, home type,
+// panel spot, panel size, home age, warning signs, timeline, area check by ZIP, contact.
 const STEPS = [
   { key: "reason", title: "What's going on at your home?", sub: "Pick the one that fits best", options: [
-      "A breaker keeps tripping", "Lights flicker or dim", "An outlet is dead, warm or sparking",
-      "Older home, want it checked", "Buying, selling or remodeling", "Want peace of mind" ] },
-  { key: "homeType", title: "What's your home type?", sub: "Helps us plan the visit", options: [
-      "Single family home", "Townhome", "Condo", "Mobile home", "Other" ] },
-  { key: "panelSpot", title: "Where is your electrical panel?", sub: "Your best guess is fine", options: [
-      "In the garage", "On an outside wall", "Inside, in a closet or hallway", "Not sure" ] },
-  { key: "panelSize", title: "Know your panel size?", sub: "Check your main breaker. It's usually labeled.", options: [
-      "60 amp or less", "100 amp", "125 amp", "200 amp or more", ["Not sure", "We'll check it on the evaluation"] ] },
-  { key: "built", title: "When was your home built?", sub: "A lot of Mission Viejo homes went up in the '60s, '70s and '80s", options: [
-      "Before 1970", "1970 to 1979", "1980 to 1989", "1990 or later", "Not sure" ] },
+      ["Breaker keeps tripping", "triangle-alert"], ["Burning smell or scorch marks", "flame"], ["Lights flicker or dim", "lightbulb"],
+      ["Outlet dead, warm or sparking", "plug-zap"], ["Panel feels warm or buzzes", "thermometer"], ["GFCI won't reset", "power"],
+      ["Older home, want it checked", "history"], ["Buying, selling or remodeling", "key-round"], ["Want peace of mind", "shield-check"] ] },
+  { key: "homeType", title: "What type of home is it?", sub: "Helps us plan the visit", options: [
+      ["Single family home", "house"], ["Townhome", "building-2"], ["Condo", "building"], ["Mobile home", "caravan"], ["Other", "circle-help"] ] },
+  { key: "panelSpot", title: "Where's your electrical panel?", sub: "Your best guess is fine", options: [
+      ["In the garage", "warehouse"], ["On an outside wall", "brick-wall"], ["Inside, in a closet or hallway", "door-closed"], ["Not sure", "circle-help"] ] },
+  { key: "panelSize", title: "What size is your panel?", sub: "It's printed on the main breaker", options: [
+      ["60 amp or less", "battery-low"], ["100 amp", "battery-medium"], ["125 amp", "battery-medium"], ["200 amp or more", "battery-full"],
+      ["Not sure", "circle-help", "We'll check it on the visit"] ] },
+  { key: "built", title: "When was your home built?", sub: "A close guess works", options: [
+      ["Before 1970", "calendar"], ["1970 to 1979", "calendar"], ["1980 to 1989", "calendar"], ["1990 or later", "calendar"], ["Not sure", "circle-help"] ] },
   { key: "signs", multi: true, title: "Noticed any of these?", sub: "Select all that apply", options: [
-      "Breakers trip often", "Flickering or dimming lights", "Warm outlets or switches", "Burning smell",
-      "Panel looks rusty or old", "Smoke detectors over 10 years old", "None of these" ] },
-  { key: "timeline", title: "How soon do you want the evaluation?", sub: "We're open 7 days, 8am to 6pm", options: [
-      "As soon as possible, within 2 weeks", "Within a month", "1 to 3 months", "Researching for now" ] },
-  { key: "area", type: "area", title: "Let's check your area", sub: "Enter your address to see if you qualify" },
-  { key: "contact", type: "contact", title: "Almost there!", sub: "Enter your details to see times for your 15-minute call" }
+      ["Breakers trip often", "triangle-alert"], ["Flickering or dimming lights", "lightbulb"], ["Warm outlets or switches", "thermometer"],
+      ["Burning smell", "flame"], ["Panel looks rusty or old", "droplets"], ["Smoke detectors over 10 years old", "alarm-smoke"], ["None of these", "circle-check"] ] },
+  { key: "timeline", title: "How soon do you want it done?", sub: "We're open 7 days, 8am to 6pm", options: [
+      ["As soon as possible", "zap", "Within 2 weeks"], ["Within a month", "calendar"], ["1 to 3 months", "calendar-clock"], ["Researching for now", "search"] ] },
+  { key: "area", type: "area", title: "Let's check your area", sub: "We'll confirm we serve your ZIP" },
+  { key: "contact", type: "contact", title: "Almost done", sub: "Enter your details to see open call times" }
 ];
 
 // Service area by ZIP. PLACEHOLDER: the cities from the ate-79-v3 page. Matthew's quiz checks a
@@ -372,38 +425,37 @@ const ZIPS = { "92691":"Mission Viejo","92692":"Mission Viejo","92656":"Aliso Vi
   "92688":"Rancho Santa Margarita","92630":"Lake Forest","92610":"Lake Forest","92653":"Laguna Hills",
   "92675":"San Juan Capistrano","92629":"Dana Point","92624":"Dana Point" };
 
+// Answers that move a lead to tier A (urgent note above the calendar)
+const URGENT_REASONS = ["Burning smell or scorch marks", "Outlet dead, warm or sparking", "Panel feels warm or buzzes"];
+const URGENT_SIGNS = ["Burning smell", "Warm outlets or switches"];
+
 const answers = { signs: [] };
 let started = false;
 
-// ---------- 4. Question 1 card, reused in three spots like the EV page ----------
-function q1Card() {
-  const s = STEPS[0];
-  const wrap = document.createElement("div");
-  wrap.className = "bg-white text-ink rounded-2xl shadow-card p-5 sm:p-6 border-t-4 border-sky";
-  wrap.innerHTML = '<p class="text-center text-[12px] font-extrabold tracking-[2px] text-[#0599b0]">60-SECOND QUIZ</p>' +
-    '<h2 class="mt-1 text-center font-black text-[22px] leading-snug">' + s.title + '</h2>' +
-    '<div class="mt-4 grid gap-2"></div>' +
-    '<button type="button" class="btn-volt mt-4 w-full h-14 text-[17px]">Check My ZIP →</button>' +
-    '<p class="mt-2 text-center text-[13px] text-stone">Takes about 60 seconds.</p>';
-  const grid = wrap.querySelector(".grid");
-  s.options.forEach(o => grid.appendChild(optButton(o, false, () => { answers.reason = o; go(2); })));
-  wrap.querySelector("button.btn-volt").onclick = () => go(1);
-  return wrap;
-}
-document.querySelectorAll("[data-q1-slot]").forEach(slot => slot.appendChild(q1Card()));
-const mini = document.getElementById("miniQ1") || document.createElement("div");
-["A breaker keeps tripping", "Lights flicker or dim", "Older home, want it checked", "Want peace of mind"].forEach(o => {
+// ---------- 4. Question 1 tiles on the landing quiz card ----------
+const q1grid = document.getElementById("q1grid");
+STEPS[0].options.forEach(([label, ic], i, all) => {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "rounded-xl border-2 border-paper2 p-3 text-[14px] font-bold text-left hover:border-volt";
-  b.textContent = o; b.onclick = () => { answers.reason = o; go(2); };
-  mini.appendChild(b);
+  b.type = "button"; b.className = "tile";
+  // 9 tiles: on phones (2 columns) the last one spans the row so the grid ends square
+  if (all.length % 2 && i === all.length - 1) b.classList.add("col-span-2", "md:col-span-1");
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = '<span class="ic">' + icon(ic, "w-5 h-5 md:w-6 md:h-6") + '</span><span class="lb">' + label + "</span>";
+  b.onclick = () => {
+    answers.reason = label;
+    [...q1grid.children].forEach(c => c.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+    setTimeout(() => go(2), 220);
+  };
+  q1grid.appendChild(b);
 });
 
 function optButton(o, pressed, onClick) {
-  const [label, hint] = Array.isArray(o) ? o : [o, ""];
+  const [label, ic, hint] = o;
   const b = document.createElement("button");
-  b.type = "button"; b.className = "opt"; b.setAttribute("aria-pressed", pressed ? "true" : "false");
-  b.innerHTML = "<span>" + label + (hint ? "<small>" + hint + "</small>" : "") + '</span><span class="dot" aria-hidden="true"></span>';
+  b.type = "button"; b.className = "row"; b.setAttribute("aria-pressed", pressed ? "true" : "false");
+  b.innerHTML = '<span class="ic">' + icon(ic) + '</span><span class="lb">' + label + (hint ? "<small>" + hint + "</small>" : "") +
+                '</span><span class="ck">' + icon("check", "w-3.5 h-3.5") + "</span>";
   b.onclick = onClick;
   return b;
 }
@@ -414,6 +466,7 @@ function go(n) {
   location.hash = n === "done" ? "#done" : "#q" + n;
 }
 document.querySelectorAll("[data-start]").forEach(b => b.onclick = () => go(1));
+document.querySelectorAll("[data-scroll-quiz]").forEach(b => b.onclick = () => document.getElementById("quiz-card").scrollIntoView({ behavior: "smooth", block: "start" }));
 document.querySelector("[data-home]").onclick = (e) => { e.preventDefault(); history.pushState("", "", location.pathname + location.search); render(); };
 window.addEventListener("hashchange", render);
 
@@ -425,6 +478,7 @@ function render() {
   $("landing").hidden = !!(m || h === "#done");
   $("quiz").hidden = !m;
   $("done").hidden = h !== "#done";
+  if (!m && h !== "#done") [...q1grid.children].forEach(c => c.setAttribute("aria-pressed", answers.reason === c.textContent ? "true" : "false"));
   if (m) renderStep(+m[1]);
   if (h === "#done") renderDone();
   window.scrollTo(0, 0);
@@ -437,8 +491,8 @@ function renderStep(n) {
   $("stepLabel").textContent = "STEP " + n + " OF 9";
   $("stepErr").textContent = "";
   const body = $("stepBody");
-  body.innerHTML = '<h1 class="text-center font-black text-[24px] leading-snug">' + s.title + '</h1>' +
-                   '<p class="mt-1 text-center text-stone text-[15px]">' + s.sub + '</p>';
+  body.innerHTML = '<h1 class="text-center font-black text-[22px] sm:text-[24px] leading-snug">' + s.title + "</h1>" +
+                   '<p class="mt-1 text-center text-mutedFg text-[14px]">' + s.sub + "</p>";
   $("nextBtn").textContent = n === 9 ? "See My Call Times" : "Continue";
 
   if (s.type === "area") { body.appendChild(areaFields()); return; }
@@ -447,7 +501,7 @@ function renderStep(n) {
   const list = document.createElement("div");
   list.className = "mt-5 grid gap-2.5";
   s.options.forEach(o => {
-    const label = Array.isArray(o) ? o[0] : o;
+    const label = o[0];
     const on = s.multi ? answers.signs.includes(label) : answers[s.key] === label;
     const b = optButton(o, on, () => {
       if (s.multi) {
@@ -462,7 +516,7 @@ function renderStep(n) {
         answers[s.key] = label;
         [...list.children].forEach(c => c.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
-        setTimeout(() => go(n + 1), 220); // single answer moves on by itself, like the EV quiz
+        setTimeout(() => go(n + 1), 220); // single answer moves on by itself, like Matthew's quiz
       }
     });
     list.appendChild(b);
@@ -478,7 +532,7 @@ function areaFields() {
     '<label class="block"><span class="font-bold text-[14px]">ZIP code</span><input id="f_zip" class="field mt-1" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="92691" value="' + (answers.zip || "") + '"></label>' +
     '<p id="zipMsg" class="text-[14px] font-semibold min-h-[20px]"></p>' +
     '<div class="grid grid-cols-3 gap-3"><label class="block col-span-2"><span class="font-bold text-[14px]">City</span><input id="f_city" class="field mt-1" autocomplete="address-level2" value="' + (answers.city || "") + '"></label>' +
-    '<label class="block"><span class="font-bold text-[14px]">State</span><input class="field mt-1 bg-paper" value="CA" readonly></label></div>';
+    '<label class="block"><span class="font-bold text-[14px]">State</span><input class="field mt-1 bg-muted" value="CA" readonly></label></div>';
   const zip = d.querySelector("#f_zip"), msg = d.querySelector("#zipMsg"), city = d.querySelector("#f_city");
   const check = () => {
     const z = zip.value.replace(/\D/g, "").slice(0, 5); zip.value = z;
@@ -495,7 +549,7 @@ function contactFields() {
   d.className = "mt-5 space-y-3";
   const f = (id, label, type, ac, extra) => '<label class="block"><span class="font-bold text-[14px]">' + label + '</span><input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" class="field mt-1" ' + (extra || "") + ' value="' + (answers[id] || "") + '"></label>';
   d.innerHTML =
-    '<div class="grid grid-cols-2 gap-3">' + f("first", "First name", "text", "given-name") + f("last", "Last name", "text", "family-name") + '</div>' +
+    '<div class="grid grid-cols-2 gap-3">' + f("first", "First name", "text", "given-name") + f("last", "Last name", "text", "family-name") + "</div>" +
     f("phone", "Phone number", "tel", "tel", 'inputmode="tel" placeholder="(949) 555-0123"') +
     f("email", "Email address", "email", "email") +
     '<fieldset><legend class="font-bold text-[14px]">Best way to reach you</legend><div class="mt-1 grid grid-cols-3 gap-2" id="pref"></div></fieldset>' +
@@ -505,7 +559,7 @@ function contactFields() {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = p;
     const on = (answers.pref || "Call") === p;
-    b.className = "h-11 rounded-xl border-2 font-bold " + (on ? "border-volt bg-[#FFF8E1]" : "border-paper2");
+    b.className = "h-11 rounded-[10px] border-2 font-bold " + (on ? "border-primary bg-[#FFFBEA]" : "border-line");
     b.onclick = () => { answers.pref = p; renderStep(9); };
     pref.appendChild(b);
   });
@@ -536,12 +590,16 @@ $("nextBtn").onclick = () => {
   go(current + 1);
 };
 
-// ---------- 6. Result tiers (EV quiz has A, B and C too) ----------
+// ---------- 6. Result tiers ----------
 // A = in area and reported a warning sign or wants it soon. B = in area. C = outside the ZIP list.
+function urgentList() {
+  const l = answers.signs.filter(x => URGENT_SIGNS.includes(x)).map(x => x.toLowerCase());
+  if (URGENT_REASONS.includes(answers.reason)) l.unshift(answers.reason.toLowerCase());
+  return l;
+}
 function tierOf() {
   if (answers.inArea === false) return "C";
-  const urgent = answers.signs.some(x => ["Burning smell", "Warm outlets or switches"].includes(x));
-  if (urgent || (answers.timeline || "").startsWith("As soon")) return "A";
+  if (urgentList().length || (answers.timeline || "").startsWith("As soon")) return "A";
   return "B";
 }
 
@@ -549,17 +607,18 @@ function renderDone() {
   const t = tierOf();
   $("resUrgent").hidden = true; $("booking").hidden = false; $("booked").hidden = true; $("nextSteps").hidden = false;
   if (t === "C") {
-    $("resBadge").textContent = "REQUEST RECEIVED"; $("resBadge").className = "text-center text-[12px] font-extrabold tracking-[2px] text-[#B54708]";
+    $("resBadge").textContent = "REQUEST RECEIVED"; $("resBadge").className = "mt-1 text-center text-[12px] font-bold tracking-[0.12em] text-[#B54708]";
     $("resTitle").textContent = "We'll Check Your Area";
     $("resSub").textContent = "Your ZIP is outside our usual area. Our team will reach out to tell you if we can send an electrician.";
     $("booking").hidden = true; $("nextSteps").hidden = true;
   } else {
-    $("resBadge").textContent = "YOU QUALIFY"; $("resBadge").className = "text-center text-[12px] font-extrabold tracking-[2px] text-[#067647]";
+    $("resBadge").textContent = "YOU QUALIFY"; $("resBadge").className = "mt-1 text-center text-[12px] font-bold tracking-[0.12em] text-[#067647]";
     $("resTitle").textContent = "Your Home Qualifies for the $79 Evaluation";
     $("resSub").textContent = (answers.first ? "Thanks, " + answers.first + ". " : "") + "Pick a time for a 15-minute call below and you're set.";
     if (t === "A") {
+      const l = urgentList();
       $("resUrgent").hidden = false;
-      $("resUrgent").innerHTML = "<strong>You mentioned " + (answers.signs.filter(x => ["Burning smell", "Warm outlets or switches"].includes(x)).join(" and ").toLowerCase() || "you want this soon") + ".</strong> Take the first open time, or call <a class='underline font-bold' href='tel:+19497992034'>(949) 799-2034</a> now.";
+      $("resUrgent").innerHTML = "<strong>" + (l.length ? "You mentioned " + l.join(" and ") + "." : "You want this soon.") + "</strong> Take the first open time, or call <a class='underline font-bold' href='tel:+19497992034'>(949) 799-2034</a> now.";
     }
     buildCalendar();
   }
@@ -571,23 +630,24 @@ function buildCalendar() {
   days.innerHTML = ""; times.innerHTML = ""; book.disabled = true;
   const slots = ["8:30am", "10:00am", "11:30am", "1:00pm", "2:30pm", "4:00pm"];
   let pick = null;
+  const on = ["border-primary", "bg-[#FFFBEA]"];
   for (let i = 1; i <= 5; i++) {
     const d = new Date(); d.setDate(d.getDate() + i);
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "flex-none w-[72px] h-[68px] rounded-xl border-2 border-paper2 font-bold text-[14px] leading-tight";
-    b.innerHTML = d.toLocaleDateString("en-US", { weekday: "short" }) + "<br><span class='text-[20px] font-black'>" + d.getDate() + "</span>";
+    b.className = "flex-none w-[72px] h-[68px] rounded-xl border-2 border-line font-bold text-[14px] leading-tight";
+    b.innerHTML = d.toLocaleDateString("en-US", { weekday: "short" }) + "<br><span class='font-display text-[20px] font-black'>" + d.getDate() + "</span>";
     b.onclick = () => {
-      [...days.children].forEach(c => c.classList.remove("border-volt", "bg-[#FFF8E1]"));
-      b.classList.add("border-volt", "bg-[#FFF8E1]");
+      [...days.children].forEach(c => c.classList.remove(...on));
+      b.classList.add(...on);
       times.innerHTML = ""; book.disabled = true;
       slots.forEach(s => {
         const tb = document.createElement("button");
         tb.type = "button"; tb.textContent = s;
-        tb.className = "h-11 rounded-xl border-2 border-paper2 font-bold text-[14px]";
+        tb.className = "h-11 rounded-[10px] border-2 border-line font-bold text-[14px]";
         tb.onclick = () => {
-          [...times.children].forEach(c => c.classList.remove("border-volt", "bg-[#FFF8E1]"));
-          tb.classList.add("border-volt", "bg-[#FFF8E1]");
+          [...times.children].forEach(c => c.classList.remove(...on));
+          tb.classList.add(...on);
           pick = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + " at " + s;
           book.disabled = false;
         };
@@ -603,24 +663,6 @@ function buildCalendar() {
     $("booked").innerHTML = "<strong>Preview: call set for " + pick + ".</strong> On the live page this books the time on ATE's calendar.";
   };
 }
-
-// ---------- 7. Reviews (verbatim, checked 12/4 in ate-79-v3 FACTS.md) ----------
-const REVIEWS = [
-  ["Pamela Sanchez", "November 2026", "After checking our outside electrical panel, he advised us due to the age of the panel, 34 years, it is a good idea to replace it before anything serious occurs. We received a quote right away & the manager Reed explained everything."],
-  ["Annie J", "March 2025", "I originally called for a panel upgrade estimate, and he quickly identified a serious safety issue with my 1970s panel."],
-  ["Romel Posada", "August 2026", "Power stopped. 2 circuit breakers faulty and replaced. Reed was prompt, professional, and effective."],
-  ["Stacy Simler", "September 2026", "Jaxsen and Andrew did an amazing job upgrading our electrical panel. My husband is a retired electrician and has high standards and expectations and he was very impressed with their work."],
-  ["Huy Ly", "January 2026", "This time we needed help with a GFI outlet that went out & couldn't be reset. … He inspected the outlet and then the circuit breaker. Turns out that the root of the problem was in the circuit breaker."],
-  ["Terry Ohan", "September 2026", "The 5 star ratings are real. … Our electrician, Robert, arrived on time, and was knowledgeable, thorough and thoughtful."]
-];
-const rv = document.getElementById("reviews");
-REVIEWS.forEach(([n, d, t]) => {
-  const a = document.createElement("article");
-  a.className = "flex-none w-[84%] sm:w-[360px] bg-white rounded-2xl p-5 shadow-card";
-  a.innerHTML = '<p class="text-volt tracking-[2px]" aria-label="5 stars">★★★★★</p><p class="mt-1 text-[12px] font-bold text-stone">Google review</p>' +
-    '<p class="mt-3 text-[15px] leading-relaxed">"' + t + '"</p><p class="mt-4 font-extrabold">' + n + '</p><p class="text-[13px] text-stone">' + d + '</p>';
-  rv.appendChild(a);
-});
 
 render();
 </script>
