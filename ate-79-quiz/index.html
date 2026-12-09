@@ -146,9 +146,9 @@
     <p class="text-[12px] font-extrabold tracking-[2px] text-stone text-center">CHECK YOUR ZIP</p>
     <h2 class="mt-2 text-center font-black text-[30px] sm:text-[40px] leading-tight">See If Your Home Qualifies for the $79 Evaluation</h2>
     <p class="mt-3 text-center text-stone text-[16px] max-w-2xl mx-auto">Answer a few questions about your home and your panel. We check your ZIP and show you times for a 15-minute call.</p>
-    <div class="mt-8 grid lg:grid-cols-2 gap-8 items-start">
-      <div data-q1-slot></div>
-      <div class="grid sm:grid-cols-2 gap-3">
+    <div class="mt-6 text-center"><button type="button" data-start class="btn-volt w-full sm:w-auto px-8 h-14 text-[18px]">Start the Quiz →</button></div>
+    <div class="mt-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl p-5 shadow-card"><h3 class="font-extrabold text-[17px]">The Whole System, Not One Outlet</h3><p class="mt-1.5 text-stone text-[15px]">Panel, grounding and bonding, outlets and switches, GFCI, smoke and CO detectors, weatherproof outlets and dedicated circuits.</p></div>
         <div class="bg-white rounded-2xl p-5 shadow-card"><h3 class="font-extrabold text-[17px]">What You Called About Gets Diagnosed</h3><p class="mt-1.5 text-stone text-[15px]">A breaker that trips, a dead outlet or a flickering light gets diagnosed on the same visit.</p></div>
         <div class="bg-white rounded-2xl p-5 shadow-card"><h3 class="font-extrabold text-[17px]">Four Options, Each Priced in Writing</h3><p class="mt-1.5 text-stone text-[15px]">From fixing what you called about to the other improvements we found. You pick.</p></div>
@@ -226,9 +226,8 @@
       <h2 class="mt-2 font-black text-[30px] sm:text-[40px] leading-tight">Book Your $79 Electrical System Evaluation</h2>
       <p class="mt-3 text-white/75 text-[16px]">Serving Mission Viejo and the rest of South Orange County.</p>
       <div class="mt-6 bg-white text-ink rounded-2xl p-5 text-left">
-        <p class="font-extrabold text-[18px] text-center">What's got you thinking about your wiring?</p>
-        <div class="mt-4 grid grid-cols-2 gap-2" id="miniQ1"></div>
-        <button type="button" data-start class="btn-volt mt-4 w-full h-12 text-[16px]">Check My ZIP →</button>
+        <p class="font-extrabold text-[18px] text-center">Check your ZIP and pick a time in about 60 seconds.</p>
+        <button type="button" data-start class="btn-volt mt-4 w-full h-12 text-[16px]">Start the Quiz →</button>
       </div>
       <p class="mt-5 text-white/75 text-[15px]">Prefer to talk? <a href="tel:+19497992034" class="text-volt font-bold underline">(949) 799-2034</a>, 7 days, 8am to 6pm.</p>
     </div>
@@ -347,7 +346,7 @@ document.getElementById("evToggle").onclick = () => { evLog.hidden = !evLog.hidd
 // Same count and order of jobs as the EV quiz: reason, home type, panel spot, panel size,
 // home age, warning signs, timeline, area check by ZIP, contact.
 const STEPS = [
-  { key: "reason", title: "What's got you thinking about your wiring?", sub: "Pick the one that fits best", options: [
+  { key: "reason", title: "What's going on at your home?", sub: "Pick the one that fits best", options: [
       "A breaker keeps tripping", "Lights flicker or dim", "An outlet is dead, warm or sparking",
       "Older home, want it checked", "Buying, selling or remodeling", "Want peace of mind" ] },
   { key: "homeType", title: "What's your home type?", sub: "Helps us plan the visit", options: [
@@ -392,7 +391,7 @@ function q1Card() {
   return wrap;
 }
 document.querySelectorAll("[data-q1-slot]").forEach(slot => slot.appendChild(q1Card()));
-const mini = document.getElementById("miniQ1");
+const mini = document.getElementById("miniQ1") || document.createElement("div");
 ["A breaker keeps tripping", "Lights flicker or dim", "Older home, want it checked", "Want peace of mind"].forEach(o => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "rounded-xl border-2 border-paper2 p-3 text-[14px] font-bold text-left hover:border-volt";
