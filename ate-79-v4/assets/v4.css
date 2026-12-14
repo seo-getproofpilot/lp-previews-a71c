@@ -24,5 +24,8 @@
   .prob-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:stretch;margin-bottom:44px}
   .prob-head .sec-head{margin-bottom:0;align-self:center}
   .prob-photo{display:block;position:relative;margin:0;min-height:260px;border:3px solid var(--k);box-shadow:10px 10px 0 var(--y);overflow:hidden}
-  .prob-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%}
+  .prob-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 }
+/* v4c (Marcos 12/14): crew-rewire moved to the problems header, so the P.S. section drops it as a background.
+   Same dark color as before (site.css laid a 72 to 94% black gradient over the photo), so no photo shows twice. */
+.quote{background:linear-gradient(90deg,#070707 30%,#141414)}
