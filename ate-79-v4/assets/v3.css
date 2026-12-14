@@ -1,0 +1,260 @@
+/* v3 layer on top of Matthew's ATE site.css (unchanged). Only what the $79 focus page needs:
+   sentence-case headings, the two-step form inside his hero card, the job clip in his seal grid,
+   the problem and close sections, and the phone-first order of the hero. */
+
+/* 1. Headings: Matthew's own (italic, caps, condensed) from site.css. 12/5: no overrides. */
+.hero h1 .hl{color:var(--y);white-space:nowrap}
+.h1-label .stars{color:var(--y)}
+.h1-label .g-lbl{display:inline-block;vertical-align:-4px;margin-right:6px}
+.g-lbl{width:20px;height:20px;flex:none;background:#fff;border-radius:50%;padding:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:18px;height:18px;margin-right:10px;vertical-align:-3px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center}
+.label{text-transform:uppercase}
+.sec-lede{font-size:18px;line-height:1.55;max-width:60ch;margin:18px 0 0;color:#d9d8d1}
+.sec-head.center .sec-lede{margin-inline:auto}
+.sec-lede.dark-ink{color:#2a2a28}
+.sec-lede a,.faq a{color:inherit;font-weight:800}
+
+/* header: the offer replaces the nav */
+.top-offer{margin:0 auto 0 8px;color:var(--p);font-size:15px;line-height:1.25}
+.top-offer b{display:block;color:var(--y);font-weight:800;font-size:17px}
+
+/* 2. Hero: the note sits as one line of terms; his hero card becomes the booking card */
+.hero-note{font-style:normal;color:#d9d8d1;font-weight:500;letter-spacing:0;font-size:15.5px;max-width:46ch;line-height:1.45}
+.hero-note b{color:var(--y);font-weight:800}
+.hero-card{display:block;padding:30px 22px 18px}
+.hero-card .card-plate{margin:-48px 0 4px -6px}
+.prog{display:flex;gap:6px;margin:0 0 2px}
+.prog i{flex:1;height:4px;background:#d7d5cc;transition:background .35s}
+.prog i.on{background:var(--k)}
+.bk-sub{margin:0 0 4px;font-size:15px;font-weight:600;color:#2a2a28}
+.q{border:0;margin:0;padding:0;min-width:0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{position:relative;display:block;cursor:pointer}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip span{pointer-events:none;display:flex;align-items:center;min-height:52px;padding:10px 12px;border:2px solid var(--k);background:#fff;font-weight:700;font-size:15px;line-height:1.2;transition:background .15s,transform .15s,box-shadow .15s}
+.chip:hover span{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--k)}
+.chip input:checked+span{background:var(--y)}
+.chip input:focus-visible+span{outline:3px solid var(--c);outline-offset:2px}
+.step2{display:none}
+.on2 .step1{display:none}
+.on2 .step2{display:grid;gap:10px;animation:stepin .35s cubic-bezier(.2,.8,.2,1)}
+.on2 .prog i{background:var(--k)}
+@keyframes stepin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.picked{display:flex;justify-content:space-between;align-items:center;margin:0;padding:10px 12px;background:var(--y);font-weight:800;font-size:15px}
+.picked button{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 0 0 10px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f2 .full{grid-column:1/-1}
+.f2 label{display:grid;gap:4px;min-width:0}
+.f2 label span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.f2 input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:2px solid var(--k);background:#fff;border-radius:0}
+.f2 input:focus{outline:3px solid var(--c);outline-offset:0}
+.f2 input[aria-invalid=true]{border-color:#c4221a}
+.form-err{margin:0;color:#c4221a;font-weight:700;font-size:14px;min-height:0}
+.form-err:empty{display:none}
+.bk-proof{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:14px;font-weight:600;white-space:nowrap}
+.bk-proof svg{width:18px;height:18px;flex:none}
+.bk-proof .stars{color:#d9a400}
+.thanks{display:none;text-align:center;padding:8px 0}
+.done form{display:none}
+.done .thanks{display:block;animation:stepin .4s ease-out}
+.th-h{font-weight:800;font-size:24px;margin:10px 0 6px}
+.thanks p{margin:0 0 6px}
+.thanks a{color:inherit;font-weight:800}
+.tick{width:60px;height:60px}
+.tick circle{fill:var(--y)}
+.tick path{fill:none;stroke:var(--k);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50}
+.done .tick path{animation:draw .5s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* hero card is part of the staged entrance in Matthew's CSS; keep it visible when there is no intro */
+.no-intro .hero-card{opacity:1;transform:none}
+
+/* desktop: copy left, his slant-framed photo right with the booking card overlapping its foot */
+@media (min-width:901px){
+  .hero-in{grid-template-columns:1.05fr .95fr;align-items:start}
+  .hero-copy{padding-top:28px}
+  .hero-photo{height:clamp(300px,34vh,380px)}
+  .hero-card{margin:-90px 0 0 -48px;box-shadow:12px 12px 0 var(--y)}
+}
+
+/* phone: H1, rating, line, call, terms, then the form, then the photo. Everything that matters in the first screen */
+@media (max-width:900px){
+  .top-offer{display:none}
+  .hero{padding:22px 0 44px}
+  .hero-media{display:contents}
+  .hero h1{order:1}
+  .hero-sub{order:2;margin:14px 0 16px}
+  .hero-acts{order:3}
+  .hero-acts .btn{width:100%;padding:17px 18px;font-size:17px}
+  .hero-note{order:4;margin:12px 0 0;font-size:14.5px}
+  .hero-card{order:6;display:block;margin:44px 8px 0 0}
+  .hero-photo{order:2;margin:22px 0 4px;aspect-ratio:16/10;height:auto}
+  .js .hero-card{opacity:1;transform:none}
+  .chips{grid-template-columns:1fr 1fr}
+  .chip span{font-size:14.5px;min-height:50px}
+}
+
+/* 3. Credentials: five sourced items */
+.cr-disc svg{width:30px;height:30px}
+
+/* 4. Problem: paper section, copy beside a framed job photo */
+.problem{padding:110px 0}
+.problem-in{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.problem-copy h2{margin-bottom:24px}
+.problem-copy h3{font-size:27px;margin:34px 0 10px}
+.problem-copy p{font-size:18px;line-height:1.6;max-width:56ch;margin:0 0 14px}
+.problem-turn{font-weight:700;border-left:5px solid var(--y);padding-left:16px;margin:24px 0 28px!important}
+.problem-photo{position:relative;margin:0;aspect-ratio:4/5;z-index:0}
+.problem-photo img{object-position:40% 50%}
+
+/* 5. Seal grid: the job clip stands where Matthew's van stood */
+.why{padding-bottom:110px}
+.why .sec-head h2{color:var(--p);max-width:22ch}
+.clip{margin:0 auto;width:100%;max-width:300px;aspect-ratio:9/16;position:relative}
+.clip::before,.clip::after{display:none}
+.clip-vid{width:100%;height:100%;object-fit:cover;border:3px solid var(--y);box-shadow:10px 10px 0 var(--c);background:#111;display:block;filter:none}
+.clip figcaption{position:absolute;left:12px;bottom:12px;background:var(--k);color:var(--y);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px}
+.promise h3{font-size:22px}
+
+/* 6. Process: the $79 as a big figure */
+.process{padding:110px 0}
+.fig{margin:0 0 6px;font-weight:900;font-size:clamp(96px,11vw,160px);line-height:.85;color:var(--k);font-variation-settings:"wdth" 75;letter-spacing:-.03em}
+.fig::first-letter{color:var(--y);-webkit-text-stroke:3px var(--k)}
+.step{grid-template-columns:1fr;padding-top:34px}
+.step h3{font-size:25px}
+
+/* 7. Reviews: a single Google plate (the only platform verified live) */
+.reviews{padding:110px 0 130px}
+.pf-solo{background:var(--k);color:var(--p);border:3px solid var(--k);box-shadow:8px 8px 0 #fff;padding:24px;align-self:end;transition:transform .15s,box-shadow .15s}
+.pf-solo .pf-logo{background:#fff;padding:4px;box-sizing:border-box}
+.rev .stars{color:#d9a400}
+.rev blockquote p{font-size:17px}
+
+/* 8. Owner */
+.owner{padding-bottom:110px}
+.owner-copy h2{color:var(--p)}
+.owner-cta{margin-top:30px}
+.owner-photo img{object-position:50% 30%}
+
+/* 9. FAQ */
+.faq{padding:110px 0}
+.qs details p{font-size:17px;line-height:1.6}
+
+/* 10. Close + P.S. */
+.close{padding:110px 0}
+.close .quote-copy h2{color:var(--p)}
+.close .quote-copy p{font-size:18px;line-height:1.6}
+.close-card{background:var(--p);color:var(--k);padding:42px 30px 26px;display:grid;gap:12px;box-shadow:12px 12px 0 var(--y);position:relative}
+.close-card .card-plate{position:absolute;top:-16px;left:-6px;margin:0}
+.close-card .btn{width:100%;padding:18px}
+.close-form{color:var(--k)!important;box-shadow:inset 0 0 0 2px var(--k)!important}
+.close-hours{margin:0;text-align:center;font-size:14px;color:#4a4a46}
+
+/* footer: three short columns, no nav-away links */
+.foot-lp{grid-template-columns:1fr 1fr 1fr!important;padding:56px 0 110px}
+.foot-lp p,.foot-lp address{font-style:normal;color:#cfcec7;font-size:15px;line-height:1.6;margin:0 0 8px}
+.foot-lp a{color:var(--p)}
+.foot-h{color:var(--y);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin:0 0 10px}
+
+/* scroll reveal for items (matches the 1.2s photo ease in Matthew's demo) */
+.js [data-item]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.3,.7,.2,1),transform .7s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-item].in{opacity:1;transform:none}
+.rev:nth-child(3n+2).in{transform:translateY(22px)}
+.js .problem-photo img,.js .owner-photo img{transition:transform 1.4s cubic-bezier(.3,.7,.2,1)}
+.js .problem-photo:not(.in) img{transform:scale(1.08)}
+
+@media (max-width:900px){
+  .problem,.process,.reviews,.faq,.close{padding:72px 0}
+  .why,.owner{padding-bottom:72px}
+  .problem-in{grid-template-columns:1fr;gap:44px}
+  .problem-photo{aspect-ratio:4/3;margin-right:14px}
+  .problem-copy p,.close .quote-copy p{font-size:17px}
+  .clip{max-width:240px}
+  .fig{font-size:110px}
+  .foot-lp{grid-template-columns:1fr!important;gap:24px;padding:40px 0 100px}
+  .rev:nth-child(3n+2).in{transform:none}
+  .pf-solo{margin-top:24px}
+  .close-card{margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js [data-item]{opacity:1;transform:none;transition:none}
+  .js .problem-photo:not(.in) img{transform:none}
+  .on2 .step2,.done .thanks{animation:none}
+  .tick path{stroke-dashoffset:0}
+}
+
+/* pass 2 */
+@media (min-width:901px){
+  .hero h1{max-width:21ch;font-size:clamp(44px,4.2vw,62px)}
+  .hero-photo{height:clamp(360px,46vh,430px)}
+  .hero-card{margin-top:-120px}
+  .foot-lp{padding-bottom:40px}
+}
+.chip span,.f2 label span{text-transform:none;font-style:normal;letter-spacing:0}
+.f2 label span{font-size:14px}
+.card-plate{white-space:nowrap}
+.reviews-top{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:end;margin-bottom:56px}
+.pf-solo{height:auto}
+@media (max-width:900px){
+  .reviews-top{grid-template-columns:1fr;gap:0;margin-bottom:34px}
+  .hero-card .card-plate{font-size:12px;padding:9px 14px}
+  .owner-photo{aspect-ratio:4/5;min-height:0}
+}
+a[href^="tel:"]{white-space:nowrap}
+
+/* Panel swap clip tucked into the crew photo, Matthew's frame-small pattern */
+.owner-photo{position:relative}
+.swap-frame{position:absolute;right:-28px;bottom:-28px;width:38%;aspect-ratio:9/16;border:6px solid var(--k);background:var(--k);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.swap-vid{width:100%;height:100%;object-fit:cover;display:block}
+.swap-tag{position:absolute;left:-6px;right:-6px;bottom:-6px;transform:translateY(100%);background:var(--y);color:var(--k);font-weight:800;font-size:13px;line-height:1.25;padding:8px 10px;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:900px){.owner-photo{margin-bottom:56px}.swap-frame{width:40%;right:10px;bottom:-24px}.swap-tag{font-size:11px;padding:6px 8px}}
+
+/* 12/5 Matthew: "5 potential issues happening in your panel right now". Built on his services shelf
+   (.shelf/.obj: drawn object, bolt, yellow plate), with a big number on each. */
+.issues .shelf{grid-template-columns:repeat(3,1fr)}
+.issue-n{position:absolute;left:0;top:0;z-index:2;font-family:var(--head);font-style:italic;font-weight:800;font-size:96px;line-height:.8;color:var(--y);-webkit-text-stroke:3px var(--k);font-variation-settings:"wdth" 75}
+.issue-cta{background:var(--k);color:var(--p);padding:30px 26px!important;box-shadow:10px 10px 0 var(--y);align-self:start}
+.issue-cta h3{color:var(--y);margin:0 0 12px}
+.issue-cta p{color:#d9d8d1!important}
+.issue-cta .btn{width:100%;margin-top:6px}
+@media (max-width:900px){.issues .shelf{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .issues .shelf{grid-template-columns:1fr}
+  .issue-n{font-size:64px;-webkit-text-stroke:2px var(--k);left:-4px;top:-6px}
+  .issues .obj-pic{padding-top:18px!important}
+  .issue-cta{grid-template-columns:1fr!important;display:block!important;margin-top:8px}
+}
+
+/* 12/5 mobile: things Matthew's demo doesn't have (form, inline phone links, the swap clip) */
+@media (max-width:900px){
+  .hero h1 .hl{white-space:normal}
+  .top-cta{display:none!important}
+  .reviews-top h2{font-size:clamp(34px,9.4vw,44px)}
+  .sec-lede a,.foot-contact a,.thanks a{padding:12px 0}
+  .swap-frame{width:34%;right:8px;bottom:-20px;border-width:4px}
+  .swap-tag{left:auto;right:-4px;width:170%;font-size:11px;padding:6px 8px;text-align:right}
+  .owner-photo{margin-bottom:64px}
+}
+
+/* 12/7 desktop fix. site.css stretches .owner-photo to the copy column's height (min-height 640px), which on our
+   longer copy made an 870px+ portrait frame that cropped to bare wall. Square crop on the crew instead (phones keep the 12/5 4:5 frame),
+   centred against the copy, with a smaller before/after clip hanging off the corner. */
+@media (min-width:901px){
+  .owner-in{align-items:center}
+  .owner-photo{height:auto;min-height:0;max-height:none;aspect-ratio:1/1;align-self:center}
+  .owner-photo img{object-position:50% 80%}
+  .js .owner-photo img{transform:none!important}
+  .owner-photo .swap-frame{width:27%!important;right:-34px;bottom:-40px}
+  .owner-photo .swap-tag{font-size:11.5px;padding:6px 8px}
+}
+/* 12/7: site.css lines each .obj up on a 5-row subgrid, which pushed the dark CTA card's heading into the
+   picture row and left a 150px gap above its text. Lay the card out as its own column, centred. */
+@media (min-width:641px){
+  .shelf>.obj.issue-cta{display:flex!important;flex-direction:column;justify-content:center;gap:0;align-self:stretch}
+  .issue-cta .btn{margin-top:18px}
+}
+
+/* 12/8 v=9: the evaluation highlight is four words long, so it wraps at every width (it overflowed under the photo at 1024 and 1440). */
+.hero h1 .hl{white-space:normal}
