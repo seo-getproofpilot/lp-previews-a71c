@@ -7,12 +7,12 @@
   /* 1. One variant per Google Ads ad group. The H1, the line under it, the preselected answer and the
         first review card all match the search. */
   var VARIANTS = {
-    'evaluation': { h1:'Know Where Your Home Stands After One <span class="hl">$79 Troubleshooting Visit</span>',
-      sub:'A licensed electrician diagnoses what you called about, then checks the rest of your Mission Viejo home on our 99-point card, from the panel to the smoke detectors.', lead:'pamela' },
+    'evaluation': { h1:'Find the Cause of Your Electrical Problem With One <span class="hl">$79 Troubleshooting Visit</span>',
+      sub:'A licensed electrician comes to your Mission Viejo home and finds out why the breaker, outlet or light is acting up.', lead:'pamela' },
     'breaker-tripping': { h1:'Breaker Keeps Tripping? <span class="hl">Have It Diagnosed for $79</span>',
-      sub:'A licensed electrician tracks down why it trips, then checks the rest of your home on the same $79 troubleshooting visit.', lead:'romel' },
+      sub:'A licensed electrician tracks down why it trips and gives you clear repair options, priced in writing. The $79 goes toward the repair you approve.', lead:'romel' },
     'old-panel': { h1:'Original Panel? Find Out If It Has Years Left, <span class="hl">for $79</span>',
-      sub:'You may not need a new panel for another 10 to 15 years. Our $79 troubleshooting visit checks the panel and the rest of your home, and we tell you straight.', lead:'annie' }
+      sub:'You may not need a new panel for another 10 to 15 years. On a $79 troubleshooting visit our tech looks at your panel and tells you straight.', lead:'annie' }
   };
   VARIANTS['panel-check'] = VARIANTS.troubleshooting = VARIANTS.evaluation; /* old ad links keep working; ?s=troubleshooting works too */
   var key = p.get('s'); if (!VARIANTS[key]) key = 'evaluation';
@@ -60,6 +60,20 @@
     bars.forEach(function(b, i){ b.classList.toggle('on', i < n); });
     back.hidden = trail.length === 0;
     var f = s.querySelector('input'); if (f && sel !== '[data-q="1"]') setTimeout(function(){ f.focus({ preventScroll: true }); }, 60);
+    setTimeout(function(){ clear(s.querySelector('.qz-book, .qz-call') || s); }, 40);
+  }
+  /* The fixed call bar covers the bottom of the screen on phones. Scroll so the screen's main button (or the whole
+     question) sits between the sticky header and that bar. */
+  function clear(el){
+    var bar = document.querySelector('.callbar'), top = document.querySelector('.top');
+    var barH = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().height : 0;
+    var topH = top ? top.getBoundingClientRect().bottom : 0;
+    var r = el.getBoundingClientRect(), limit = innerHeight - barH - 12;
+    if (r.bottom > limit || r.top < topH + 12) {
+      /* a button goes to the middle of the clear area; a whole question goes just under the header */
+      var want = el.classList.contains('qs') ? topH + 60 : topH + Math.max(12, (limit - topH - r.height) / 2);
+      window.scrollBy({ top: r.top - want, behavior: still ? 'auto' : 'smooth' });
+    }
   }
   function go(sel){ trail.push(quiz.querySelector('.qs.on')); show(sel); }
   back.addEventListener('click', function(){

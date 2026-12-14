@@ -18,3 +18,11 @@
 .qz-or a{color:inherit;font-weight:800}
 .qz-back{justify-self:start;background:none;border:0;padding:6px 0 0;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;color:#2a2a28}
 @media (prefers-reduced-motion: reduce){.qs.on{animation:none}}
+/* v4b (Taylor 12/14): the problems header gets a real job photo beside it from 1024px up. Phones keep the stacked header, no photo. */
+.prob-photo{display:none}
+@media (min-width:1024px){
+  .prob-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:stretch;margin-bottom:44px}
+  .prob-head .sec-head{margin-bottom:0;align-self:center}
+  .prob-photo{display:block;position:relative;margin:0;min-height:260px;border:3px solid var(--k);box-shadow:10px 10px 0 var(--y);overflow:hidden}
+  .prob-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%}
+}
